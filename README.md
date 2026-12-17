@@ -6,7 +6,7 @@
 
 ## التحميل والتثبيت
 
-1. حمّل **`CS-Arabic-Dub-Setup.exe`** من صفحة [Releases](../../releases/latest).
+1. حمّل **`CS-Arabic-Dub-Setup-v1.0.0.exe`** من صفحة [Releases](../../releases/latest).
 2. أغلق اللعبة وشغّل الملف. سيجد مجلد اللعبة تلقائياً من Steam.
 3. اضغط **تثبيت / Install** ثم شغّل اللعبة.
 
@@ -35,7 +35,7 @@ Arabic **military-radio** voice lines for every radio command and all bot chatte
 
 ## Install
 
-1. Download **`CS-Arabic-Dub-Setup.exe`** from [Releases](../../releases/latest).
+1. Download **`CS-Arabic-Dub-Setup-v1.0.0.exe`** from [Releases](../../releases/latest).
 2. Close the game, run the installer — it finds your Steam Half-Life folder automatically.
 3. Click **Install**, start the game.
 
