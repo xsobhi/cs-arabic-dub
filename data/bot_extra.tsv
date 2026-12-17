@@ -1,0 +1,10 @@
+# Grunts used by CS 1.6 bots ONLY when Condition Zero is not installed
+# (otherwise the installer copies CZ's original non-verbal grunts).
+# file	english	arabic
+pain2	(pain)	آه!	[pained]
+pain4	(pain)	آخ!	[pained]
+pain5	(pain)	أغغ!	[pained]
+pain8	(pain)	آآه!	[pained]
+pain9	(pain)	أوف!	[pained]
+pain10	(pain)	آخخ!	[pained]
+aah	(scared)	آآآه!	[pained]

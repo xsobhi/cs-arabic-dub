@@ -1,0 +1,178 @@
+// Arabic replacements for blocks in cstrike/titles.txt and czero/titles.txt.
+// Written in normal (logical) Arabic. tools/dubtool.exe "shape" converts every Arabic
+// line into pre-joined, visually ordered glyphs because the GoldSrc HUD can't do RTL.
+// Each block replaces the block with the same name in the game's titles.txt.
+
+// ---------------- Z key (radio1) ----------------
+RadioA
+{
+\yأوامر الراديو\w
+
+1. "غطّني"
+2. "تولَّ أنت المقدّمة"
+3. "حافظوا على هذا الموقع"
+4. "أعيدوا التجمّع يا فريق"
+5. "اتبعوني"
+6. "أتعرّض لإطلاق نار، أحتاج مساعدة"
+
+0. خروج
+}
+
+// ---------------- X key (radio2) ----------------
+RadioB
+{
+\yأوامر الفريق\w
+
+1. "انطلقوا"
+2. "تراجعوا"
+3. "ابقوا معاً يا فريق"
+4. "اتخذوا مواقعكم وانتظروا"
+5. "اقتحموا من الأمام"
+6. "أبلغوا عن وضعكم"
+
+0. خروج
+}
+
+// ---------------- C key (radio3) ----------------
+RadioC
+{
+\yردود وتقارير الراديو\w
+
+1. "مفهوم / علم وينفذ"
+2. "تم رصد العدو"
+3. "أحتاج دعماً"
+4. "القطاع آمن"
+5. "أنا في موقعي"
+6. "أبلّغ عن وضعي"
+7. "ستنفجر! اخرجوا من هناك"
+8. "سلبي"
+9. "سقط العدو"
+
+0. خروج
+}
+
+// ---------------- radio chat messages:  Name (راديو): message ----------------
+Game_radio
+{
+%s (راديو): %s
+}
+
+Cover_me
+{
+غطّني!
+}
+
+You_take_the_point
+{
+تولَّ أنت المقدّمة.
+}
+
+Hold_this_position
+{
+حافظوا على هذا الموقع.
+}
+
+Regroup_team
+{
+أعيدوا التجمّع يا فريق.
+}
+
+Follow_me
+{
+اتبعوني.
+}
+
+Taking_fire
+{
+أتعرّض لإطلاق نار... أحتاج مساعدة!
+}
+
+Go_go_go
+{
+انطلقوا انطلقوا انطلقوا!
+}
+
+Team_fall_back
+{
+تراجعوا يا فريق!
+}
+
+Stick_together_team
+{
+ابقوا معاً يا فريق.
+}
+
+Get_in_position_and_wait
+{
+اتخذوا مواقعكم وانتظروا إشارتي.
+}
+
+Storm_the_front
+{
+اقتحموا من الأمام!
+}
+
+Report_in_team
+{
+أبلغوا عن وضعكم يا فريق.
+}
+
+Affirmative
+{
+مفهوم.
+}
+
+Roger_that
+{
+علم وينفذ.
+}
+
+Enemy_spotted
+{
+تم رصد العدو.
+}
+
+Need_backup
+{
+أحتاج دعماً.
+}
+
+Sector_clear
+{
+القطاع آمن.
+}
+
+In_position
+{
+أنا في موقعي.
+}
+
+Reporting_in
+{
+أبلّغ عن وضعي.
+}
+
+Get_out_of_there
+{
+اخرجوا من هناك، ستنفجر!
+}
+
+Negative
+{
+سلبي.
+}
+
+Enemy_down
+{
+سقط العدو.
+}
+
+Hostage_down
+{
+سقطت رهينة.
+}
+
+Fire_in_the_hole
+{
+انتبهوا! قنبلة!
+}

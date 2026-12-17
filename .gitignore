@@ -1,0 +1,22 @@
+# secrets
+11labs-key.txt
+*.key
+.env
+
+# generated / local
+cache/
+build/
+bin/
+dist/
+work/
+preview.html
+samples.html
+
+# game launched from here during testing
+debug.log
+qconsole.log
+steam_appid.txt
+
+# voice A/B tooling (not part of the build)
+data/samples.tsv
+tools/make_samples_page.pl

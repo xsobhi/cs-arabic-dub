@@ -1,0 +1,33 @@
+CS 1.6 & Condition Zero - Arabic Dub (manual install)
+=====================================================
+
+The easiest way is the Setup .exe (it also translates the Z/X/C radio menus and
+can restore the original files). This zip is for people who prefer copying files.
+
+1. Back up these folders first (copy them somewhere safe):
+     Half-Life\cstrike\sound\radio
+     Half-Life\czero\sound\radio
+2. Copy the "cstrike" and "czero" folders from this zip into your Half-Life folder
+   (usually C:\Program Files (x86)\Steam\steamapps\common\Half-Life) and choose
+   "Replace the files in the destination".
+3. Start the game.
+
+To undo: put your backed-up folders back, delete Half-Life\cstrike\BotChatter.db,
+or use Steam > Counter-Strike > Properties > Installed Files > Verify integrity.
+
+-----------------------------------------------------
+
+الدبلجة العربية لكاونتر سترايك 1.6 و Condition Zero (تثبيت يدوي)
+
+الطريقة الأسهل هي ملف Setup.exe (يترجم أيضاً قوائم الراديو Z/X/C ويستطيع
+استرجاع الملفات الأصلية). هذا الملف المضغوط لمن يفضّل النسخ اليدوي.
+
+1. خذ نسخة احتياطية من المجلدين:
+     Half-Life\cstrike\sound\radio
+     Half-Life\czero\sound\radio
+2. انسخ مجلدي cstrike و czero من هذا الملف إلى مجلد Half-Life
+   (عادةً C:\Program Files (x86)\Steam\steamapps\common\Half-Life) واختر "استبدال الملفات".
+3. شغّل اللعبة.
+
+للإلغاء: أعد المجلدات الأصلية واحذف الملف Half-Life\cstrike\BotChatter.db
+أو من Steam اختر Verify integrity of game files.

@@ -1,0 +1,237 @@
+//----------------------------------------------------------------------------
+// BotProfile.db - Arabic bot roster for Counter-Strike 1.6 (cs-arabic-dub)
+//
+// CS 1.6 ships no bot profiles.
+// Stock CS 1.6 keeps bots disabled; this roster is used by bot-enabled game DLLs
+// (e.g. ReGameDLL): 32 bots (8 per difficulty) with Arabic names.
+// Every bot has its own VoicePitch, so the single Arabic voice sounds different
+// per bot (the game pitch-shifts the chatter: <100 = deeper, >100 = higher).
+//
+// Each profile inherits from Default, then from the listed templates in order.
+//----------------------------------------------------------------------------
+
+Default
+	Skill = 50
+	Aggression = 50
+	ReactionTime = 0.3
+	AttackDelay = 0
+	Teamwork = 75
+	WeaponPreference = none
+	Cost = 0
+	Difficulty = NORMAL
+	VoicePitch = 100
+	Skin = 0
+End
+
+//---------------- weapon styles ----------------
+Template Rifle
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+	WeaponPreference = famas
+	WeaponPreference = galil
+	WeaponPreference = mp5
+End
+
+Template Assault
+	WeaponPreference = ak47
+	WeaponPreference = m4a1
+	WeaponPreference = sg552
+	WeaponPreference = aug
+	WeaponPreference = mp5
+End
+
+Template Sniper
+	WeaponPreference = awp
+	WeaponPreference = scout
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+	WeaponPreference = mp5
+End
+
+Template Heavy
+	WeaponPreference = m249
+	WeaponPreference = xm1014
+	WeaponPreference = m3
+	WeaponPreference = ak47
+	WeaponPreference = m4a1
+End
+
+Template Spray
+	WeaponPreference = p90
+	WeaponPreference = mp5
+	WeaponPreference = ump45
+	WeaponPreference = mac10
+	WeaponPreference = tmp
+End
+
+//---------------- difficulty ----------------
+Template Easy
+	Skill = 10
+	Aggression = 20
+	ReactionTime = 0.5
+	AttackDelay = 1.2
+	Cost = 1
+	Difficulty = EASY
+End
+
+Template Normal
+	Skill = 50
+	Aggression = 50
+	ReactionTime = 0.4
+	AttackDelay = 0.6
+	Cost = 2
+	Difficulty = NORMAL
+End
+
+Template Hard
+	Skill = 75
+	Aggression = 75
+	ReactionTime = 0.25
+	Cost = 3
+	Difficulty = HARD
+End
+
+Template Expert
+	Skill = 95
+	Aggression = 90
+	ReactionTime = 0.2
+	Cost = 4
+	Difficulty = EXPERT
+End
+
+//---------------- the squad ----------------
+// Easy
+Easy+Spray Sami
+	VoicePitch = 112
+	Skin = 1
+End
+Easy+Rifle Rami
+	VoicePitch = 105
+	Skin = 2
+End
+Easy+Spray Fadi
+	VoicePitch = 118
+	Skin = 3
+End
+Easy+Heavy Hadi
+	VoicePitch = 98
+	Skin = 4
+End
+Easy+Rifle Nabil
+	VoicePitch = 108
+	Skin = 1
+End
+Easy+Assault Jamal
+	VoicePitch = 95
+	Skin = 2
+End
+Easy+Spray Kamal
+	VoicePitch = 115
+	Skin = 3
+End
+Easy+Rifle Wael
+	VoicePitch = 102
+	Skin = 4
+End
+
+// Normal
+Normal+Rifle Omar
+	VoicePitch = 100
+	Skin = 1
+End
+Normal+Assault Ali
+	VoicePitch = 92
+	Skin = 2
+End
+Normal+Sniper Hassan
+	VoicePitch = 110
+	Skin = 3
+End
+Normal+Rifle Yousef
+	VoicePitch = 106
+	Skin = 4
+End
+Normal+Heavy Karim
+	VoicePitch = 90
+	Skin = 1
+End
+Normal+Spray Ziad
+	VoicePitch = 114
+	Skin = 2
+End
+Normal+Assault Bilal
+	VoicePitch = 97
+	Skin = 3
+End
+Normal+Rifle Adel
+	VoicePitch = 103
+	Skin = 4
+End
+
+// Hard
+Hard+Rifle Khaled
+	VoicePitch = 94
+	Skin = 1
+End
+Hard+Sniper Tariq
+	VoicePitch = 99
+	Skin = 2
+End
+Hard+Assault Faisal
+	VoicePitch = 104
+	Skin = 3
+End
+Hard+Heavy Majed
+	VoicePitch = 88
+	Skin = 4
+End
+Hard+Rifle Nasser
+	VoicePitch = 109
+	Skin = 1
+End
+Hard+Assault Hamza
+	VoicePitch = 96
+	Skin = 2
+End
+Hard+Spray Saif
+	VoicePitch = 116
+	Skin = 3
+End
+Hard+Rifle Walid
+	VoicePitch = 101
+	Skin = 4
+End
+
+// Expert
+Expert+Rifle Saqr
+	VoicePitch = 90
+	Skin = 1
+End
+Expert+Sniper Fahd
+	VoicePitch = 86
+	Skin = 2
+End
+Expert+Assault Rakan
+	VoicePitch = 98
+	Skin = 3
+End
+Expert+Rifle Nimr
+	VoicePitch = 93
+	Skin = 4
+End
+Expert+Heavy Asad
+	VoicePitch = 84
+	Skin = 1
+End
+Expert+Assault Dhiab
+	VoicePitch = 107
+	Skin = 2
+End
+Expert+Sniper Sultan
+	VoicePitch = 95
+	Skin = 3
+End
+Expert+Rifle Ghazi
+	VoicePitch = 111
+	Skin = 4
+End
