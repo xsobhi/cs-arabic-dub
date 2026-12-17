@@ -20,3 +20,4 @@ steam_appid.txt
 # voice A/B tooling (not part of the build)
 data/samples.tsv
 tools/make_samples_page.pl
+voices.html

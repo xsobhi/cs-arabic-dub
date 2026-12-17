@@ -41,6 +41,8 @@ static class DubTool
                     return 0;
                 case "chatter": return Chatter(args[1], args[2]);
                 case "pack": return Pack(args);
+                case "stats": return Stats(args);
+                case "shapeloc": return ShapeLoc(args);
                 default: Usage(); return 1;
             }
         }
@@ -156,10 +158,14 @@ static class DubTool
     {
         string tsv = args[1], outDir = args[2], voice = args[3];
         string fx = Opt(args, "--fx", "radio");
+        string lufsOpt = Opt(args, "--lufs", null);
+        double lufs = lufsOpt == null ? double.NaN : double.Parse(lufsOpt, System.Globalization.CultureInfo.InvariantCulture);
         double speed = double.Parse(Opt(args, "--speed", "1.0"), System.Globalization.CultureInfo.InvariantCulture);
         double stability = double.Parse(Opt(args, "--stability", "0.5"), System.Globalization.CultureInfo.InvariantCulture);
         string only = Opt(args, "--only", null);
         HashSet<string> onlySet = only == null ? null : new HashSet<string>(only.Split(','));
+        string excl = Opt(args, "--exclude", null);
+        HashSet<string> exclSet = excl == null ? new HashSet<string>() : new HashSet<string>(excl.Split(','));
         string regen = Opt(args, "--regen", null);
         HashSet<string> regenSet = regen == null ? new HashSet<string>() : new HashSet<string>(regen.Split(','));
         // acting tag (eleven v4 audio tags, e.g. "[shouting]"): 4th TSV column, else --tag default, "-" = none
@@ -182,6 +188,7 @@ static class DubTool
             var parts = raw.Split('\t');
             if (parts.Length < 3) throw new Exception("Bad line: " + raw);
             if (onlySet != null && !onlySet.Contains(parts[0])) continue;
+            if (exclSet.Contains(parts[0])) continue;
             lines.Add(parts);
         }
 
@@ -218,7 +225,7 @@ static class DubTool
                     lock (gate) totalCost += cost;
                 }
                 short[] samples = ReadPcm16(File.ReadAllBytes(cachePath));
-                float[] processed = Process(samples, fx, Convert.ToInt32(Sha1(name).Substring(0, 7), 16));
+                float[] processed = Process(samples, fx, Convert.ToInt32(Sha1(name).Substring(0, 7), 16), lufs);
                 WriteWav16(Path.Combine(outDir, name + ".wav"), processed);
                 lock (gate)
                 {
@@ -296,7 +303,7 @@ static class DubTool
 
     // ------------------------------------------------------------------ DSP
     // Trim silence, light "radio" band-pass + saturation, normalise, fade.
-    static float[] Process(short[] input, string fx, int seed)
+    static float[] Process(short[] input, string fx, int seed, double lufs)
     {
         int n = input.Length;
         var x = new float[n];
@@ -334,6 +341,18 @@ static class DubTool
             y = WarRadio(y, seed);
         }
         Normalise(y, 0.89f);
+        if (!double.IsNaN(lufs))
+        {
+            // bring every clip to the same perceived loudness, then catch peaks with the limiter
+            for (int pass = 0; pass < 6; pass++)
+            {
+                double diff = lufs - Loudness(y, Rate);
+                if (Math.Abs(diff) < 0.2) break;
+                double g = Math.Pow(10, diff / 20);
+                for (int i = 0; i < y.Length; i++) y[i] *= (float)g;
+                Limit(y, 0.94f);
+            }
+        }
 
         int fi = Math.Min(y.Length, Rate * 4 / 1000), fo = Math.Min(y.Length, Rate * 20 / 1000);
         for (int i = 0; i < fi; i++) y[i] *= i / (float)fi;
@@ -392,6 +411,140 @@ static class DubTool
         for (int i = 0; i < y.Length; i++) y[i] *= g;
     }
 
+    // ------------------------------------------------------------------ loudness
+    // K-weighted, gated loudness (ITU BS.1770 style, 400 ms blocks / 100 ms hop) in LUFS.
+    // Short clips shorter than one block are measured as a single block.
+    static double Loudness(float[] y, int rate)
+    {
+        var k = (float[])y.Clone();
+        BiquadRaw(k, HighShelfCoefs(rate, 1681.974450955533, 0.7071752369554196, 3.999843853973347));
+        BiquadRaw(k, BiquadCoefsRate(rate, true, 38.13547087602444, 0.5003270373238773));
+        int block = Math.Min(k.Length, rate * 4 / 10), hop = Math.Max(1, rate / 10);
+        if (block == 0) return -120;
+        var e = new List<double>();
+        for (int i = 0; i + block <= k.Length; i += hop)
+        {
+            double acc = 0; for (int j = i; j < i + block; j++) acc += (double)k[j] * k[j];
+            e.Add(acc / block);
+        }
+        Func<double, double> lufs = v => -0.691 + 10 * Math.Log10(Math.Max(v, 1e-12));
+        var g1 = e.Where(v => lufs(v) > -70).ToList();
+        if (g1.Count == 0) return -120;
+        double rel = lufs(g1.Average()) - 10;
+        var g2 = g1.Where(v => lufs(v) > rel).ToList();
+        return lufs(g2.Average());
+    }
+
+    static double[] HighShelfCoefs(int rate, double f0, double q, double gainDb)
+    {
+        double A = Math.Pow(10, gainDb / 40), w0 = 2 * Math.PI * f0 / rate, cs = Math.Cos(w0), al = Math.Sin(w0) / (2 * q), sa = 2 * Math.Sqrt(A) * al;
+        double b0 = A * ((A + 1) + (A - 1) * cs + sa), b1 = -2 * A * ((A - 1) + (A + 1) * cs), b2 = A * ((A + 1) + (A - 1) * cs - sa);
+        double a0 = (A + 1) - (A - 1) * cs + sa, a1 = 2 * ((A - 1) - (A + 1) * cs), a2 = (A + 1) - (A - 1) * cs - sa;
+        return new[] { b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0 };
+    }
+
+    static double[] BiquadCoefsRate(int rate, bool highpass, double f0, double q)
+    {
+        double w0 = 2 * Math.PI * f0 / rate, cs = Math.Cos(w0), alpha = Math.Sin(w0) / (2 * q);
+        double b0, b1, b2;
+        if (highpass) { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = (1 + cs) / 2; }
+        else { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = (1 - cs) / 2; }
+        double a0 = 1 + alpha;
+        return new[] { b0 / a0, b1 / a0, b2 / a0, -2 * cs / a0, (1 - alpha) / a0 };
+    }
+
+    static void BiquadRaw(float[] y, double[] c) { Biquad(y, c); }
+
+    // Transparent peak limiter: 3 ms look-ahead, smooth attack, 80 ms release.
+    static void Limit(float[] y, float ceiling)
+    {
+        int n = y.Length, la = Rate * 3 / 1000;
+        var raw = new float[n];
+        for (int i = 0; i < n; i++) { float a = Math.Abs(y[i]); raw[i] = a > ceiling ? ceiling / a : 1f; }
+        var m = new float[n];
+        for (int i = 0; i < n; i++) { float v = 1f; for (int j = i; j <= Math.Min(n - 1, i + la); j++) v = Math.Min(v, raw[j]); m[i] = v; }
+        float rel = 1f - (float)Math.Exp(-1.0 / (Rate * 0.08)), env = 1f;
+        double run = 0; var q = new Queue<float>();
+        for (int i = 0; i < n; i++)
+        {
+            q.Enqueue(m[i]); run += m[i]; if (q.Count > la + 1) run -= q.Dequeue();
+            float g = (float)(run / q.Count);
+            env = g < env ? g : env + (g - env) * rel;
+            y[i] *= env;
+        }
+    }
+
+    static float[] ReadWav(string path, out int rate)
+    {
+        byte[] d = File.ReadAllBytes(path);
+        int p = 12, bits = 16, ch = 1; rate = Rate; float[] r = new float[0];
+        while (p + 8 <= d.Length)
+        {
+            string id = Encoding.ASCII.GetString(d, p, 4); int len = BitConverter.ToInt32(d, p + 4);
+            if (id == "fmt ") { ch = BitConverter.ToInt16(d, p + 10); rate = BitConverter.ToInt32(d, p + 12); bits = BitConverter.ToInt16(d, p + 22); }
+            else if (id == "data")
+            {
+                len = Math.Min(len, d.Length - p - 8);
+                int bps = bits / 8, frames = len / (bps * ch);
+                r = new float[frames];
+                for (int i = 0; i < frames; i++)
+                {
+                    int o = p + 8 + i * bps * ch;
+                    r[i] = bits == 8 ? (d[o] - 128) / 128f : BitConverter.ToInt16(d, o) / 32768f;
+                }
+                break;
+            }
+            p += 8 + len + (len & 1);
+        }
+        return r;
+    }
+
+    // median F0 (Hz) of voiced 40 ms frames, YIN-style cumulative-mean-normalised difference
+    static double MedianPitch(float[] y, int rate)
+    {
+        int frame = rate * 4 / 100, tMin = rate / 400, tMax = rate / 60;
+        float peak = y.Length == 0 ? 0 : y.Max(v => Math.Abs(v));
+        var f0s = new List<double>();
+        for (int s = 0; s + frame + tMax < y.Length; s += frame / 2)
+        {
+            double en = 0; for (int i = s; i < s + frame; i++) en += y[i] * y[i];
+            if (Math.Sqrt(en / frame) < peak * 0.1) continue;
+            var d = new double[tMax + 1]; double run = 0; int best = -1;
+            for (int t = 1; t <= tMax; t++)
+            {
+                double acc = 0; for (int i = s; i < s + frame; i++) { double df = y[i] - y[i + t]; acc += df * df; }
+                run += acc; d[t] = acc * t / Math.Max(run, 1e-12);
+                if (t >= tMin && d[t] < 0.2) { while (t < tMax) { double a2 = 0; for (int i = s; i < s + frame; i++) { double df = y[i] - y[i + t + 1]; a2 += df * df; } if (a2 * (t + 1) / (run + a2) >= d[t]) break; t++; run += a2; d[t] = a2 * t / run; } best = t; break; }
+            }
+            if (best > 0) f0s.Add((double)rate / best);
+        }
+        if (f0s.Count == 0) return 0;
+        f0s.Sort(); return f0s[f0s.Count / 2];
+    }
+
+    // dubtool stats <dir|file>... : per-file loudness/peak, and the median per argument
+    static int Stats(string[] args)
+    {
+        for (int a = 1; a < args.Length; a++)
+        {
+            var files = Directory.Exists(args[a]) ? Directory.GetFiles(args[a], "*.wav").OrderBy(f => f).ToArray() : new[] { args[a] };
+            var louds = new List<double>();
+            foreach (var f in files)
+            {
+                int rate; var y = ReadWav(f, out rate);
+                double l = Loudness(y, rate), pk = y.Length == 0 ? 0 : y.Max(v => Math.Abs(v));
+                louds.Add(l);
+                if (Environment.GetEnvironmentVariable("STATS_VERBOSE") != null)
+                    Console.WriteLine("{0}\t{1:0.0} LUFS\tpeak {2:0.0} dBFS\tf0 {3:0} Hz", Path.GetFileNameWithoutExtension(f), l, 20 * Math.Log10(Math.Max(pk, 1e-9)), MedianPitch(y, rate));
+            }
+            louds.Sort();
+            if (louds.Count > 0)
+                Console.WriteLine("{0}: {1} files, loudness median {2:0.0} LUFS (p10 {3:0.0}, p90 {4:0.0})", args[a], louds.Count,
+                    louds[louds.Count / 2], louds[louds.Count / 10], louds[louds.Count * 9 / 10]);
+        }
+        return 0;
+    }
+
     // RBJ cookbook high/low-pass
     static double[] BiquadCoefs(bool highpass, double f0, double q)
     {
@@ -438,6 +591,23 @@ static class DubTool
     // ------------------------------------------------------------------ text shaping
     // Input: titles.txt-style file with logical Arabic. Every line that contains Arabic
     // is converted to visual order with presentation forms. Output is UTF-8 (no BOM).
+    // dubtool shapeloc <in.tsv key\tlogical> <out.tsv> [--wrap 46]: visual-order VGUI2 strings
+    static int ShapeLoc(string[] args)
+    {
+        int wrap = int.Parse(Opt(args, "--wrap", "46"));
+        var ltrKey = new System.Text.RegularExpressions.Regex("Chat|Game_radio|Name_Change|PlayerItem|Voice_Location|ScoreBoard_Player|Spec_Player", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var o = new List<string>();
+        foreach (var line in File.ReadAllLines(args[1], Encoding.UTF8))
+        {
+            int t = line.IndexOf('\t'); if (t < 0) continue;
+            string k = line.Substring(0, t), v = line.Substring(t + 1);
+            o.Add(k + "\t" + ArabicShaper.ToVisualVgui(v, ltrKey.IsMatch(k), wrap));
+        }
+        File.WriteAllLines(args[2], o.ToArray(), new UTF8Encoding(false));
+        Console.WriteLine("shaped " + o.Count + " strings -> " + args[2]);
+        return 0;
+    }
+
     static int Shape(string[] args)
     {
         var src = File.ReadAllLines(args[1], Encoding.UTF8);
@@ -449,184 +619,3 @@ static class DubTool
     }
 }
 
-static class ArabicShaper
-{
-    // isolated, final, initial, medial (0 = form does not exist)
-    static readonly Dictionary<char, int[]> Forms = new Dictionary<char, int[]>
-    {
-        {'\u0621', new[]{0xFE80,0,0,0}},
-        {'\u0622', new[]{0xFE81,0xFE82,0,0}},
-        {'\u0623', new[]{0xFE83,0xFE84,0,0}},
-        {'\u0624', new[]{0xFE85,0xFE86,0,0}},
-        {'\u0625', new[]{0xFE87,0xFE88,0,0}},
-        {'\u0626', new[]{0xFE89,0xFE8A,0xFE8B,0xFE8C}},
-        {'\u0627', new[]{0xFE8D,0xFE8E,0,0}},
-        {'\u0628', new[]{0xFE8F,0xFE90,0xFE91,0xFE92}},
-        {'\u0629', new[]{0xFE93,0xFE94,0,0}},
-        {'\u062A', new[]{0xFE95,0xFE96,0xFE97,0xFE98}},
-        {'\u062B', new[]{0xFE99,0xFE9A,0xFE9B,0xFE9C}},
-        {'\u062C', new[]{0xFE9D,0xFE9E,0xFE9F,0xFEA0}},
-        {'\u062D', new[]{0xFEA1,0xFEA2,0xFEA3,0xFEA4}},
-        {'\u062E', new[]{0xFEA5,0xFEA6,0xFEA7,0xFEA8}},
-        {'\u062F', new[]{0xFEA9,0xFEAA,0,0}},
-        {'\u0630', new[]{0xFEAB,0xFEAC,0,0}},
-        {'\u0631', new[]{0xFEAD,0xFEAE,0,0}},
-        {'\u0632', new[]{0xFEAF,0xFEB0,0,0}},
-        {'\u0633', new[]{0xFEB1,0xFEB2,0xFEB3,0xFEB4}},
-        {'\u0634', new[]{0xFEB5,0xFEB6,0xFEB7,0xFEB8}},
-        {'\u0635', new[]{0xFEB9,0xFEBA,0xFEBB,0xFEBC}},
-        {'\u0636', new[]{0xFEBD,0xFEBE,0xFEBF,0xFEC0}},
-        {'\u0637', new[]{0xFEC1,0xFEC2,0xFEC3,0xFEC4}},
-        {'\u0638', new[]{0xFEC5,0xFEC6,0xFEC7,0xFEC8}},
-        {'\u0639', new[]{0xFEC9,0xFECA,0xFECB,0xFECC}},
-        {'\u063A', new[]{0xFECD,0xFECE,0xFECF,0xFED0}},
-        {'\u0641', new[]{0xFED1,0xFED2,0xFED3,0xFED4}},
-        {'\u0642', new[]{0xFED5,0xFED6,0xFED7,0xFED8}},
-        {'\u0643', new[]{0xFED9,0xFEDA,0xFEDB,0xFEDC}},
-        {'\u0644', new[]{0xFEDD,0xFEDE,0xFEDF,0xFEE0}},
-        {'\u0645', new[]{0xFEE1,0xFEE2,0xFEE3,0xFEE4}},
-        {'\u0646', new[]{0xFEE5,0xFEE6,0xFEE7,0xFEE8}},
-        {'\u0647', new[]{0xFEE9,0xFEEA,0xFEEB,0xFEEC}},
-        {'\u0648', new[]{0xFEED,0xFEEE,0,0}},
-        {'\u0649', new[]{0xFEEF,0xFEF0,0,0}},
-        {'\u064A', new[]{0xFEF1,0xFEF2,0xFEF3,0xFEF4}},
-    };
-
-    static bool IsHaraka(char c) { return (c >= '\u064B' && c <= '\u065F') || c == '\u0670'; }
-    public static bool IsArabicLetter(char c) { return Forms.ContainsKey(c) || c == '\u0640'; }
-    static bool IsArabicChar(char c) { return (c >= '\u0600' && c <= '\u06FF') || (c >= '\uFE70' && c <= '\uFEFF'); }
-    public static bool HasArabic(string s) { foreach (char c in s) if (IsArabicChar(c)) return true; return false; }
-    static bool JoinsNext(char c) { if (c == '\u0640') return true; int[] f; return Forms.TryGetValue(c, out f) && f[2] != 0; }
-    static bool Joinable(char c) { return c == '\u0640' || (Forms.ContainsKey(c) && c != '\u0621'); }
-
-    static bool IsAlef(char c) { return c == '\u0622' || c == '\u0623' || c == '\u0625' || c == '\u0627'; }
-
-    // logical -> shaped (still logical order)
-    public static string ShapeLogical(string s)
-    {
-        var t = new StringBuilder();
-        foreach (char c in s) if (!IsHaraka(c)) t.Append(c);
-        string u = t.ToString();
-        var o = new StringBuilder();
-        for (int i = 0; i < u.Length; i++)
-        {
-            char c = u[i];
-            if (!Forms.ContainsKey(c)) { o.Append(c); continue; }
-            bool prev = i > 0 && JoinsNext(u[i - 1]);
-            if (c == '\u0644' && i + 1 < u.Length && IsAlef(u[i + 1]))
-            {
-                int baseLig = u[i + 1] == '\u0622' ? 0xFEF5 : u[i + 1] == '\u0623' ? 0xFEF7 : u[i + 1] == '\u0625' ? 0xFEF9 : 0xFEFB;
-                o.Append((char)(prev ? baseLig + 1 : baseLig));
-                i++;
-                continue;
-            }
-            bool next = i + 1 < u.Length && Joinable(u[i + 1]);
-            int[] f = Forms[c];
-            int form;
-            if (prev && next && f[3] != 0) form = f[3];
-            else if (prev && f[1] != 0) form = f[1];
-            else if (next && f[2] != 0) form = f[2];
-            else form = f[0];
-            o.Append((char)form);
-        }
-        return o.ToString();
-    }
-
-    static char Mirror(char c)
-    {
-        switch (c)
-        {
-            case '(': return ')'; case ')': return '(';
-            case '[': return ']'; case ']': return '[';
-            case '<': return '>'; case '>': return '<';
-            case '{': return '}'; case '}': return '{';
-            default: return c;
-        }
-    }
-
-    static bool IsStrongLtr(char c) { return char.IsLetterOrDigit(c) && !IsArabicChar(c); }
-
-    // Visual order for an engine that draws strictly left-to-right.
-    // Lines that start with an Arabic letter are treated as RTL paragraphs (whole line
-    // reversed, Latin/digit runs kept intact); other lines (menu items like `1. "..."`,
-    // colour codes like \y) keep their LTR layout and only the Arabic runs are reversed.
-    public static string ToVisual(string logical)
-    {
-        string s = ShapeLogical(logical);
-        // keep leading/trailing colour codes (\y \w \r \d \R) and whitespace where they are
-        int a = 0, b = s.Length;
-        while (true)
-        {
-            if (a < b && char.IsWhiteSpace(s[a])) { a++; continue; }
-            if (a + 1 < b && s[a] == '\\' && "ywrdR".IndexOf(s[a + 1]) >= 0) { a += 2; continue; }
-            break;
-        }
-        while (true)
-        {
-            if (b > a && char.IsWhiteSpace(s[b - 1])) { b--; continue; }
-            if (b - 2 >= a && s[b - 2] == '\\' && "ywrdR".IndexOf(s[b - 1]) >= 0) { b -= 2; continue; }
-            break;
-        }
-        if (a > 0 || b < s.Length)
-            return s.Substring(0, a) + ToVisualCore(s.Substring(a, b - a)) + s.Substring(b);
-        return ToVisualCore(s);
-    }
-
-    static string ToVisualCore(string s)
-    {
-        int firstStrong = -1;
-        for (int i = 0; i < s.Length; i++)
-        {
-            if (s[i] == '\\' && i + 1 < s.Length) { i++; continue; } // skip \y \w \r colour codes
-            if (IsArabicChar(s[i]) || IsStrongLtr(s[i])) { firstStrong = i; break; }
-        }
-        bool rtl = firstStrong >= 0 && IsArabicChar(s[firstStrong]);
-        return rtl ? ReverseRtl(s) : ReverseArabicRuns(s);
-    }
-
-    // whole-string RTL paragraph: reverse everything, but keep runs of LTR chars (and %s tokens) in order
-    static string ReverseRtl(string s)
-    {
-        var runs = new List<string>();
-        int i = 0;
-        while (i < s.Length)
-        {
-            if (IsStrongLtr(s[i]) || s[i] == '%' || s[i] == '\\')
-            {
-                int j = i;
-                while (j < s.Length && (IsStrongLtr(s[j]) || s[j] == '%' || s[j] == '\\' || s[j] == '.' && j + 1 < s.Length && char.IsDigit(s[j + 1]))) j++;
-                runs.Add(s.Substring(i, j - i));
-                i = j;
-            }
-            else { runs.Add(Mirror(s[i]).ToString()); i++; }
-        }
-        runs.Reverse();
-        return string.Concat(runs.ToArray());
-    }
-
-    // LTR paragraph: reverse each maximal run that starts and ends with an Arabic char
-    static string ReverseArabicRuns(string s)
-    {
-        var o = new StringBuilder();
-        int i = 0;
-        while (i < s.Length)
-        {
-            if (!IsArabicChar(s[i])) { o.Append(s[i]); i++; continue; }
-            int j = i, lastArabic = i;
-            while (j < s.Length && !IsStrongLtr(s[j]) && s[j] != '"' && s[j] != '\\')
-            {
-                if (IsArabicChar(s[j])) lastArabic = j;
-                j++;
-            }
-            // include trailing Arabic-context punctuation (! ? .) directly after the run
-            int end = lastArabic + 1;
-            while (end < s.Length && (s[end] == '!' || s[end] == '?' || s[end] == '.' || s[end] == '…')) end++;
-            var seg = s.Substring(i, end - i).ToCharArray();
-            Array.Reverse(seg);
-            for (int k = 0; k < seg.Length; k++) seg[k] = Mirror(seg[k]);
-            o.Append(seg);
-            i = end;
-        }
-        return o.ToString();
-    }
-}

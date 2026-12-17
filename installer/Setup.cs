@@ -2,7 +2,7 @@
 // Build: see build.ps1 (csc.exe from .NET Framework 4.x, C# 5)
 //
 // GUI by default.  Command line (for scripting/testing):
-//   Setup.exe /install   [/path "D:\Steam\steamapps\common\Half-Life"] [/noradio] [/nomenus] [/nocz] [/nocs16bots]
+//   Setup.exe /install   [/path "D:\Steam\steamapps\common\Half-Life"] [/noradio] [/nomenus] [/noui] [/nochat] [/nocz] [/nocs16bots]
 //   Setup.exe /uninstall [/path "..."]
 using System;
 using System.Collections.Generic;
@@ -19,8 +19,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("CS Arabic Dub Setup")]
 [assembly: AssemblyProduct("CS 1.6 & Condition Zero Arabic Dub")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace CsArabicDub
 {
@@ -30,6 +30,8 @@ namespace CsArabicDub
         public bool MenuText = true;      // titles.txt Z/X/C menus + radio chat text
         public bool CzBots = true;        // czero/sound/radio/bot
         public bool Cs16Bots = true;      // cstrike/BotChatter.db + cstrike/sound/radio/bot
+        public bool Interface = true;     // full Arabic UI (buy menu, scoreboard, HUD, main menu, places) + Tajawal font
+        public bool ChatHelper = true;    // ArabicChat.exe: live Arabic typing in the Y/U chat box (starts with Windows)
     }
 
     class Installer
@@ -85,6 +87,8 @@ namespace CsArabicDub
         {
             Protect(rel);
             string target = Path.Combine(hl, rel);
+            // unchanged files are left alone (also avoids failing on files the game keeps open, e.g. fonts)
+            if (File.Exists(target) && new FileInfo(target).Length == data.Length && File.ReadAllBytes(target).SequenceEqual(data)) return;
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             if (File.Exists(target)) File.SetAttributes(target, FileAttributes.Normal);
             File.WriteAllBytes(target, data);
@@ -104,6 +108,8 @@ namespace CsArabicDub
         {
             if (!HasCstrike && !HasCzero) throw new Exception("No cstrike or czero folder found in " + hl);
             LoadManifest();
+            try
+            {
             using (var payload = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
             using (var zip = new ZipArchive(payload, ZipArchiveMode.Read))
             {
@@ -148,19 +154,24 @@ namespace CsArabicDub
                     if (!File.Exists(prof) || (manifest.ContainsKey(@"cstrike\BotProfile.db") && manifest[@"cstrike\BotProfile.db"] == 'C'))
                         WriteFile(@"cstrike\BotProfile.db", ReadEntry(zip.GetEntry("BotProfile.db")));
                 }
-                if (o.MenuText)
+                Dictionary<string, string> loc = null;
+                if (o.Interface) loc = ReadLoc(Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("loc_ar.tsv"))));
+                if (o.MenuText || o.Interface)
                 {
-                    var patch = ParseTitles(Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("titles_ar.txt"))));
+                    var patch = o.MenuText ? ParseTitles(Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("titles_ar.txt")))) : new Dictionary<string, string[]>();
                     foreach (var mod in new[] { "cstrike", "czero" })
                     {
                         string rel = mod + @"\titles.txt";
                         if (!File.Exists(Path.Combine(hl, rel))) continue;
-                        int c = PatchTitles(rel, patch);
-                        log("✔ Arabic radio menus + messages in " + mod + ": " + c + " entries");
+                        int c = PatchTitles(rel, patch, loc);
+                        log("✔ Arabic HUD messages + radio menus in " + mod + ": " + c + " entries");
                     }
                 }
+                if (o.Interface) InstallInterface(zip, entries, loc);
+                if (o.ChatHelper && zip.GetEntry("ArabicChat.exe") != null) InstallChatHelper(ReadEntry(zip.GetEntry("ArabicChat.exe")));
             }
-            SaveManifest();
+            }
+            finally { SaveManifest(); }   // record every backup even if something failed half-way
             File.WriteAllText(Path.Combine(Backup, "README.txt"),
                 "Original files replaced by the CS Arabic Dub are stored here.\r\n" +
                 "Run the installer again and press Uninstall to restore them.\r\n");
@@ -195,7 +206,23 @@ namespace CsArabicDub
             return result;
         }
 
-        int PatchTitles(string rel, Dictionary<string, string[]> patch)
+        // Blocks without a hand-made replacement are filled from the UI translation
+        // (key Cstrike_TitlesTXT_<Block>); its numbered %sN placeholders are mapped onto the
+        // block's own printf placeholders (%s, %.2s ...) by number.
+        static string[] TitlesFromLoc(string name, string[] original, Dictionary<string, string> loc)
+        {
+            string v;
+            if (loc == null || !loc.TryGetValue("Cstrike_TitlesTXT_" + name, out v) || !HasArabic(v)) return null;
+            var ph = Regex.Matches(string.Join("\n", original), @"%[-+ #0-9.]*[sdi]").Cast<Match>().Select(m => m.Value).ToList();
+            bool ok = true;
+            v = Regex.Replace(v, @"%s(\d)", m => { int k = m.Groups[1].Value[0] - '1'; if (k < ph.Count) return ph[k]; ok = false; return m.Value; });
+            if (!ok || Regex.Matches(v, "%").Count != ph.Count) return null;
+            return v.Replace("\\\"", "\"").Split(new[] { "\\n" }, StringSplitOptions.None);
+        }
+
+        static bool HasArabic(string s) { return s.Any(c => (c >= '\u0600' && c <= '\u06FF') || (c >= '\uFE70' && c <= '\uFEFF')); }
+
+        int PatchTitles(string rel, Dictionary<string, string[]> patch, Dictionary<string, string> loc)
         {
             string path = Path.Combine(hl, rel);
             // Work on the ORIGINAL (backup) when re-installing, so patches never stack.
@@ -208,14 +235,19 @@ namespace CsArabicDub
             for (int i = 0; i < lines.Count; i++)
             {
                 string name = lines[i].Trim();
-                string[] repl;
-                if (!patch.TryGetValue(name, out repl)) continue;
+                if (name.Length == 0 || name.StartsWith("//") || name.StartsWith("$")) continue;
                 int open = i + 1;
                 while (open < lines.Count && lines[open].Trim().Length == 0) open++;
                 if (open >= lines.Count || lines[open].Trim() != "{") continue;
                 int close = open + 1;
                 while (close < lines.Count && lines[close].Trim() != "}") close++;
                 if (close >= lines.Count) break;
+                string[] repl;
+                if (!patch.TryGetValue(name, out repl))
+                {
+                    repl = TitlesFromLoc(name, lines.GetRange(open + 1, close - open - 1).ToArray(), loc);
+                    if (repl == null) { i = close; continue; }
+                }
                 lines.RemoveRange(open + 1, close - open - 1);
                 // store UTF-8 bytes through the latin1 string so untouched parts stay byte-identical
                 lines.InsertRange(open + 1, repl.Select(r => latin1.GetString(Encoding.UTF8.GetBytes(r))));
@@ -228,9 +260,231 @@ namespace CsArabicDub
             return count;
         }
 
+        // ---- Arabic interface: VGUI2 localisation files, Tajawal font, scheme fonts
+        static Dictionary<string, string> ReadLoc(string tsv)
+        {
+            var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var line in tsv.Replace("\r\n", "\n").Split('\n'))
+            {
+                int t = line.IndexOf('\t');
+                if (t > 0) d[line.Substring(0, t)] = line.Substring(t + 1);
+            }
+            return d;
+        }
+
+        // Source text for a file we patch: the original from the backup when re-installing.
+        string OriginalOf(string rel)
+        {
+            Protect(rel);
+            return manifest[rel] == 'B' ? Path.Combine(Backup, rel) : Path.Combine(hl, rel);
+        }
+
+        // a file this installer created earlier (not a backed-up original)
+        bool IsOurs(string rel) { char st; return manifest.TryGetValue(rel, out st) && st == 'C'; }
+
+        static string ReadUtf16(string path)
+        {
+            byte[] b = File.ReadAllBytes(path);
+            if (b.Length >= 2 && b[0] == 0xFF && b[1] == 0xFE) return Encoding.Unicode.GetString(b, 2, b.Length - 2);
+            if (b.Length >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF) return Encoding.UTF8.GetString(b, 3, b.Length - 3);
+            return Encoding.UTF8.GetString(b);
+        }
+
+        static byte[] Utf16Bytes(string s) { return new byte[] { 0xFF, 0xFE }.Concat(Encoding.Unicode.GetBytes(s)).ToArray(); }
+
+        // Replace the values of translated keys in a Valve VGUI2 localisation file, keeping every
+        // other byte (comments, layout, untranslated keys); optionally append keys it lacks.
+        static string MergeLoc(string text, Dictionary<string, string> tr, IEnumerable<string> addKeys, out int replaced, out int added)
+        {
+            var sb = new StringBuilder(text.Length + 8192);
+            var tok = new List<string>();
+            var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int i = 0, n = text.Length, depth = 0, tokensEnd = -1;
+            replaced = 0; added = 0;
+            while (i < n)
+            {
+                char c = text[i];
+                if (char.IsWhiteSpace(c)) { int j = i; while (j < n && char.IsWhiteSpace(text[j])) j++; sb.Append(text, i, j - i); i = j; continue; }
+                if (c == '/' && i + 1 < n && text[i + 1] == '/') { int j = text.IndexOf('\n', i); if (j < 0) j = n; sb.Append(text, i, j - i); i = j; continue; }
+                if (c == '{') { depth++; tok.Clear(); sb.Append(c); i++; continue; }
+                if (c == '}') { depth--; tok.Clear(); if (depth == 1 && tokensEnd < 0) tokensEnd = sb.Length; sb.Append(c); i++; continue; }
+                string t;
+                if (c == '"')
+                {
+                    int j = i + 1;
+                    while (j < n && text[j] != '"') { if (text[j] == '\\' && j + 1 < n) j++; j++; }
+                    j = Math.Min(n, j + 1);
+                    t = text.Substring(i, j - i); i = j;
+                }
+                else
+                {
+                    int j = i;
+                    while (j < n && !char.IsWhiteSpace(text[j]) && text[j] != '"' && text[j] != '{' && text[j] != '}') j++;
+                    t = text.Substring(i, j - i); i = j;
+                }
+                tok.Add(t);
+                if (tok.Count == 2)
+                {
+                    string k = tok[0].Trim('"'), v;
+                    tok.Clear();
+                    have.Add(k);
+                    if (depth == 2 && !k.StartsWith("[") && tr.TryGetValue(k, out v)) { t = "\"" + v + "\""; replaced++; }
+                }
+                sb.Append(t);
+            }
+            if (addKeys != null && tokensEnd >= 0)
+            {
+                var ins = new StringBuilder();
+                foreach (var k in addKeys)
+                {
+                    string v;
+                    if (!have.Contains(k) && tr.TryGetValue(k, out v)) { ins.Append("\"" + k + "\"\t\t\"" + v + "\"\r\n"); added++; }
+                }
+                sb.Insert(tokensEnd, ins.ToString());
+            }
+            return sb.ToString();
+        }
+
+        // Swap the scheme's Latin-only UI fonts for Tajawal (bold, antialiased, sized up because
+        // Tajawal's line height includes room for Arabic marks) and register the bundled TTFs.
+        static readonly Regex SwapFont = new Regex("^(Verdana|Verdana Bold|Tahoma|Arial|Arial Bold|Trebuchet MS)$", RegexOptions.IgnoreCase);
+        static string PatchScheme(string text, string[] fontFiles, out int swapped)
+        {
+            int count = 0;
+            var head = Regex.Match(text, @"(?m)^\s*Fonts\s*$\s*\{");
+            if (head.Success)
+            {
+                int start = head.Index + head.Length, depth = 1, end = start;
+                while (end < text.Length && depth > 0) { if (text[end] == '{') depth++; else if (text[end] == '}') depth--; end++; }
+                string body = text.Substring(start, end - start);
+                body = Regex.Replace(body, @"\{([^{}]*)\}", m =>
+                {
+                    string blk = m.Groups[1].Value;
+                    var nm = Regex.Match(blk, "\"name\"\\s+\"([^\"]+)\"");
+                    if (!nm.Success || !SwapFont.IsMatch(nm.Groups[1].Value)) return m.Value;
+                    count++;
+                    blk = Regex.Replace(blk, "(\"name\"\\s+)\"[^\"]+\"", "${1}\"Tajawal\"");
+                    blk = Regex.Replace(blk, "(\"tall\"\\s+)\"(\\d+)\"", mm => mm.Groups[1].Value + "\"" + (int)Math.Round(int.Parse(mm.Groups[2].Value) * 1.25) + "\"");
+                    var w = Regex.Match(blk, "\"weight\"\\s+\"(\\d+)\"");
+                    if (w.Success) { if (int.Parse(w.Groups[1].Value) < 700) blk = Regex.Replace(blk, "(\"weight\"\\s+)\"\\d+\"", "${1}\"700\""); }
+                    else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"weight\"\t\t\"700\"\r\n\t\t\t";
+                    if (Regex.IsMatch(blk, "\"antialias\"")) blk = Regex.Replace(blk, "(\"antialias\"\\s+)\"\\d\"", "${1}\"1\"");
+                    else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"antialias\"\t\"1\"\r\n\t\t\t";
+                    return "{" + blk + "}";
+                });
+                text = text.Substring(0, start) + body + text.Substring(end);
+            }
+            swapped = count;
+            if (count == 0) return text;
+            string list = string.Concat(fontFiles.Select((f, k) => "\t\t\"" + (21 + k) + "\"\t\t\"" + f + "\"\r\n").ToArray());
+            var cff = Regex.Match(text, @"(?m)^\s*CustomFontFiles\s*$\s*\{");
+            if (cff.Success)
+            {
+                int close = text.IndexOf('}', cff.Index + cff.Length);
+                text = text.Substring(0, close) + list + "\t" + text.Substring(close);
+            }
+            else
+            {
+                int last = text.LastIndexOf('}');
+                text = text.Substring(0, last) + "\tCustomFontFiles\r\n\t{\r\n" + list + "\t}\r\n" + text.Substring(last);
+            }
+            return text;
+        }
+
+        void InstallInterface(ZipArchive zip, List<ZipArchiveEntry> entries, Dictionary<string, string> loc)
+        {
+            var latin = latin1;
+            // 1) Tajawal font files (OFL), loaded privately by the game through CustomFontFiles
+            var fonts = entries.Where(e => e.FullName.StartsWith("fonts/", StringComparison.Ordinal)).ToList();
+            var ttfs = new List<string>();
+            foreach (var mod in new[] { "cstrike", "czero" })
+            {
+                if (!Directory.Exists(Path.Combine(hl, mod))) continue;
+                foreach (var e in fonts) WriteFile(mod + @"\resource\fonts\" + e.Name, ReadEntry(e));
+            }
+            foreach (var e in fonts) if (e.Name.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase)) ttfs.Add("resource/fonts/" + e.Name);
+            string[] ttfArr = ttfs.OrderBy(s => s).ToArray();
+
+            // 2) game text: <mod>_<language>.txt for every installed language (keys are the same)
+            var czKeys = Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("loc_czero_keys.txt"))).Replace("\r", "").Split('\n').Where(k => k.Length > 0).ToList();
+            int total = 0;
+            foreach (var mod in new[] { "cstrike", "czero" })
+            {
+                string rdir = Path.Combine(hl, mod, "resource");
+                if (!Directory.Exists(rdir)) continue;
+                foreach (var f in Directory.GetFiles(rdir, mod + "_*.txt"))
+                {
+                    string rel = mod + @"\resource\" + Path.GetFileName(f);
+                    int rep, add;
+                    string merged = MergeLoc(ReadUtf16(OriginalOf(rel)), loc, mod == "cstrike" ? czKeys : null, out rep, out add);
+                    WriteFile(rel, Utf16Bytes(merged));
+                    total += rep + add;
+                }
+            }
+            // 3) main menu / options / base HUD strings: per-mod copies of valve's files, so Half-Life itself stays English
+            if (Directory.Exists(Path.Combine(hl, "cstrike")))
+            {
+                foreach (var pattern in new[] { "gameui_*.txt", "valve_*.txt" })
+                    foreach (var f in Directory.GetFiles(Path.Combine(hl, @"valve\resource"), pattern))
+                    {
+                        string rel = @"cstrike\resource\" + Path.GetFileName(f);
+                        string src = IsOurs(rel) || !File.Exists(Path.Combine(hl, rel)) ? f : OriginalOf(rel);
+                        int rep, add;
+                        string merged = MergeLoc(ReadUtf16(src), loc, null, out rep, out add);
+                        WriteFile(rel, Utf16Bytes(merged));
+                        total += rep;
+                    }
+            }
+            log("✔ Arabic game interface: " + total + " strings (buy menu, scoreboard, HUD, main menu, places)");
+
+            // 4) fonts: client + engine schemes, CZ career/tutor schemes
+            int swappedTotal = 0;
+            var schemes = new List<string[]>
+            {
+                new[] { @"cstrike\resource\ClientScheme.res", null },
+                new[] { @"cstrike\resource\TrackerScheme.res", @"valve\resource\TrackerScheme.res" },
+            };
+            foreach (var s in new[] { "CareerScheme.res", "CareerBoxScheme.res", "CareerClientScheme.res", "TutorScheme.res" })
+                schemes.Add(new[] { @"czero\resource\" + s, null });
+            foreach (var s in schemes)
+            {
+                string rel = s[0];
+                string src = File.Exists(Path.Combine(hl, rel)) && !IsOurs(rel) ? OriginalOf(rel) : (s[1] != null && File.Exists(Path.Combine(hl, s[1])) ? Path.Combine(hl, s[1]) : null);
+                if (src == null) continue;
+                int sw;
+                string patched = PatchScheme(latin.GetString(File.ReadAllBytes(src)), ttfArr, out sw);
+                if (sw == 0) continue;
+                WriteFile(rel, latin.GetBytes(patched));
+                swappedTotal += sw;
+            }
+            log("✔ Tajawal font: " + swappedTotal + " UI fonts switched (sharp, bold, Arabic-ready)");
+        }
+
+        // ---- Arabic chat typing helper
+        const string ChatRel = @"cs_arabic_chat\ArabicChat.exe";
+        const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+
+        static void StopChatHelper()
+        {
+            foreach (var p in Process.GetProcessesByName("ArabicChat")) { try { p.Kill(); p.WaitForExit(3000); } catch { } }
+        }
+
+        void InstallChatHelper(byte[] exe)
+        {
+            StopChatHelper();
+            WriteFile(ChatRel, exe);
+            string path = Path.Combine(hl, ChatRel);
+            string cmd = "\"" + path + "\" \"" + hl.TrimEnd('\\') + "\"";
+            using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) k.SetValue("CsArabicChat", cmd);
+            try { Process.Start(new ProcessStartInfo(path, "\"" + hl.TrimEnd('\\') + "\"") { UseShellExecute = false }); } catch { }
+            log("✔ Arabic chat typing (Y / U): helper running, starts with Windows (tray icon)");
+        }
+
         public void Uninstall()
         {
             LoadManifest();
+            StopChatHelper();
+            using (var k = Registry.CurrentUser.OpenSubKey(RunKey, true)) if (k != null && k.GetValue("CsArabicChat") != null) k.DeleteValue("CsArabicChat");
             if (manifest.Count == 0) { log("Nothing to uninstall (no backup found)."); return; }
             int restored = 0, removed = 0;
             foreach (var kv in manifest)
@@ -248,7 +502,7 @@ namespace CsArabicDub
                 }
                 else if (File.Exists(target)) { File.Delete(target); removed++; }
             }
-            foreach (var d in new[] { @"cstrike\sound\radio\bot" })
+            foreach (var d in new[] { @"cstrike\sound\radio\bot", @"cstrike\resource\fonts", @"czero\resource\fonts", @"cs_arabic_chat" })
             {
                 string full = Path.Combine(hl, d);
                 if (Directory.Exists(full) && !Directory.EnumerateFileSystemEntries(full).Any()) Directory.Delete(full);
@@ -310,7 +564,7 @@ namespace CsArabicDub
     {
         TextBox pathBox, logBox;
         Label status;
-        CheckBox cbRadio, cbMenus, cbCz, cbCs16;
+        CheckBox cbRadio, cbMenus, cbUi, cbChat, cbCz, cbCs16;
         Button install, uninstall, browse;
 
         public MainForm()
@@ -326,7 +580,7 @@ namespace CsArabicDub
 
             var title = new Label
             {
-                Text = "دبلجة عربية لأوامر الراديو والبوتات\nArabic voices for radio commands & bots",
+                Text = "كاونتر سترايك بالعربي: أصوات وواجهة\nCounter-Strike in Arabic: voices & interface",
                 Font = new Font("Segoe UI", 14f, FontStyle.Bold),
                 AutoSize = false, Location = new Point(16, 12), Size = new Size(690, 64),
                 TextAlign = ContentAlignment.MiddleCenter
@@ -350,6 +604,8 @@ namespace CsArabicDub
             int y = 176;
             cbRadio = AddCheck("أصوات أوامر الراديو بالعربي (Z / X / C)  —  Arabic radio command voices", ref y);
             cbMenus = AddCheck("قوائم الراديو ورسائل الدردشة بالعربي  —  Arabic radio menus & chat text", ref y);
+            cbUi = AddCheck("واجهة اللعبة كاملة بالعربي + خط تجوال (الشراء، النتائج، الأماكن، القائمة)  —  Full Arabic game interface + Tajawal font", ref y);
+            cbChat = AddCheck("الكتابة بالعربي في الدردشة (Y / U) — برنامج صغير يعمل مع ويندوز  —  Arabic typing in chat (small helper, starts with Windows)", ref y);
             cbCz = AddCheck("أصوات البوتات بالعربي في Condition Zero  —  Arabic bot voices in CZ", ref y);
             cbCs16 = AddCheck("أصوات البوتات بالعربي في CS 1.6 (سيرفرات البوتات)  —  Arabic bot voices in CS 1.6 servers", ref y);
 
@@ -405,7 +661,7 @@ namespace CsArabicDub
                 var inst = new Installer(pathBox.Text.Trim(), Log);
                 if (doInstall)
                 {
-                    inst.Install(new Options { RadioVoices = cbRadio.Checked && cbRadio.Enabled, MenuText = cbMenus.Checked, CzBots = cbCz.Checked && cbCz.Enabled, Cs16Bots = cbCs16.Checked && cbCs16.Enabled });
+                    inst.Install(new Options { RadioVoices = cbRadio.Checked && cbRadio.Enabled, MenuText = cbMenus.Checked, Interface = cbUi.Checked, ChatHelper = cbChat.Checked, CzBots = cbCz.Checked && cbCz.Enabled, Cs16Bots = cbCs16.Checked && cbCs16.Enabled });
                     Log("");
                     Log("تم التثبيت بنجاح! شغّل اللعبة واستمتع.  Done! Start the game and enjoy.");
                     Log("ملاحظة: إذا قمت بـ Verify Integrity في Steam ستعود الملفات الأصلية — شغّل المثبّت من جديد.");
@@ -452,9 +708,10 @@ namespace CsArabicDub
                     for (int i = 0; i < args.Length - 1; i++) if (args[i].ToLowerInvariant() == "/path") path = args[i + 1];
                     if (path == null) { var d = Installer.FindHalfLifeDirs(); if (d.Count == 0) throw new Exception("Half-Life folder not found, use /path"); path = d[0]; }
                     log("Half-Life: " + path);
+                    if (Installer.GameRunning() && !a.Contains("/force")) throw new Exception("Close Counter-Strike first (hl.exe is running) - or pass /force");
                     var inst = new Installer(path, log);
                     if (a.Contains("/install"))
-                        inst.Install(new Options { RadioVoices = !a.Contains("/noradio"), MenuText = !a.Contains("/nomenus"), CzBots = !a.Contains("/nocz"), Cs16Bots = !a.Contains("/nocs16bots") });
+                        inst.Install(new Options { RadioVoices = !a.Contains("/noradio"), MenuText = !a.Contains("/nomenus"), Interface = !a.Contains("/noui"), ChatHelper = !a.Contains("/nochat"), CzBots = !a.Contains("/nocz"), Cs16Bots = !a.Contains("/nocs16bots") });
                     else inst.Uninstall();
                     log("OK");
                 }

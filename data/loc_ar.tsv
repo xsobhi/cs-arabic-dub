@@ -1,0 +1,1849 @@
+Cstrike_TitlesTXT_AK47	CV-47
+Cstrike_TitlesTXT_Accept_Radio	يتم الآن استقبال رسائل الراديو
+Cstrike_TitlesTXT_Alias_Not_Avail	\"%s1\"\nغير متاح لفريقك للشراء.
+Cstrike_TitlesTXT_All_Teams_Full	جميع الفرق ممتلئة!
+Cstrike_TitlesTXT_Already_Have_Kevlar	لديك سترة واقية بالفعل!
+Cstrike_TitlesTXT_Already_Have_One	لديك هذا بالفعل!
+Cstrike_TitlesTXT_Arctic_Avengers	Arctic Avengers
+Cstrike_TitlesTXT_AutoShotgun	بندقية خرطوش آلية
+Cstrike_TitlesTXT_Auto_Team_Balance_Next_Round	*** موازنة الفرق تلقائيا في الجولة القادمة ***
+Cstrike_TitlesTXT_Banned_For_Killing_Teammates	يتم حظرك من السيرفر لقتلك عددا كبيرا من زملائك
+Cstrike_TitlesTXT_Bomb_Defusal_Kit	عدة تفكيك القنبلة
+Cstrike_TitlesTXT_Bomb_Planted	تم زرع القنبلة!
+Cstrike_TitlesTXT_Buy_machineguns	شراء رشاشات ثقيلة
+Cstrike_TitlesTXT_Buy_prim_ammo	شراء ذخيرة السلاح الأساسي
+Cstrike_TitlesTXT_Buy_sec_ammo	شراء ذخيرة السلاح الثانوي
+Cstrike_TitlesTXT_Buy_smgs	شراء رشاشات خفيفة
+Cstrike_TitlesTXT_C4_Arming_Cancelled	تم إلغاء تسلسل التفعيل. \nلا يمكن وضع C4 إلا في موقع القنبلة.
+Cstrike_TitlesTXT_C4_Plant_At_Bomb_Spot	يجب زرع C4 في موقع القنبلة!
+Cstrike_TitlesTXT_CAM_OPTIONS	خيارات الكاميرا
+Cstrike_TitlesTXT_CT_Forces	قوات CT
+Cstrike_TitlesTXT_CTs_Full	فريق CT ممتلئ!
+Cstrike_TitlesTXT_CTs_Win	فوز مكافحة الإرهاب!
+Cstrike_TitlesTXT_Cannot_Buy_This	لا يمكنك شراء هذا الغرض!
+Cstrike_TitlesTXT_Cannot_Switch_From_VIP	أنت الشخصية المهمة (VIP)!\nلا يمكنك تبديل دورك الآن.
+Cstrike_TitlesTXT_Cannot_Vote_Need_More_People	لا يمكنك التصويت على خريطة بمفردك!
+Cstrike_TitlesTXT_Cant_buy	مرت %s1 ثانية.\nلا يمكنك شراء أي شيء الآن!
+Cstrike_TitlesTXT_Command_Not_Available	هذا الأمر غير متاح لك حاليا
+Cstrike_TitlesTXT_Cstrike_Already_Own_Weapon	تملك هذا السلاح بالفعل.
+Cstrike_TitlesTXT_DEAD	ميت
+Cstrike_TitlesTXT_Defusal_Kit	عدة التفكيك
+Cstrike_TitlesTXT_Defusing_Bomb_Without_Defuse_Kit	تفكيك القنبلة بدون عدة التفكيك.
+Cstrike_TitlesTXT_Dual40	.40 Dual
+Cstrike_TitlesTXT_ESFiveSeven	Five-Seven
+Cstrike_TitlesTXT_Enemy	العدو
+Cstrike_TitlesTXT_Enemy_spotted	تم رصد العدو.
+Cstrike_TitlesTXT_Escaping_Terrorists_Neutralized	تم تحييد جميع\nالإرهابيين الهاربين!
+Cstrike_TitlesTXT_Famas	Clarion 5.56
+Cstrike_TitlesTXT_FiveSeven	ES Five-Seven
+Cstrike_TitlesTXT_Follow_me	اتبعوني.
+Cstrike_TitlesTXT_G3SG1	بندقية قنص نصف آلية D3/AU-1
+Cstrike_TitlesTXT_GIGN	GIGN
+Cstrike_TitlesTXT_Galil	IDF Defender
+Cstrike_TitlesTXT_Game_added_position	تمت إضافتك إلى المركز %s1 من 5
+Cstrike_TitlesTXT_Game_bomb_pickup	%s1 التقط القنبلة
+Cstrike_TitlesTXT_Game_disconnected	%s1 غادر اللعبة
+Cstrike_TitlesTXT_Game_in_position	أنت بالفعل في المركز %s1 من 5
+Cstrike_TitlesTXT_Game_join_ct_auto	%s1 ينضم إلى قوات مكافحة الإرهاب (تلقائيا)
+Cstrike_TitlesTXT_Game_join_terrorist_auto	%s1 ينضم إلى قوات الإرهابيين (تلقائيا)
+Cstrike_TitlesTXT_Game_no_timelimit	* بلا وقت محدد *
+Cstrike_TitlesTXT_Game_required_votes	عدد الأصوات المطلوبة لخريطة جديدة = %s1
+Cstrike_TitlesTXT_Game_teammate_attack	%s1 هاجم زميلا
+Cstrike_TitlesTXT_Game_timelimit	الوقت المتبقي:  %s1:%s2
+Cstrike_TitlesTXT_Game_vote_cast	تم التصويت ضد اللاعب # %s1
+Cstrike_TitlesTXT_Game_vote_player_not_found	لم يتم العثور على اللاعب # %s1
+Cstrike_TitlesTXT_Game_vote_usage	الاستخدام:  vote <id>
+Cstrike_TitlesTXT_Game_votemap_usage	الاستخدام:  votemap <id>
+Cstrike_TitlesTXT_Get_in_position_and_wait	اتخذوا مواقعكم وانتظروا إشارتي.
+Cstrike_TitlesTXT_Glock18	مسدس 9X19mm
+Cstrike_TitlesTXT_Got_bomb	لقد التقطت القنبلة!
+Cstrike_TitlesTXT_Guerilla_Warfare	Guerilla Warfare
+Cstrike_TitlesTXT_Health	الصحة
+Cstrike_TitlesTXT_Hint_cannot_play_because_tk	لا يسمح لك باللعب في هذه\nالجولة لأنك قتلت زميلا في الجولة السابقة.
+Cstrike_TitlesTXT_Hint_careful_around_teammates	احذر!\nلن يتم التسامح مع قتل الزملاء!
+Cstrike_TitlesTXT_Hint_hostage_rescue_zone	أنت في منطقة إنقاذ الرهائن.\nاعثر على الرهائن وأحضرهم إلى هنا!
+Cstrike_TitlesTXT_Hint_lost_money	خسرت مالا بسبب قتل رهينة.
+Cstrike_TitlesTXT_Hint_press_buy_to_purchase	اضغط مفتاح BUY لشراء المعدات.
+Cstrike_TitlesTXT_Hint_prevent_hostage_rescue	امنع مكافحة الإرهاب من\nإنقاذ الرهائن!
+Cstrike_TitlesTXT_Hint_rescue_the_hostages	أنقذ الرهائن لتحصل على المال!
+Cstrike_TitlesTXT_Hint_spotted_a_friend	لقد رصدت زميلا.
+Cstrike_TitlesTXT_Hint_terrorist_escape_zone	أنت في منطقة هروب الإرهابيين.\nامنع الإرهابيين من الوصول إلى هنا!
+Cstrike_TitlesTXT_Hint_try_not_to_injure_teammates	حاول ألا تصيب زملاءك.
+Cstrike_TitlesTXT_Hint_use_nightvision	اضغط مفتاح NIGHTVISION لتشغيل/إيقاف نظارة الرؤية الليلية.\nيمكن ضبط الرؤية الليلية بكتابة:\n+nvgadjust\n-nvgadjust\nفي الكونسول.
+Cstrike_TitlesTXT_Hint_you_are_in_targetzone	أنت في منطقة الهدف.\nاختر القنبلة من معداتك\nوازرعها بالضغط المستمر على FIRE!
+Cstrike_TitlesTXT_Hint_you_have_the_bomb	معك القنبلة!\nاعثر على منطقة الهدف أو اترك (DROP)\nالقنبلة لإرهابي آخر.
+Cstrike_TitlesTXT_Hostage	رهينة
+Cstrike_TitlesTXT_Hostages_Not_Rescued	لم يتم إنقاذ الرهائن!
+Cstrike_TitlesTXT_Ignore_Broadcast_Team_Messages	يتم الآن تجاهل رسائل الفريق/العامة
+Cstrike_TitlesTXT_In_position	أنا في موقعي.
+Cstrike_TitlesTXT_KM45Tactical	K&M .45
+Cstrike_TitlesTXT_Kevlar	سترة واقية
+Cstrike_TitlesTXT_Kevlar_Vest	سترة واقية
+Cstrike_TitlesTXT_Killed_Hostage	لقد قتلت رهينة!
+Cstrike_TitlesTXT_Krieg550	Krieg 550
+Cstrike_TitlesTXT_L337_Krew	Elite Crew
+Cstrike_TitlesTXT_Leone12	12 Gauge
+Cstrike_TitlesTXT_M4A1	Maverick M4A1 Carbine
+Cstrike_TitlesTXT_Mac10	Ingram Mac-10
+Cstrike_TitlesTXT_MachineGuns	رشاشات ثقيلة
+Cstrike_TitlesTXT_Map_Description_not_available	وصف الخريطة غير متاح.
+Cstrike_TitlesTXT_Map_descr_not_avail	وصف الخريطة غير متاح.
+Cstrike_TitlesTXT_Menu_OK	موافق
+Cstrike_TitlesTXT_Mic_Volume	مستوى صوت الميكروفون
+Cstrike_TitlesTXT_Name_change_at_respawn	سيتم تغيير اسمك بعد عودتك التالية إلى اللعب.
+Cstrike_TitlesTXT_Negative	سلبي.
+Cstrike_TitlesTXT_NightVision	نظارة الرؤية الليلية
+Cstrike_TitlesTXT_No_longer_hear_that_player	لن تسمع صوت هذا اللاعب بعد الآن.
+Cstrike_TitlesTXT_OBS_CHASE_FREE	كاميرا متابعة حرة
+Cstrike_TitlesTXT_OBS_IN_EYE	منظور الشخص الأول
+Cstrike_TitlesTXT_OBS_MAP_FREE	خريطة عامة حرة
+Cstrike_TitlesTXT_OBS_ROAMING	رؤية حرة
+Cstrike_TitlesTXT_Only_CT_Can_Move_Hostages	لا يحرك الرهائن إلا فريق مكافحة الإرهاب!
+Cstrike_TitlesTXT_P228Compact	228
+Cstrike_TitlesTXT_Phoenix_Connexion	Phoenix Connexion
+Cstrike_TitlesTXT_Player	لاعب
+Cstrike_TitlesTXT_Prim_Ammo	ذخيرة أساسية
+Cstrike_TitlesTXT_Report_in_team	أبلغوا عن وضعكم يا فريق.
+Cstrike_TitlesTXT_Rifles	بنادق هجومية
+Cstrike_TitlesTXT_Round_Draw	تعادل في الجولة!
+Cstrike_TitlesTXT_SCORE	النتيجة
+Cstrike_TitlesTXT_SG550	Krieg 550 Commando
+Cstrike_TitlesTXT_SMGs	رشاشات خفيفة
+Cstrike_TitlesTXT_Schmidt	Schmidt
+Cstrike_TitlesTXT_Scout	Schmidt Scout
+Cstrike_TitlesTXT_Sec_Ammo	ذخيرة ثانوية
+Cstrike_TitlesTXT_Selection_Not_Available	الاختيار غير متاح
+Cstrike_TitlesTXT_Sidearm9X19mm	9X19mm
+Cstrike_TitlesTXT_Speaker_Volume	مستوى صوت السماعات
+Cstrike_TitlesTXT_Spec_Duck	اضغط DUCK لفتح قائمة المشاهدة
+Cstrike_TitlesTXT_Spec_Help_Title	وضع المشاهدة
+Cstrike_TitlesTXT_Spec_Map	الخريطة
+Cstrike_TitlesTXT_Spec_Mode2	كاميرا متابعة حرة
+Cstrike_TitlesTXT_Spec_Mode4	منظور الشخص الأول
+Cstrike_TitlesTXT_Spec_Mode6	الخريطة العامة مع المتابعة
+Cstrike_TitlesTXT_Spec_NoTarget	لا توجد أهداف صالحة. لا يمكن التبديل إلى وضع كاميرا المتابعة.
+Cstrike_TitlesTXT_Spec_Not_In_Spectator_Mode	** أنت لست في وضع المشاهدة.
+Cstrike_TitlesTXT_Spec_Replay	إعادة فورية
+Cstrike_TitlesTXT_Spec_Time	الوقت
+Cstrike_TitlesTXT_Stick_together_team	ابقوا معاً يا فريق.
+Cstrike_TitlesTXT_SubMachineGun	رشاش خفيف
+Cstrike_TitlesTXT_Switch_To_BurstFire	تم التبديل إلى وضع الرشقات
+Cstrike_TitlesTXT_Switch_To_SemiAuto	تم التبديل إلى الوضع نصف الآلي
+Cstrike_TitlesTXT_TRAINING1	استخدم مفتاح BUY لشراء:\n      - رشاش خفيف\n      - ذخيرة أساسية
+Cstrike_TitlesTXT_TRAINING3	استخدم مفتاح BUY لشراء:\n     - قنبلة دخانية
+Cstrike_TitlesTXT_TRAINING5	ضع C4 ثم انسحب إلى مكان آمن.
+Cstrike_TitlesTXT_TRAINING7	حدد مكان الرهائن وأنقذهم.
+Cstrike_TitlesTXT_TactShield_Desc	درع تكتيكي
+Cstrike_TitlesTXT_Target_Bombed	تم تفجير الهدف بنجاح!
+Cstrike_TitlesTXT_Team_AutoAssign	اختيار تلقائي
+Cstrike_TitlesTXT_Terrorist_Escaped	هرب إرهابي!
+Cstrike_TitlesTXT_Terrorist_cant_buy	لا يسمح للإرهابيين\nبشراء أي شيء في هذه الخريطة!
+Cstrike_TitlesTXT_Terrorists_Full	فريق الإرهابيين ممتلئ!
+Cstrike_TitlesTXT_Terrorists_Win	فوز الإرهابيين!
+Cstrike_TitlesTXT_Title_ct_model_selection	اختيار شخصية CT
+Cstrike_TitlesTXT_Title_gign	GIGN الفرنسية
+Cstrike_TitlesTXT_Title_machinegun_selection	اختيار رشاش ثقيل
+Cstrike_TitlesTXT_Title_rifle_selection	اختيار بندقية
+Cstrike_TitlesTXT_Title_seal_team	Seal Team 6 الأمريكية (DEVGRU)
+Cstrike_TitlesTXT_Title_shotgun_selection	اختيار بندقية خرطوش
+Cstrike_TitlesTXT_Title_terrorist_model_selection	اختيار شخصية الإرهابي
+Cstrike_TitlesTXT_Too_Many_Terrorists	عدد الإرهابيين كبير جدا!
+Cstrike_TitlesTXT_USP45	K&M .45 Tactical
+Cstrike_TitlesTXT_Unmuted	ألغيت كتم صوت %s1.
+Cstrike_TitlesTXT_VIP_Assassinated	تم اغتيال الشخصية المهمة (VIP)!
+Cstrike_TitlesTXT_VIP_Not_Escaped	لم تهرب الشخصية المهمة (VIP)!
+Cstrike_TitlesTXT_VOICE	الصوت
+Cstrike_TitlesTXT_Vote	%s1 :  %s2 (%s3 صوت)
+Cstrike_TitlesTXT_WINS	الانتصارات
+Cstrike_TitlesTXT_Weapon_Cannot_Be_Dropped	لا يمكن رمي هذا السلاح
+Cstrike_TitlesTXT_XM1014	بندقية خرطوش آلية Leone YG1265
+Cstrike_TitlesTXT_mp5navy	رشاش خفيف K&M
+Cstrike_TitlesTXT_Humans_Join_Team_CT	يمكن للاعبين البشر الانضمام إلى CT فقط!
+Cstrike_TitlesTXT_Task_Complete_Solo	أنجزت مهمة!
+Cstrike_TitlesTXT_Accept_All_Messages	يتم الآن استقبال جميع الرسائل النصية
+Cstrike_TitlesTXT_Affirmative	مفهوم.
+Cstrike_TitlesTXT_All_Hostages_Rescued	تم إنقاذ جميع الرهائن!
+Cstrike_TitlesTXT_All_VIP_Slots_Full	امتلأت جميع خانات VIP الخمس.\nيرجى المحاولة لاحقاً.
+Cstrike_TitlesTXT_Already_Have_Kevlar_Helmet	لديك سترة واقية وخوذة بالفعل!
+Cstrike_TitlesTXT_ArcticWarfareMagnum	Magnum Sniper Rifle
+Cstrike_TitlesTXT_Aug	Bullpup
+Cstrike_TitlesTXT_Auto_Select	اختيار تلقائي
+Cstrike_TitlesTXT_BOMB	القنبلة
+Cstrike_TitlesTXT_Beretta96G	.40 Dual Elites
+Cstrike_TitlesTXT_Bomb_Defused	تم تفكيك القنبلة!
+Cstrike_TitlesTXT_Buy_equipment	شراء المعدات
+Cstrike_TitlesTXT_Buy_pistols	شراء مسدسات
+Cstrike_TitlesTXT_Buy_rifles	شراء بنادق هجومية
+Cstrike_TitlesTXT_Buy_shotguns	شراء بنادق خرطوش
+Cstrike_TitlesTXT_C4_Activated_At_Bomb_Spot	يجب تفعيل C4 في موقع القنبلة
+Cstrike_TitlesTXT_C4_Defuse_Must_Be_On_Ground	يجب أن تكون على الأرض\nلتفكيك القنبلة!
+Cstrike_TitlesTXT_C4_Plant_Must_Be_On_Ground	يجب أن تقف على\nالأرض لزرع C4!
+Cstrike_TitlesTXT_CLASS	الفئة
+Cstrike_TitlesTXT_CT_cant_buy	لا يسمح لمكافحة الإرهاب بشراء\nأي شيء في هذه الخريطة!
+Cstrike_TitlesTXT_CTs_PreventEscape	منعت مكافحة الإرهاب معظم\nالإرهابيين من الهروب!
+Cstrike_TitlesTXT_Cannot_Be_Spectator	لا يمكنك أن تصبح مشاهداً.
+Cstrike_TitlesTXT_Cannot_Carry_Anymore	لا يمكنك حمل المزيد!
+Cstrike_TitlesTXT_Cannot_Vote_Map	لا يمكنك التصويت خلال أول 3 دقائق من خريطة جديدة
+Cstrike_TitlesTXT_Cannot_Vote_With_Less_Than_Three	لا يمكنك التصويت وفي فريقك أقل من ثلاثة لاعبين
+Cstrike_TitlesTXT_Class_descr_not_avail	وصف الفئة غير متوفر.
+Cstrike_TitlesTXT_Cover_me	غطّني!
+Cstrike_TitlesTXT_D3AU1	D3AU1
+Cstrike_TitlesTXT_DEATHS	الوفيات
+Cstrike_TitlesTXT_Defusing_Bomb_With_Defuse_Kit	جاري تفكيك القنبلة باستخدام عدة التفكيك.
+Cstrike_TitlesTXT_DesertEagle	Night Hawk .50C
+Cstrike_TitlesTXT_ESC90	ES C90
+Cstrike_TitlesTXT_ESM249	ES M249
+Cstrike_TitlesTXT_Enemy_down	سقط العدو.
+Cstrike_TitlesTXT_Equipment	المعدات
+Cstrike_TitlesTXT_FNP90	ES C90
+Cstrike_TitlesTXT_Fire_in_the_hole	انتبهوا! قنبلة!
+Cstrike_TitlesTXT_Flashbang	قنبلة صاعقة
+Cstrike_TitlesTXT_Friend	زميل
+Cstrike_TitlesTXT_GAMESAVED	تم الحفظ
+Cstrike_TitlesTXT_GSG_9	GSG-9
+Cstrike_TitlesTXT_Game_Commencing	بدء المباراة!
+Cstrike_TitlesTXT_Game_bomb_drop	أسقط %s1 القنبلة
+Cstrike_TitlesTXT_Game_connected	اتصل %s1
+Cstrike_TitlesTXT_Game_idle_kick	تم طرد %s1 لعدم نشاطه لفترة طويلة
+Cstrike_TitlesTXT_Game_join_ct	ينضم %s1 إلى قوات مكافحة الإرهاب
+Cstrike_TitlesTXT_Game_join_terrorist	ينضم %s1 إلى قوات الإرهابيين
+Cstrike_TitlesTXT_Game_kicked	تم طرد %s1
+Cstrike_TitlesTXT_Game_radio	%s1 (راديو): %s2
+Cstrike_TitlesTXT_Game_scoring	لن يبدأ احتساب النتائج حتى يضم كلا الفريقين لاعبين
+Cstrike_TitlesTXT_Game_teammate_kills	قتل الزملاء: %s1 من 3
+Cstrike_TitlesTXT_Game_unknown_command	أمر غير معروف: %s1
+Cstrike_TitlesTXT_Game_vote_not_yourself	لا يمكنك التصويت لطرد نفسك!
+Cstrike_TitlesTXT_Game_vote_players_on_your_team	يمكنك التصويت للاعبي فريقك فقط
+Cstrike_TitlesTXT_Game_voted_for_map	قمت بالتصويت للخريطة رقم %s1
+Cstrike_TitlesTXT_Game_will_restart_in	ستبدأ اللعبة من جديد خلال %s1 %s2
+Cstrike_TitlesTXT_Get_out_of_there	اخرجوا من هناك، ستنفجر!
+Cstrike_TitlesTXT_Go_go_go	انطلقوا انطلقوا انطلقوا!
+Cstrike_TitlesTXT_Got_defuser	التقطت عدة التفكيك!
+Cstrike_TitlesTXT_HE_Grenade	قنبلة متفجرة
+Cstrike_TitlesTXT_High_Explosive_Grenade	قنبلة شديدة الانفجار
+Cstrike_TitlesTXT_Hint_careful_around_hostages	احذر قرب الرهائن.\nستخسر مالاً إذا قتلت رهينة.
+Cstrike_TitlesTXT_Hint_ct_vip_zone	أنت في منطقة هروب VIP.\nرافق الشخصية المهمة (VIP) إلى إحدى هذه المناطق!
+Cstrike_TitlesTXT_Hint_lead_hostage_to_rescue_point	اصطحب الرهينة إلى منطقة الإنقاذ!\nيمكنك ضغط USE على الرهينة مجدداً\nليتوقف عن اللحاق بك.
+Cstrike_TitlesTXT_Hint_out_of_ammo	نفدت ذخيرتك.\nعد إلى منطقة الشراء لشراء المزيد.
+Cstrike_TitlesTXT_Hint_press_use_so_hostage_will_follow	اضغط USE لتجعل الرهينة تتبعك.
+Cstrike_TitlesTXT_Hint_removed_for_next_hostage_killed	إذا قتلت رهينة أخرى، \nسيتم طردك من السيرفر.
+Cstrike_TitlesTXT_Hint_reward_for_killing_vip	كوفئت بـ $2500 لقتلك الشخصية المهمة (VIP)!
+Cstrike_TitlesTXT_Hint_spotted_an_enemy	لقد رصدت عدواً.
+Cstrike_TitlesTXT_Hint_terrorist_vip_zone	أنت في منطقة هروب VIP.\nامنع الشخصية المهمة (VIP) من الوصول إلى أي من هذه المناطق.
+Cstrike_TitlesTXT_Hint_use_hostage_to_stop_him	يمكنك ضغط USE على الرهينة مجدداً\nليتوقف عن اللحاق بك.
+Cstrike_TitlesTXT_Hint_win_round_by_killing_enemy	قتلت عدواً!\nاربح الجولة بالقضاء على\nقوات العدو.
+Cstrike_TitlesTXT_Hint_you_are_the_vip	أنت الشخصية المهمة (VIP)\nتوجه إلى مناطق الأمان!
+Cstrike_TitlesTXT_Hold_this_position	حافظوا على هذا الموقع.
+Cstrike_TitlesTXT_Hostage_down	سقطت رهينة.
+Cstrike_TitlesTXT_Ignore_Broadcast_Messages	يتم الآن تجاهل الرسائل العامة
+Cstrike_TitlesTXT_Ignore_Radio	يتم الآن تجاهل رسائل الراديو
+Cstrike_TitlesTXT_Injured_Hostage	لقد جرحت رهينة!
+Cstrike_TitlesTXT_KMUMP45	K&M UMP45
+Cstrike_TitlesTXT_Kevlar_Helmet	سترة واقية + خوذة
+Cstrike_TitlesTXT_Kevlar_Vest_Ballistic_Helmet	سترة واقية + خوذة باليستية
+Cstrike_TitlesTXT_Killed_Teammate	لقد قتلت زميلاً!
+Cstrike_TitlesTXT_Krieg552	Krieg 552
+Cstrike_TitlesTXT_LATENCY	البنق
+Cstrike_TitlesTXT_M249	ES M249 Para
+Cstrike_TitlesTXT_M4A1_Short	M4A1
+Cstrike_TitlesTXT_Mac10_Short	Mac-10
+Cstrike_TitlesTXT_Magnum	Magnum
+Cstrike_TitlesTXT_Map_Vote_Extend	تم تمديد الخريطة لمدة 30 دقيقة
+Cstrike_TitlesTXT_Menu_Cancel	إلغاء
+Cstrike_TitlesTXT_Menu_Spectate	مشاهدة
+Cstrike_TitlesTXT_Muted	لقد كتمت صوت %s1.
+Cstrike_TitlesTXT_Need_backup	أحتاج دعماً.
+Cstrike_TitlesTXT_NightHawk	Night Hawk
+Cstrike_TitlesTXT_Nightvision_Goggles	نظارة الرؤية الليلية
+Cstrike_TitlesTXT_Not_Enough_Money	لا تملك مالاً كافياً!
+Cstrike_TitlesTXT_OBS_CHASE_LOCKED	كاميرا المتابعة المثبتة
+Cstrike_TitlesTXT_OBS_MAP_CHASE	متابعة على الخريطة العامة
+Cstrike_TitlesTXT_OBS_NONE	خيارات الكاميرا
+Cstrike_TitlesTXT_Only_1_Team_Change	يسمح بتغيير الفريق مرة واحدة فقط.
+Cstrike_TitlesTXT_P228	228 Compact
+Cstrike_TitlesTXT_PLAYERS	اللاعبون
+Cstrike_TitlesTXT_Pistols	مسدسات
+Cstrike_TitlesTXT_Player_plural	لاعبين
+Cstrike_TitlesTXT_Regroup_team	أعيدوا التجمّع يا فريق.
+Cstrike_TitlesTXT_Reporting_in	أبلّغ عن وضعي.
+Cstrike_TitlesTXT_Roger_that	علم وينفذ.
+Cstrike_TitlesTXT_SAS	SAS
+Cstrike_TitlesTXT_SCORES	  النتائج
+Cstrike_TitlesTXT_SG552	Krieg 552 Commando
+Cstrike_TitlesTXT_SPECT_OPTIONS	الخيارات
+Cstrike_TitlesTXT_SchmidtMP	Schmidt MP
+Cstrike_TitlesTXT_Seal_Team_6	Seal Team 6
+Cstrike_TitlesTXT_Sector_clear	القطاع آمن.
+Cstrike_TitlesTXT_Shotguns	بنادق خرطوش
+Cstrike_TitlesTXT_Smoke_Grenade	قنبلة دخانية
+Cstrike_TitlesTXT_Spec_Auto	تلقائي
+Cstrike_TitlesTXT_Spec_Help_Text	استخدم المفاتيح التالية لتغيير أنماط العرض:\n\n FIRE1 - متابعة اللاعب التالي\n FIRE2 - متابعة اللاعب السابق\n JUMP - تغيير وضع العرض\n USE - تغيير وضع النافذة المصغرة\n \n DUCK  - تفعيل قائمة المشاهد\n  \nفي وضع الخريطة العامة تحرك باستخدام:\n\n MOVELEFT - تحرك يساراً\n MOVERIGHT - تحرك يميناً\n FORWARD - تكبير\n BACK - تصغير\n MOUSE - الدوران حول الخريطة/الهدف
+Cstrike_TitlesTXT_Spec_ListPlayers	قائمة اللاعبين
+Cstrike_TitlesTXT_Spec_Mode1	كاميرا المتابعة المثبتة
+Cstrike_TitlesTXT_Spec_Mode3	رؤية حرة
+Cstrike_TitlesTXT_Spec_Mode5	خريطة عامة حرة
+Cstrike_TitlesTXT_Spec_NoPlayers	لا يوجد لاعبون لمشاهدتهم
+Cstrike_TitlesTXT_Spec_No_PIP	ميزة الصورة داخل الصورة غير متاحة\nفي منظور الشخص الأول أثناء اللعب.
+Cstrike_TitlesTXT_Spec_Not_Valid_Choice	** لا يسمح لك بمشاهدة هذا اللاعب.
+Cstrike_TitlesTXT_Spec_Slow_Motion	حركة بطيئة
+Cstrike_TitlesTXT_Spectators	المشاهدون
+Cstrike_TitlesTXT_Storm_the_front	اقتحموا من الأمام!
+Cstrike_TitlesTXT_Super90	Leone 12 Gauge Super
+Cstrike_TitlesTXT_Switch_To_FullAuto	تم التحويل إلى الوضع الآلي
+Cstrike_TitlesTXT_TEAMS	الفرق
+Cstrike_TitlesTXT_TRAINING2	استخدم مفتاح BUY لشراء:\n- Magnum Sniper Rifle
+Cstrike_TitlesTXT_TRAINING4	خذ C4 من على الطاولة.
+Cstrike_TitlesTXT_TRAINING6	فكك القنبلة بالضغط المستمر\nعلى مفتاح USE.
+Cstrike_TitlesTXT_TactShield	درع تكتيكي
+Cstrike_TitlesTXT_Taking_fire	أتعرّض لإطلاق نار... أحتاج مساعدة!
+Cstrike_TitlesTXT_Target_Saved	تمت حماية الهدف!
+Cstrike_TitlesTXT_Team_fall_back	تراجعوا يا فريق!
+Cstrike_TitlesTXT_Terrorist_Forces	قوات الإرهابيين
+Cstrike_TitlesTXT_Terrorists_Escaped	هرب الإرهابيون!
+Cstrike_TitlesTXT_Terrorists_Not_Escaped	لم يهرب الإرهابيون!
+Cstrike_TitlesTXT_Title_SelectYourTeam	اختر فريقك
+Cstrike_TitlesTXT_Title_equipment_selection	اختيار المعدات
+Cstrike_TitlesTXT_Title_gsg9	GSG-9 الألمانية
+Cstrike_TitlesTXT_Title_pistol_selection	اختيار المسدس
+Cstrike_TitlesTXT_Title_sas	القوات الجوية الخاصة البريطانية (SAS)
+Cstrike_TitlesTXT_Title_select_category_of_purchase	اختر فئة الشراء
+Cstrike_TitlesTXT_Title_smg_selection	اختيار الرشاش الخفيف
+Cstrike_TitlesTXT_Too_Many_CTs	عدد لاعبي مكافحة الإرهاب كبير جداً!
+Cstrike_TitlesTXT_UMP45	K&M UMP45
+Cstrike_TitlesTXT_Unassigned	بلا فريق
+Cstrike_TitlesTXT_VIP	VIP
+Cstrike_TitlesTXT_VIP_Escaped	هربت الشخصية المهمة (VIP)!
+Cstrike_TitlesTXT_VIP_cant_buy	أنت الشخصية المهمة (VIP).\nلا يمكنك شراء أي شيء!
+Cstrike_TitlesTXT_Voice_Properties	خصائص الصوت
+Cstrike_TitlesTXT_Votes	%s1 :  %s2 (%s3 أصوات)
+Cstrike_TitlesTXT_Wait_3_Seconds	يرجى الانتظار 3 ثوان.
+Cstrike_TitlesTXT_Weapon_Not_Available	هذا السلاح غير متاح لك!
+Cstrike_TitlesTXT_You_take_the_point	تولَّ أنت المقدّمة.
+Cstrike_TitlesTXT_tmp	Schmidt Machine Pistol
+Cstrike_TitlesTXT_Humans_Join_Team_T	يمكن للاعبين البشر أن يكونوا إرهابيين فقط!
+Cstrike_Tutor_Off	إيقاف
+Cstrike_Tutor_Beginner	تشغيل
+Cstrike_Tutor_Advanced	متقدم
+CStrike_Tutor_Enabled	تفعيل المدرب
+CStrike_Tutor_Toggle	تشغيل/إيقاف المدرب
+Cstrike_Tutor_You_See_Enemy	لقد رصدت عدواً.
+Cstrike_Tutor_You_See_Friend	لقد رصدت زميلاً.
+Cstrike_Tutor_You_See_Enemy_Corpse	هذه جثة عدو.
+Cstrike_Tutor_You_See_Friend_Corpse	هذه جثة زميل.
+Cstrike_Tutor_You_see_Breakable	هذا الشيء قابل للكسر.\nجرب إطلاق النار عليه!
+Cstrike_Tutor_You_Fired_A_Shot	لقد أطلقت النار من سلاحك.
+Cstrike_Tutor_You_Should_Reload	ذخيرتك على وشك النفاد.\nعليك إعادة تعبئة سلاحك.\n(الافتراضي: R)
+Cstrike_Tutor_You_Are_Out_Of_Ammo	نفدت ذخيرة سلاحك تماماً.\nبدّل إلى سلاح آخر.\n(الافتراضي: 1 أو 2 أو 3)
+Cstrike_Tutor_You_Killed_A_Teammate	لقد قتلت زميلاً!\n\nآخر الزملاء القتلى:\n%s1
+Cstrike_Tutor_You_Killed_Player	لقد قتلت عدواً.\n\nالأعداء المتبقون: %s1\n\nآخر الأعداء القتلى:\n%s2
+Cstrike_Tutor_You_Killed_Player_One_left	لقد قتلت عدواً.\n\nبقي عدو واحد فقط.\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_You_Killed_Last_Enemy	لقد قتلت آخر عدو!\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_You_Killed_Player_Headshot	لقد قتلت عدواً\nبطلقة في الرأس (هيدشوت).\n\nالأعداء المتبقون: %s1\n\nآخر الأعداء القتلى:\n%s2
+Cstrike_Tutor_You_Killed_Player_Headshot_One_left	لقد قتلت عدواً\nبطلقة في الرأس (هيدشوت).\n\nبقي عدو واحد فقط.\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_You_Killed_Last_Enemy_Headshot	لقد قتلت آخر عدو بطلقة في الرأس (هيدشوت)!\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_You_Died	لقد لقيت حتفك.
+Cstrike_Tutor_You_Died_Headshot	لقيت حتفك بطلقة في الرأس (هيدشوت).
+Cstrike_Tutor_You_Fell_To_Your_Death	لقيت حتفك إثر السقوط.\nكن حذراً!
+Cstrike_Tutor_You_Were_Just_Hurt	هذا مؤلم!\nكن حذراً!
+Cstrike_Tutor_You_Have_Been_Shot_At	انتبه!\nهناك من يطلق النار عليك!
+Cstrike_Tutor_You_Attacked_Teammate	لقد جرحت زميلاً!
+Cstrike_Tutor_You_Died_World	لقيت حتفك إثر السقوط! احذر قرب المنحدرات والحواف!
+Cstrike_Tutor_Buy_Time_Begin	بدأت جولة جديدة.\n\nلشراء الأسلحة والمعدات، افتح قائمة الشراء (الافتراضي: B).\nلشراء المعدات تلقائياً، اضغط زر الشراء التلقائي (الافتراضي: F1)
+Cstrike_Tutor_Teammate_Killed	سقط أحد زملائك!\n\nالزملاء المتبقون: %s1\n\nآخر الزملاء القتلى:\n%s2
+Cstrike_Tutor_Teammate_Killed_One_left	سقط أحد زملائك!\n\nبقي لك زميل واحد فقط!\n\nآخر الزملاء القتلى:\n%s1
+Cstrike_Tutor_Last_Teammate_Killed	سقط آخر زملائك!\n\nأنت وحدك الآن...\n\nآخر الزملاء القتلى:\n%s1
+Cstrike_Tutor_Enemy_Killed	سقط أحد الأعداء.\n\nالأعداء المتبقون: %s1\n\nآخر الأعداء القتلى:\n%s2
+Cstrike_Tutor_Enemy_Killed_One_Left	سقط أحد الأعداء.\n\nبقي عدو واحد فقط.\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_Last_Enemy_Killed	سقط آخر عدو!\n\nآخر الأعداء القتلى:\n%s1
+Cstrike_Tutor_You_Spawned	أهلاً بك في Counter-Strike!
+Cstrike_Tutor_You_See_Loose_Weapon	هذا سلاح ملقى على الأرض.\n\nلالتقاطه، أسقط سلاحك أولاً\nثم امش فوقه.\n(الافتراضي: G)
+Cstrike_Tutor_You_See_Loose_Defuser	هذه عدة تفكيك\nملقاة على الأرض.
+Cstrike_Tutor_You_Are_Blind_From_Flashbang	أعمتك قنبلة صاعقة!\n\nسيعود بصرك بعد لحظات...
+Cstrike_Tutor_You_See_Loose_Bomb_T	سقطت القنبلة هنا.\n\nامش فوقها لالتقاطها،\nثم توجه إلى موقع القنبلة وازرعها!
+Cstrike_Tutor_You_See_Loose_Bomb_CT	سقطت القنبلة هنا.\n\nاحرسها وامنع\nالإرهابيين من استعادتها!
+Cstrike_Tutor_You_See_Bomb_Carrier_T	هذا الزميل يحمل القنبلة.\n\nاحمه لكي يتمكن من\nزرعها في موقع القنبلة.
+Cstrike_Tutor_You_See_Bomb_Carrier_CT	هذا الإرهابي يحمل القنبلة!\n\nهاجمه!
+Cstrike_Tutor_You_See_Planted_Bomb_T	زُرعت هذه القنبلة\nوستنفجر قريباً.\n\nدافع عن المنطقة لمنع\nفريق مكافحة الإرهاب من تفكيكها!
+Cstrike_Tutor_You_See_Planted_Bomb_CT	زُرعت هذه القنبلة\nوستنفجر قريباً!\n\nاقترب منها واضغط مطولاً على زر الاستخدام لتفكيكها!\n(الافتراضي: E)
+Cstrike_Tutor_Bomb_Planted_T	زُرعت القنبلة!\n\nاحرص على ألا يفككها\nفريق مكافحة الإرهاب!
+Cstrike_Tutor_Bomb_Planted_CT	زُرعت القنبلة!\n\nفتش مواقع القنبلة\nوفككها قبل أن تنفجر!
+Cstrike_Tutor_You_Are_Bomb_Carrier	أنت تحمل القنبلة.\nخذها إلى موقع القنبلة وازرعها!
+Cstrike_Tutor_Defuse_Without_Kit	شراء عدة التفكيك يتيح لك\nتفكيك القنابل بسرعة أكبر بكثير...
+Cstrike_Tutor_Time_Running_Out_DE_T	الوقت على وشك النفاد!\n\nاحرص على أن تنفجر القنبلة!
+Cstrike_Tutor_Time_Running_Out_DE_CT	الوقت على وشك النفاد!\n\nاصمد أمام الإرهابيين وستفوز!
+Cstrike_Tutor_Bomb_Defused_T	فكك فريق مكافحة الإرهاب القنبلة!\nلقد خسرت هذه الجولة.
+Cstrike_Tutor_Bomb_Defused_CT	تم تفكيك القنبلة!\nفريقك يفوز بهذه الجولة.
+Cstrike_Tutor_You_Defused_Bomb	لقد فككت القنبلة\nفريقك يفوز بهذه الجولة.
+Cstrike_Tutor_Bomb_Exploded_T	انفجرت القنبلة.\nفريقك يفوز بهذه الجولة.
+Cstrike_Tutor_Bomb_Exploded_CT	انفجرت القنبلة.\nالإرهابيون يفوزون بهذه الجولة.
+Cstrike_Tutor_Round_Start_DE_T	بدأت الجولة.\n\nاحرص على تفجير القنبلة\nفي موقع القنبلة!
+Cstrike_Tutor_Round_Start_DE_CT	بدأت الجولة.\n\nامنع الإرهابيين\nمن تفجير قنبلتهم!
+Cstrike_Tutor_You_See_Hostage_T	هذه رهينة.\n\nامنع فريق مكافحة الإرهاب\nمن إنقاذها.
+Cstrike_Tutor_You_See_Hostage_CT	هذه رهينة.\n\nاطلب منها أن تتبعك بالضغط على زر الاستخدام\nعندما تكون قريباً منها.\n(الافتراضي: E)
+Cstrike_Tutor_You_See_Bombsite_T	هذا موقع القنبلة.\n\nيمكن زرع القنبلة هنا.
+Cstrike_Tutor_You_See_Bombsite_T_Bomb	هذا موقع القنبلة.\n\nازرع القنبلة هنا باختيارها (الافتراضي: 5)\nثم اضغط مطولاً على زر الإطلاق.\n(الافتراضي: زر الماوس الأيسر)
+Cstrike_Tutor_You_See_Bombsite_CT	هذا موقع القنبلة.\n\nيمكن زرع القنبلة هنا.
+Cstrike_Tutor_You_Used_Hostage_More_Left	ستتبعك هذه الرهينة الآن.\n\nاجمع بقية الرهائن\nبالتحدث إليهم.
+Cstrike_Tutor_You_Used_Hostage_No_More_Left	ستتبعك هذه الرهينة الآن.\n\nأوصل الرهائن إلى\nأقرب نقطة لإنقاذ الرهائن.
+Cstrike_Tutor_All_Hostages_Following	جميع الرهائن يتبعونك الآن.\nساعد في مرافقتهم إلى منطقة الإنقاذ.
+Cstrike_Tutor_Hostage_Rescued_T	أنقذ فريق مكافحة الإرهاب\nرهينة!\n\nحاول منعهم من إنقاذ المزيد.
+Cstrike_Tutor_Hostage_Rescued_CT	تم إنقاذ رهينة!\n\nأنقذهم جميعاً للفوز بالجولة!
+Cstrike_Tutor_You_Rescued_Hostage	لقد أنقذت رهينة\nوحصلت على مكافأة مالية!\n\nأنقذهم جميعاً للفوز بالجولة!
+Cstrike_Tutor_All_Hostages_Rescued_T	تم إنقاذ جميع الرهائن.\nمكافحة الإرهاب تفوز بهذه الجولة.
+Cstrike_Tutor_All_Hostages_Rescued_CT	تم إنقاذ جميع الرهائن.\nفريقك يفوز بهذه الجولة.
+Cstrike_Tutor_You_Damaged_Hostage	لقد جرحت رهينة.\n\nاحذر! قتل الرهائن سيكلفك غالياً!
+Cstrike_Tutor_You_Killed_Hostage	لقد قتلت رهينة!\n\nخسرت جزءاً من مالك\nكعقوبة.
+Cstrike_Tutor_All_Hostages_Dead	لقي جميع الرهائن حتفهم\nاقض على الفريق الآخر!
+Cstrike_Tutor_Time_Running_Out_CS_T	الوقت على وشك النفاد!\n\nاصمد أمام فريق مكافحة الإرهاب\nقليلاً بعد وستفوز!
+Cstrike_Tutor_Time_Running_Out_CS_CT	الوقت على وشك النفاد!\n\nأنقذ الرهائن!
+Cstrike_Tutor_Round_Start_CS_T	بدأت الجولة.\n\nامنع فريق مكافحة الإرهاب\nمن إنقاذ رهائنك!
+Cstrike_Tutor_Round_Start_CS_CT	بدأت الجولة.\n\nاعثر على الرهائن ورافقهم\nإلى نقطة إنقاذ الرهائن!
+Cstrike_Tutor_Round_Over	انتهت هذه الجولة.
+Cstrike_Tutor_Round_Draw	انتهت هذه الجولة بالتعادل.
+Cstrike_Tutor_CT_Win	فاز فريق مكافحة الإرهاب\nبهذه الجولة!
+Cstrike_Tutor_T_Win	فاز الإرهابيون\nبهذه الجولة!
+Cstrike_Tutor_Death_Camera_Start	أنت الآن مشاهد.\n\nعليك انتظار نهاية الجولة لتلعب مجدداً.\nلتغيير وضع المشاهدة، اضغط زر القفز (الافتراضي: مفتاح المسافة).\nلاختيار لاعب آخر لمشاهدته، اضغط زر الإطلاق أو الإطلاق الثانوي.\n(الافتراضي: زرا الماوس الأيسر والأيمن)
+Cstrike_Tutor_Buy_Need_Primary	عليك شراء سلاح
+Cstrike_Tutor_Buy_Need_Primary_Ammo	عليك شراء ذخيرة\nلسلاحك
+Cstrike_Tutor_Buy_Need_Secondary_Ammo	عليك شراء ذخيرة\nلمسدسك
+Cstrike_Tutor_Buy_Need_Armor	عليك شراء سترة واقية وخوذة
+Cstrike_Tutor_Buy_Defuse_Kit	عليك شراء\nعدة التفكيك
+Cstrike_Tutor_Buy_Grenades	عليك شراء بعض\nالقنابل اليدوية
+Cstrike_TutorState_Undefined	 
+Cstrike_TutorState_Looking_For_Hostage	اعثر على الرهائن
+Cstrike_TutorState_Escorting_Hostage	رافق الرهائن إلى نقطة الإنقاذ
+Cstrike_TutorState_Following_Hostage_Escort	اتبع الرهائن واحمهم
+Cstrike_TutorState_Moving_To_Bombsite	دافع عن موقع القنبلة
+Cstrike_TutorState_Looking_For_Bomb_Carrier	اعثر على حامل القنبلة
+Cstrike_TutorState_Guarding_Loose_Bomb	احرس القنبلة الملقاة
+Cstrike_TutorState_Defusing_Bomb	فكك القنبلة
+Cstrike_TutorState_Guarding_Hostage	احرس الرهائن
+Cstrike_TutorState_Moving_To_Intercept_Enemy	اعترض العدو
+Cstrike_TutorState_Looking_For_Hostage_Escort	اعثر على مرافق الرهائن
+Cstrike_TutorState_Attacking_Hostage_Escort	هاجم مرافق الرهائن
+Cstrike_TutorState_Escorting_Bomb_Carrier	رافق حامل القنبلة
+Cstrike_TutorState_Moving_To_Bomb_Site	سيطر على موقع القنبلة
+Cstrike_TutorState_Planting_Bomb	ازرع القنبلة
+Cstrike_TutorState_Guarding_Bomb	احرس القنبلة
+Cstrike_TutorState_Looking_For_Loose_Bomb	اعثر على القنبلة الملقاة
+Cstrike_TutorState_Running_Away_From_Ticking_Bomb	ابتعد عن القنبلة
+Cstrike_TutorState_Buy_Time	اشتر الأسلحة والمعدات
+Cstrike_TutorState_Waiting_For_Start	بانتظار بدء الجولة...
+Cstrike_Tutor_Current_Location	الموقع الحالي: %s1
+Cstrike_Tutor_Hint_1	يسمع الأعداء وقع خطواتك عندما تركض.\nاضغط مطولاً على زر المشي (الافتراضي: Shift) لتمشي بصمت...
+Cstrike_Tutor_Hint_2	القفز يبطئ حركتك\nويقلل من دقة تصويبك.
+Cstrike_Tutor_Hint_3	يمكن كسر العديد من الأشياء\nفي الخريطة، ومنها بعض النوافذ\nوالألواح والصناديق.
+Cstrike_Tutor_Hint_4	العمل مع زملائك يجعلك\nأكثر فاعلية بكثير من القتال وحدك.
+Cstrike_Tutor_Hint_5	لمعرفة الوضع الحالي\nللعبة، اضغط مطولاً على مفتاح TAB.
+Cstrike_Tutor_Hint_10	سلاحك ليس مثالياً، فهو يرتد عند إطلاق النار.\nلتصويب أدق، أطلق النار برشقات قصيرة\nوتوقف لحظة بينها لتستعيد ثباتك.
+Cstrike_Tutor_Hint_11	تكون أدق عندما تقف ثابتاً،\nوأدق من ذلك عندما تنحني.
+Cstrike_Tutor_Hint_12	إصابة العدو في الرأس تقتله\nفوراً - وتسمى 'طلقة في الرأس (هيدشوت)'
+Cstrike_Tutor_Hint_13	لتكون دقيقاً ببندقية القنص،\nعليك أن تقف ثابتاً عند إطلاق طلقتك.
+Cstrike_Tutor_Hint_14	للعديد من الأسلحة 'إطلاق ثانوي'\nيوفر التقريب أو كاتم الصوت أو إطلاق الرشقات\nحسب نوع السلاح.\n\nاضغط <زر الماوس الأيمن> للإطلاق الثانوي.
+Cstrike_Tutor_Hint_15	إدارة الذخيرة مهمة جداً -\nإذا نفد مخزنك أثناء الاشتباك، فأنت في ورطة كبيرة.\n\nتذكر أن تعيد تعبئة سلاحك عندما تجد لحظة هدوء.\nلكن إعادة التعبئة في الوقت الخطأ قد تكلفك حياتك.\n\nأحسن الاختيار.
+Cstrike_Tutor_Hint_20	بندقية Magnum Sniper Rifle قوية جداً، وعادة ما\nتقتل العدو بطلقة واحدة. قدرتها الهائلة على التقريب\nمفيدة جداً، لكن إطلاق النار بها\nدون استخدام المنظار شبه مستحيل.\n\nفقط احرص ألا يقترب منك أحد بما يكفي ليشكل خطراً.
+Cstrike_Tutor_Hint_21	بندقية Schmidt Scout بندقية قنص تتطلب مهارة.\nسعرها زهيد وضررها قليل -\n\nإلا إذا كنت ماهراً بما يكفي لتسجيل طلقة في الرأس (هيدشوت)...
+Cstrike_Tutor_Hint_22	بندقية Leone YG1265 Auto Shotgun قوية للغاية\nومفيدة جداً في المسافات القريبة.\n\nلكنها شبه عديمة الفائدة في المسافات البعيدة.
+Cstrike_Tutor_Hint_23	بندقية Maverick M4A1 Carbine قوية ودقيقة.\n\nاستخدام الإطلاق الثانوي لتركيب كاتم الصوت يجعلها\nالسلاح المفضل لمن يحبون التسلل.
+Cstrike_Tutor_Hint_24	بندقية CV-47 قوية بقدر ما هي صاخبة.\n\nرغم ارتدادها العالي، يفضلها الرماة\nالمهرة لطلقتها الأولى القاتلة.
+Cstrike_Tutor_Hint_25	مسدس Night Hawk .50C هو بحق 'مدفع يدوي'.\n\nذخيرته القوية توقف الأعداء في مكانهم.\n\nلكن مخزنه صغير جداً.
+Cstrike_Tutor_Hint_26	الدرع التكتيكي تحفة من الهندسة الحديثة.\n\nإذا رفعته (بالضغط على زر الإطلاق الثانوي)\nوانحنيت خلفه، فلن يصيبك أي ضرر\nقادم من أمامك.\n\nلكنك تبقى مكشوفاً من الجانبين والخلف،\nوما زالت القنابل المتفجرة قادرة على إيذائك.
+Cstrike_Tutor_Hint_30	عدة التفكيك تقلل بشكل كبير\nالوقت اللازم لتفكيك القنبلة.
+CStrike_Tutor_Hint_31	لاستخدام القنبلة اليدوية، اخترها (الافتراضي: 4) ثم اضغط\nزر الإطلاق (الافتراضي: زر الماوس الأيسر).\n\nلرميها، اضغط مطولاً على زر الإطلاق، ثم صوب وأفلت الزر.\n\nلرميها أبعد، ارفع نظرك للأعلى واركض نحو\nهدفك عند إفلات القنبلة.
+CStrike_Tutor_Hint_32	القنابل 'الصاعقة' تعمي مؤقتاً كل من\nيراها في المنطقة لحظة انفجارها.\n\nاحذر - هذا يشمل زملاءك وحتى أنت!
+Cstrike_Tutor_Hint_33	إبعاد نظرك عن القنبلة\nالصاعقة يخفف من تأثير العمى.
+Cstrike_Tutor_Hint_34	القنابل الدخانية تطلق سحباً كبيرة من الدخان\nالكثيف تخفي تحركات اللاعبين.\n\nالدخان مفيد جداً للتسلل من أمام القناص دون أن يراك.
+Cstrike_Tutor_Hint_40	يتيح لك الراديو إعطاء الأوامر لزملائك\nمثل 'اتبعوني' و'حافظوا على هذا الموقع' و'أحتاج دعماً'.\n\nلإرسال أمر راديو، استخدم أزرار الراديو\n(الافتراضي: Z و X و C) واختر ما تريد قوله.
+Cstrike_Tutor_Hint_50	الدائرة الخضراء في الزاوية العلوية اليسرى هي الرادار.\n\nتعرض مواقع جميع زملائك الأحياء\nبالنسبة لموقعك الحالي والاتجاه الذي تنظر إليه.\n\nإذا كانت النقطة عند الساعة 12، فهذا الزميل في مكان ما أمامك.\nوبالمثل، النقطة عند الساعة 6 تعني زميلاً خلفك.
+Cstrike_Tutor_Hint_51	على الرادار، النقطة التي على شكل حرف 'T' تمثل\nزميلاً في مكان ما فوقك.\n\nوالنقطة على شكل 'T' مقلوب تمثل زميلاً في مكان ما تحتك.
+Cstrike_Tutor_Hint_52	إذا كان أحد زملائك يتحدث، فإن نقطته على\nالرادار ستومض باللون البرتقالي.
+Cstrike_Tutor_Hint_53	إذا كنت عنصر مكافحة إرهاب، فستظهر الرهائن\nعلى الرادار كنقاط زرقاء وامضة.
+Cstrike_Tutor_Hint_60	العديد من خرائط تفكيك القنبلة فيها أكثر من موقع للقنبلة...
+Cstrike_Tutor_Hint_61	تفكيك القنبلة طريقة مضمونة للفوز بالجولة،\nبغض النظر عن عدد الأعداء المتبقين.
+Cstrike_Tutor_Hint_70	غالباً ما تحتوي خرائط إنقاذ الرهائن على أكثر\nمن نقطة إنقاذ واحدة...
+Cstrike_Tutor_Hint_71	'التحدث' إلى الرهينة بالضغط على زر الاستخدام (الافتراضي: E)\nيمنحك مكافأة مالية فورية!
+Cstrike_Tutor_Hint_72	قتل الرهينة يكلفك غرامة مالية كبيرة.\n\nحاول تجنب إيذاء الرهائن.
+Cstrike_Tutor_Hint_73	إنقاذ الرهينة يمنحك مكافأة مالية مجزية!
+CZero_Tutor_Turned_On	تم تفعيل المدرب\nالتفاعلي الآن.
+CZero_Tutor_Turned_Off	تم إيقاف المدرب\nالتفاعلي الآن.
+Career_NewGame	العب Counter-Strike: Condition Zero
+Career_MapPage	اختر الموقع
+Career_EndRound	الاستسلام في هذه الجولة
+Career_EndRoundText	هل تريد الاستسلام في هذه الجولة؟
+Career_New	ملف شخصي جديد
+Career_Resume	متابعة الملف المحدد
+Career_Delete	حذف الملف المحدد
+Career_Profile	[اختر الملف الشخصي]
+Career_NewProfile	إنشاء ملف شخصي
+Career_MissionPack	[اختر المهمات]
+Career_PlayerName	اسم اللاعب
+Career_Difficulty	[اختر الصعوبة]
+Career_Team	[اختر الفريق]
+Career_Difficulty0	مهمات سهلة
+Career_Difficulty1	مهمات عادية
+Career_Difficulty2	مهمات صعبة
+Career_Difficulty3	مهمات المحترفين
+Career_ContinueDifficulty	متابعة
+Career_EnableTutor	تفعيل المدرب
+Career_DeleteProfileTitle	حذف الملف الشخصي
+Career_DeleteProfileText	هل أنت متأكد من حذف %s1؟
+Career_MissionPackAuthor	من إعداد: %s1
+Career_BotPage	تشكيل الفريق
+Career_MapNext	تشكيل الفريق
+Career_BotPrev	رجوع
+Career_Cancel	إلغاء
+Career_Start	ابدأ المباراة!
+Career_BuildTeamRoster	تشكيل فريقك
+Career_AutoRoster	اختيار سريع للفريق:
+Career_PointsLeft	النقاط المتبقية
+Career_Hired	[02_فريقك]
+Career_Pool	[01_المقاتلون المتاحون]
+Career_RestartConfirmationTitle	إعادة بدء المسيرة؟
+Career_RestartConfirmationText	سيؤدي هذا إلى إنهاء لعبة المسيرة الحالية.\nهل تريد إعادة البدء على أي حال؟
+Career_OverwriteConfirmationTitle	استبدال الملف الشخصي
+Career_OverwriteConfirmationText	سيؤدي هذا إلى الكتابة فوق ملف شخصي محفوظ.\nهل تريد المتابعة على أي حال؟
+Career_Restart	إعادة البدء
+Career_Surrender	استسلام
+Career_Match_End	انتهت المباراة
+Career_Match_Win	انتصر فريقك!
+Career_Match_Lose	خسر فريقك المباراة
+Career_Autosave_Notice	تم حفظ اللعبة تلقائياً.
+Career_ContinueMatch	متابعة
+Career_FinishMatch	إنهاء
+Career_RetryMatch	إعادة المباراة
+Career_TeamT	الإرهابيون
+Career_TeamCT	مكافحة الإرهاب
+Career_ImminentVictory	انطلقوا انطلقوا انطلقوا! النصر بات قريباً!
+Career_ImminentDefeat	تحذير! أنت على بعد جولة واحدة من خسارة هذه المباراة!
+Career_FriendlyFireOn	احذر! أسلحتك قد تؤذي زملاءك في هذه المباراة!
+Career_NoTeammates	احذر! ليس لديك أي زملاء في هذه المباراة!
+Career_EnemyListSingle	ستواجه عدواً واحداً في هذه المباراة: 
+Career_EnemyList	ستواجه %s1 من الأعداء في هذه المباراة: 
+Career_EnemyListSeparator	، 
+Career_TaskJustDone	تم إنجاز التحدي.\nالتحديات المتبقية: %s1.
+Career_TaskJustDoneSingle	تم إنجاز التحدي.\nبقي تحدٍ واحد فقط.
+Career_TaskStatusDone	لقد أنجزت جميع تحديات هذه المباراة
+Career_TaskStatusUnfinished	التحديات المتبقية: %s1
+Career_TaskStatusUnfinishedSingle	بقي تحدٍ واحد فقط
+Career_EarnedReputationPoints	لقد كسبت نقطة سمعة إضافية!
+Career_NewLocationsAvailable	مواقع جديدة متاحة الآن!
+Career_AllLocationsComplete	تهانينا أيها القائد!\n\nلقد قضيت على التهديد الإرهابي وجعلت العالم مكاناً أكثر أماناً.
+Career_AwardedMedal	لقد نلت وساماً تقديراً لخدمتك الباسلة.
+Career_EasyMedal	وسام حسن السلوك
+Career_NormalMedal	النجمة البرونزية
+Career_HardMedal	النجمة الفضية
+Career_ExpertMedal	وسام الخدمة المتميزة من وزارة الدفاع
+Career_MedalListTitle	[أوسمتك]
+Career_RoundWin	فاز فريقك بهذه الجولة...
+Career_RoundLose	خسر فريقك هذه الجولة...
+Career_RoundDraw	انتهت هذه الجولة بالتعادل
+Career_ScoreSoFar	النتيجة حتى الآن:
+Career_RoundWinsCT	مكافحة الإرهاب: %s1
+Career_RoundWinsT	الإرهابيون: %s1
+Career_TasksColon	التحديات:
+Career_Task_kill	اقتل عدواً
+Career_Task_kill_multi	اقتل %s2 من الأعداء
+Career_Task_killwith	اقتل عدواً %s1
+Career_Task_killwith_multi	اقتل %s2 من الأعداء %s1
+Career_Task_killblind	اقتل عدواً أعمته قنبلة صاعقة
+Career_Task_killblind_multi	اقتل %s2 من الأعداء أعمتهم القنابل الصاعقة
+Career_Task_winfast_multi	فز بجولة في أقل من %s2 ثانية
+Career_Task_headshot	اقتل عدواً بطلقة في الرأس
+Career_Task_headshot_multi	اقتل %s2 من الأعداء بطلقات في الرأس
+Career_Task_headshotwith	اقتل عدواً بطلقة في الرأس %s1
+Career_Task_headshotwith_multi	اقتل %s2 من الأعداء بطلقات في الرأس %s1
+Career_Task_killall	يجب على فريقك القضاء على جميع الأعداء مرة واحدة على الأقل
+Career_Task_killall_multi	يجب على فريقك القضاء على جميع الأعداء %s2 مرات على الأقل
+Career_Task_defuse	فكك القنبلة
+Career_Task_defuse_multi	فكك القنبلة %s2 مرات
+Career_Task_plant	ازرع القنبلة
+Career_Task_plant_multi	ازرع القنبلة %s2 مرات
+Career_Task_rescue	أنقذ رهينة
+Career_Task_rescue_multi	أنقذ %s2 من الرهائن
+Career_Task_rescueall	أنقذ جميع الرهائن
+Career_Task_rescueall_multi	أنقذ جميع الرهائن %s2 مرات
+Career_Task_defendhostages	لا تسمح بإنقاذ أي رهينة
+Career_Task_defendhostages_multi	امنع إنقاذ أي رهينة %s2 مرات
+Career_Task_hostagessurvive	يجب أن ينجو جميع الرهائن
+Career_Task_hostagessurvive_multi	يجب أن ينجو جميع الرهائن %s2 مرات
+Career_Task_killdefuser	اقتل عنصر مكافحة إرهاب أثناء تفكيكه القنبلة
+Career_Task_killdefuser_multi	اقتل %s2 من عناصر مكافحة الإرهاب أثناء تفكيكهم القنبلة
+Career_Task_killvip	اقتل الشخصية المهمة (VIP)
+Career_Task_killvip_multi	اقتل الشخصية المهمة (VIP) %s2 مرات
+Career_Task_stoprescue	اقتل عنصر مكافحة إرهاب أثناء مرافقته الرهائن إلى منطقة الإنقاذ
+Career_Task_stoprescue_multi	اقتل %s2 من عناصر مكافحة الإرهاب أثناء مرافقتهم الرهائن إلى منطقة الإنقاذ
+Career_Task_preventdefuse	ازرع القنبلة وامنع تفكيكها
+Career_Task_preventdefuse_multi	ازرع القنبلة وامنع تفكيكها %s2 مرات
+Career_Task_injurewith	اجرح عدواً %s1
+Career_Task_injurewith_multi	اجرح %s2 من الأعداء %s1
+Career_Task_survive	%s1 مع البقاء حياً حتى نهاية الجولة
+Career_Task_inarow	%s1 دون أن تموت
+Career_Task_Done	%s1 - تم الإنجاز
+Career_Task_PartialTitle	الحالة:
+Career_Task_PartialRemaining	المتبقي: %s1
+Career_Task_PartialMustLive	ابق حياً حتى نهاية الجولة
+Career_Task_PartialIncomplete	غير مكتمل
+Career_Task_Complete	مكتمل
+Career_GameMenu_SaveGame	حفظ اللعبة
+Career_GameMenu_LoadGame	تحميل اللعبة
+Career_CorruptSaveTitle	لعبة محفوظة تالفة
+Career_CorruptSaveText	اللعبة المحفوظة تالفة وتعذر تحميلها.
+Career_TripletNum	جولة الخدمة %s1
+Career_Locked	مقفل
+Career_Unlocked	مفتوح
+Career_Current	الحالي
+Career_JumpTo	انتقل إلى:
+Career_Cost	التكلفة %s1
+Career_FinalScore	النتيجة النهائية
+Career_Secured	[تم التأمين]
+Career_MapDescription	[02_الموقع المختار]
+Career_MapSelection	[01_جولات الخدمة / الموقع]
+Career_Map_de_dust_cz_CAPS	DUST
+Career_Map_cs_office_cz_CAPS	OFFICE
+Career_Map_de_stadium_cz_CAPS	STADIUM
+Career_Map_de_prodigy_cz_CAPS	PRODIGY
+Career_Map_cs_miami_cz_CAPS	MIAMI
+Career_Map_de_inferno_cz_CAPS	INFERNO
+Career_Map_de_airstrip_cz_CAPS	AIRSTRIP
+Career_Map_cs_militia_cz_CAPS	MILITIA
+Career_Map_de_dust2_cz_CAPS	DUST II
+Career_Map_de_aztec_cz_CAPS	AZTEC
+Career_Map_cs_havana_cz_CAPS	HAVANA
+Career_Map_de_cbble_cz_CAPS	COBBLESTONE
+Career_Map_de_vostok_cz_CAPS	VOSTOK
+Career_Map_cs_italy_cz_CAPS	ITALY
+Career_Map_de_chateau_cz_CAPS	CHATEAU
+Career_Map_de_fastline_cz_CAPS	FASTLINE
+Career_Map_de_torn_cz_CAPS	TORN
+Career_Map_de_truth_cz_CAPS	TRUTH
+Career_Map_de_piranesi_cz_CAPS	PIRANESI
+Career_Map_cs_downed_cz_CAPS	DOWNED
+Career_Map_de_tides_cz_CAPS	TIDES
+Career_Map_cs_assault_CAPS	ASSAULT
+Career_Map_cs_estate_CAPS	ESTATE
+Career_Map_de_vertigo_CAPS	VERTIGO
+Career_Map_de_survivor_CAPS	SURVIVOR
+Career_Map_de_nuke_CAPS	NUKE
+Career_Map_as_oilrig_CAPS	OILRIG
+Career_Map_de_train_CAPS	TRAIN
+Career_Map_de_corruption_cz_CAPS	CORRUPTION
+Career_Map_de_sienna_cz_CAPS	SIENNA
+Career_Map_de_storm_CAPS	STORM
+Career_Map_cs_siege_CAPS	SIEGE
+Career_Map_cs_747_CAPS	747
+Career_Map_cs_backalley_CAPS	BACKALLEY
+Career_Map_de_dust_cz	Dust
+Career_Map_cs_office_cz	Office
+Career_Map_de_stadium_cz	Stadium
+Career_Map_de_prodigy_cz	Prodigy
+Career_Map_cs_miami_cz	Miami
+Career_Map_de_inferno_cz	Inferno
+Career_Map_de_airstrip_cz	Airstrip
+Career_Map_cs_militia_cz	Militia
+Career_Map_de_dust2_cz	Dust II
+Career_Map_de_aztec_cz	Aztec
+Career_Map_cs_havana_cz	Havana
+Career_Map_de_cbble_cz	Cobblestone
+Career_Map_de_vostok_cz	Vostok
+Career_Map_cs_italy_cz	Italy
+Career_Map_de_chateau_cz	Chateau
+Career_Map_de_fastline_cz	Fastline
+Career_Map_de_torn_cz	Torn
+Career_Map_de_truth_cz	Truth
+Career_Map_de_piranesi_cz	Piranesi
+Career_Map_cs_downed_cz	Downed
+Career_Map_de_tides_cz	Tides
+Career_Map_cs_assault	Assault
+Career_Map_cs_estate	Estate
+Career_Map_de_vertigo	Vertigo
+Career_Map_de_survivor	Survivor
+Career_Map_de_nuke	Nuke
+Career_Map_as_oilrig	Oilrig
+Career_Map_de_train	Train
+Career_Map_de_corruption_cz	Corruption
+Career_Map_de_sienna_cz	Sienna
+Career_Map_de_storm	Storm
+Career_Map_cs_siege	Siege
+Career_Map_cs_747	747
+Career_Map_cs_backalley	Backalley
+Career_Play_As_CT	العب كعنصر مكافحة إرهاب
+Career_Play_As_T	العب كإرهابي
+Career_BombDefusalCT	سيناريو تفكيك القنبلة:\nيجب على فريقك منع الإرهابيين من\nتفجير قنبلتهم في أحد مواقع القنبلة.\nللفوز، فكك القنبلة أو اقض على\nجميع الإرهابيين.
+Career_HostageRescueCT	سيناريو إنقاذ الرهائن:\nاحتجز الإرهابيون عدداً من الرهائن.\nعليك إنقاذهم بقيادتهم إلى\nنقطة إنقاذ الرهائن.\nللفوز، أنقذ جميع الرهائن أو اقض على\nجميع الإرهابيين.
+Career_BombDefusalT	سيناريو تفكيك القنبلة:\nيجب على فريقك تفجير قنبلة في أحد\nمواقع القنبلة في هذه الخريطة.\nللفوز، فجر القنبلة أو اقض على\nجميع عناصر مكافحة الإرهاب.
+Career_HostageRescueT	سيناريو إنقاذ الرهائن:\nيحتجز فريقك عدداً من الرهائن. عليك\nمنع عناصر مكافحة الإرهاب من انتزاعهم\nوالوصول بهم إلى نقطة إنقاذ الرهائن.\nللفوز، احتفظ بالرهائن طوال الجولة،\nأو اقض على جميع عناصر مكافحة الإرهاب.
+Career_MatchTasksTitle	للفوز بالمباراة
+Career_MatchTasks	يجب أن يربح فريقك %s1 جولات على الأقل ويتقدم على الخصم بفارق %s2 للفوز بهذه المباراة.
+Career_MatchGoodLuck	حظاً موفقاً!
+Career_MissionPackCT	هذه هي المهمات الأصلية للعبة Counter-Strike: Condition Zero.\nيمكنك أيضاً تنزيل المزيد أو إنشاء مهماتك الخاصة.  راجع العنوان أدناه لمعرفة الطريقة.\n\nستقود فريقك من نخبة مكافحة الإرهاب عبر سيناريوهات تزداد صعوبة، لتحبط مخططات الجماعات الإرهابية الشريرة الساعية إلى الموت والدمار.\n\nمصير عدد لا يحصى من الضحايا الأبرياء بين يديك!\n
+Career_MissionPackTitleCT	CONDITION ZERO
+Career_SkillDesc	المهارة: 
+Career_TeamDesc	التعاون: 
+Career_AggressionDesc	الشجاعة: 
+Career_LevelDesc0	سيئ
+Career_LevelDesc1	منخفض
+Career_LevelDesc2	مقبول
+Career_LevelDesc3	جيد
+Career_LevelDesc4	مرتفع
+Career_Weapon_scout	باستخدام Schmidt Scout
+Career_Weapon_xm1014	باستخدام بندقية الخرطوش الآلية Leone YG1265
+Career_Weapon_mac10	باستخدام Ingram MAC-10
+Career_Weapon_aug	باستخدام Bullpup
+Career_Weapon_ump45	باستخدام K&M UMP45
+Career_Weapon_sg550	باستخدام Krieg 550 Commando
+Career_Weapon_galil	باستخدام IDF Defender
+Career_Weapon_famas	باستخدام Clarion 5.56
+Career_Weapon_awp	باستخدام بندقية القنص Magnum
+Career_Weapon_mp5	باستخدام الرشاش الخفيف K&M
+Career_Weapon_m249	باستخدام M249
+Career_Weapon_m3	باستخدام Leone 12 Gauge Super
+Career_Weapon_m4a1	باستخدام Maverick M4A1 Carbine
+Career_Weapon_tmp	باستخدام المسدس الرشاش Schmidt
+Career_Weapon_sg552	باستخدام Krieg 552
+Career_Weapon_ak47	باستخدام CV-47
+Career_Weapon_p90	باستخدام ES C90
+Career_Weapon_shield	بالدرع التكتيكي
+Career_Weapon_knife	بالسكين
+Career_Weapon_grenade	بقنبلة متفجرة
+Career_Weapon_g3sg1	باستخدام D3/AU-1
+Career_Weapon_usp	باستخدام K&K .45 Tactical
+Career_Weapon_glock	باستخدام مسدس 9x19mm
+Career_Weapon_deagle	باستخدام Night Hawk .50C
+Career_Weapon_p228	باستخدام 228 Compact
+Career_Weapon_elite	باستخدام .40 Dual Elites
+Career_Weapon_fiveseven	باستخدام ES Five-Seven
+Career_Weapon_hegren	بالقنابل المتفجرة
+Career_Weapon_elites	باستخدام .40 Dual Elites
+Career_Weapon_fn57	باستخدام ES Five-Seven
+Career_Weapon_any	بأي سلاح
+Career_Weapon_pistol	بمسدس
+Career_Weapon_SMG	برشاش خفيف
+Career_Weapon_machinegun	برشاش ثقيل
+Career_Weapon_shotgun	ببندقية خرطوش
+Career_Weapon_rifle	ببندقية هجومية
+Career_Weapon_sniper	ببندقية قنص
+Cstrike_Buy_Primary_Ammo	شراء ذخيرة السلاح الأساسي (اختياري)
+Cstrike_Buy_Secondary_Ammo	شراء ذخيرة السلاح الثانوي (اختياري)
+Cstrike_Buy_Equip_Menu	قائمة شراء المعدات (اختياري)
+Cstrike_Buy_Menu_Type	نوع قائمة الشراء
+Cstrike_BuyTime	وقت الشراء (بالدقائق)
+Cstrike_CancelLabel	إلغاء
+Cstrike_Terror_Label	اشتهر فصيل Phoenix بقتل كل من يعترض \nطريقه، وهو من أكثر الجماعات الإرهابية \nإثارة للرعب في أوروبا الشرقية. \nتأسس بعد وقت قصير من تفكك الاتحاد السوفيتي. 
+Cstrike_Leet_Label	جماعة أصولية من الشرق الأوسط تسعى للهيمنة على \nالعالم وارتكاب شتى الأعمال الشريرة.
+Cstrike_Arctic_Label	فصيل إرهابي سويدي تأسس عام 1977. اشتهر \nبتفجير السفارة الكندية عام 1990.
+Cstrike_Guerilla_Label	فصيل إرهابي تأسس في الشرق الأوسط، وتشتهر هذه \nالجماعة بقسوتها التي لا ترحم. وقد تجلى \nازدراؤها لنمط الحياة الأمريكي في \nتفجيرها عام 1982 حافلة مدرسية مليئة بموسيقيي \nالروك أند رول.
+Cstrike_Militia_Label	Midwest Militia حركة يمينية متطرفة\nتضم جماعات شبه عسكرية مسلحة نظامية وغير نظامية.\nتأسست هذه الجماعة المعادية للحكومة عام 1993 بعد\nحصار واكو في ولاية تكساس.
+Cstrike_Urban_Label	تأسست ST-6 (التي عرفت لاحقاً باسم DEVGRU) عام 1980 \nبقيادة الرائد البحري ريتشارد \nمارسينكو. ووضعت ST-6 في حالة تأهب دائم للرد \nعلى الهجمات الإرهابية ضد الأهداف الأمريكية حول العالم.
+Cstrike_GSG9_Label	ولدت GSG-9 من رحم الأحداث المأساوية التي أدت إلى \nمقتل عدد من الرياضيين الإسرائيليين خلال \nالألعاب الأولمبية عام 1972 في ميونخ بألمانيا.
+Cstrike_SAS_Label	تأسست وحدة SAS البريطانية ذائعة الصيت في الحرب العالمية \nالثانية على يد رجل يدعى ديفيد ستيرلينغ. وتمثل \nدورها خلال الحرب في جمع المعلومات الاستخباراتية خلف \nخطوط العدو وتنفيذ ضربات تخريبية \nوعمليات اغتيال ضد أهداف رئيسية.
+Cstrike_GIGN_Label	صممت GIGN، وحدة النخبة الفرنسية لمكافحة الإرهاب، \nلتكون قوة تدخل سريع قادرة على \nالرد الحاسم على أي حادث إرهابي واسع النطاق. \nولا يتجاوز عدد أفرادها 100 رجل، وقد اكتسبت \nسمعتها عبر سجل حافل بالعمليات الناجحة.
+Cstrike_Spetsnaz_Label	المهام الأساسية لقوات SPETSNAZ الروسية هي:\nجمع المعلومات عن المنشآت الاقتصادية والعسكرية الكبرى\nوتدميرها أو إخراجها من\nالخدمة، وتنظيم عمليات التخريب والأعمال الهدامة؛\nوتنفيذ عمليات عقابية ضد المتمردين؛ وتشكيل\nوتدريب مفارز المتمردين، وغير ذلك.
+Cstrike_AutoSelect_Label	الاختيار التلقائي يختار شخصية بشكل عشوائي.
+Cstrike_Buy_Menu	قائمة الشراء
+Cstrike_Buy_MenuCAPS	قائمة الشراء
+Cstrike_PistolsLabel	شراء مسدسات (السلاح الثانوي)
+Cstrike_ShotgunsLabel	شراء بنادق خرطوش (السلاح الأساسي)
+Cstrike_SubmachinegunsLabel	شراء رشاشات خفيفة (السلاح الأساسي)
+Cstrike_RiflesLabel	شراء بنادق هجومية (السلاح الأساسي)
+Cstrike_MachinegunsLabel	شراء رشاشات ثقيلة (السلاح الأساسي)
+Cstrike_PrimaryammoLabel	شراء ذخيرة السلاح الأساسي
+Cstrike_SecammoLabel	شراء ذخيرة السلاح الثانوي
+Cstrike_EquipmentLabel	شراء المعدات
+CStrike_PriceLabel	السعر
+CStrike_OriginLabel	بلد المنشأ
+CStrike_CalibreLabel	العيار
+CStrike_ClipCapacityLabel	سعة المخزن
+CStrike_RateOfFireLabel	معدل الإطلاق
+CStrike_WeightLoadedLabel	الوزن (معبأ)
+CStrike_WeightEmptyLabel	الوزن (فارغ)
+CStrike_ProjectileWeightLabel	وزن المقذوف
+CStrike_MuzzleVelocityLabel	سرعة الفوهة
+CStrike_MuzzleEnergyLabel	طاقة الفوهة
+Cstrike_DescriptionLabel	الوصف
+CStrike_GlockPrice	: $400
+CStrike_GlockOrigin	: النمسا
+CStrike_GlockCalibre	: 9mm بارابيلوم
+CStrike_GlockClipCapacity	: 20 طلقة
+CStrike_GlockRateOfFire	: لا ينطبق
+CStrike_GlockWeightLoaded	: 0.9 كغ
+CStrike_GlockProjectileWeight	: 8 غرام
+CStrike_GlockMuzzleVelocity	: 1132 قدم/ثانية
+CStrike_GlockMuzzleEnergy	: 475 جول
+CStrike_USP45Price	: $500
+CStrike_USP45Origin	: ألمانيا
+CStrike_USP45Calibre	: .45 ACP
+CStrike_USP45ClipCapacity	: 12 طلقة
+CStrike_USP45RateOfFire	: لا ينطبق
+CStrike_USP45WeightEmpty	: 1 كغ
+CStrike_USP45ProjectileWeight	: 15.2 غرام
+CStrike_USP45MuzzleVelocity	: 886 قدم/ثانية
+CStrike_USP45MuzzleEnergy	: 553 جول
+CStrike_P228Price	: $600
+CStrike_P228Origin	: سويسرا/ألمانيا
+CStrike_P228Calibre	: .357 SIG
+CStrike_P228ClipCapacity	: 13 طلقة
+CStrike_P228RateOfFire	: لا ينطبق
+CStrike_P228WeightLoaded	: 1.03 كغ
+CStrike_P228ProjectileWeight	: 8.1 غرام
+CStrike_P228MuzzleVelocity	: 1400 قدم/ثانية
+CStrike_P228MuzzleEnergy	: 600 جول
+CStrike_ElitesPrice	: $800
+CStrike_ElitesOrigin	: إيطاليا
+CStrike_ElitesCalibre	: 9mm بارابيلوم
+CStrike_ElitesClipCapacity	: 15 طلقة
+CStrike_ElitesRateOfFire	: لا ينطبق
+CStrike_ElitesWeightLoaded	: 1.15 كغ
+CStrike_ElitesProjectileWeight	: 8 غرام
+CStrike_ElitesMuzzleVelocity	: 1280 قدم/ثانية
+CStrike_ElitesMuzzleEnergy	: 606 جول
+CStrike_M3Price	: $1700
+CStrike_M3Origin	: إيطاليا
+CStrike_M3Calibre	: عيار 12
+CStrike_M3ClipCapacity	: 8 طلقات
+CStrike_M3RateOfFire	: لا ينطبق
+CStrike_M3WeightEmpty	: 3.5 كغ
+CStrike_M3ProjectileWeight	: 3.8 غرام
+CStrike_M3MuzzleVelocity	: 1250 قدم/ثانية
+CStrike_M3MuzzleEnergy	: 2429 جول
+CStrike_XM1014Price	: $3000
+CStrike_XM1014Origin	: إيطاليا
+CStrike_XM1014Calibre	: عيار 12
+CStrike_XM1014ClipCapacity	: 7 طلقات
+CStrike_XM1014RateOfFire	: 400 طلقة/دقيقة
+CStrike_XM1014WeightEmpty	: 4 كغ
+CStrike_XM1014ProjectileWeight	: 3.8 غرام/خردقة
+CStrike_XM1014MuzzleVelocity	: 1250 قدم/ثانية
+CStrike_XM1014MuzzleEnergy	: 2429 جول
+CStrike_TMPPrice	: $1250
+CStrike_TMPOrigin	: النمسا
+CStrike_TMPCalibre	: 9mm بارابيلوم
+CStrike_TMPClipCapacity	: 30 طلقة
+CStrike_TMPRateOfFire	: 857 طلقة/دقيقة
+CStrike_TMPWeightEmpty	: 1.3 كغ
+CStrike_TMPProjectileWeight	: 8 غرام
+CStrike_TMPMuzzleVelocity	: 1280 قدم/ثانية
+CStrike_TMPMuzzleEnergy	: 606 جول
+CStrike_MP5Price	: $1500
+CStrike_MP5Origin	: ألمانيا
+CStrike_MP5Calibre	: 9mm بارابيلوم
+CStrike_MP5ClipCapacity	: 30 طلقة
+CStrike_MP5RateOfFire	: 800 طلقة/دقيقة
+CStrike_MP5WeightEmpty	: 3.42 كغ
+CStrike_MP5ProjectileWeight	: 8 غرام
+CStrike_MP5MuzzleVelocity	: 1132 قدم/ثانية
+CStrike_MP5MuzzleEnergy	: 637 جول
+CStrike_UMP45Price	: $1700
+CStrike_UMP45Origin	: ألمانيا
+CStrike_UMP45Calibre	: .45 ACP
+CStrike_UMP45ClipCapacity	: 25 طلقة
+CStrike_UMP45RateOfFire	: 600 طلقة/دقيقة
+CStrike_UMP45WeightLoaded	: 2.27 كغ
+CStrike_UMP45ProjectileWeight	: 15.2 غرام
+CStrike_UMP45MuzzleVelocity	: 1005 قدم/ثانية
+CStrike_UMP45MuzzleEnergy	: 625 جول
+CStrike_P90Price	: $2350
+CStrike_P90Origin	: بلجيكا
+CStrike_P90Calibre	: 5.7x28mm
+CStrike_P90ClipCapacity	: 50 طلقة
+CStrike_P90RateOfFire	: 900 طلقة/دقيقة
+CStrike_P90WeightLoaded	: 3 كغ
+CStrike_P90ProjectileWeight	: 2 غرام
+CStrike_P90MuzzleVelocity	: 2345 قدم/ثانية
+CStrike_P90MuzzleEnergy	: 465 جول
+CStrike_FamasPrice	: $2250
+CStrike_FamasOrigin	: فرنسا
+CStrike_FamasCalibre	: 5.56 ناتو
+CStrike_FamasClipCapacity	: 25 طلقة
+CStrike_FamasRateOfFire	: 1100 طلقة/دقيقة
+CStrike_FamasWeightLoaded	: 3.40 كغ
+CStrike_FamasProjectileWeight	: 4 غرام
+CStrike_FamasMuzzleVelocity	: 2212 قدم/ثانية
+CStrike_FamasMuzzleEnergy	: 1712 جول
+CStrike_ScoutPrice	: $2750
+CStrike_ScoutOrigin	: النمسا
+CStrike_ScoutCalibre	: 7.62 ناتو
+CStrike_ScoutClipCapacity	: 10 طلقات
+CStrike_ScoutRateOfFire	: لا ينطبق
+CStrike_ScoutWeightEmpty	: 3.3 كغ
+CStrike_ScoutProjectileWeight	: 8 غرام
+CStrike_ScoutMuzzleVelocity	: 2800 قدم/ثانية
+CStrike_ScoutMuzzleEnergy	: 2200 جول
+CStrike_AK47Price	: $2500
+CStrike_AK47Origin	: روسيا
+CStrike_AK47Calibre	: 7.62 ناتو
+CStrike_AK47ClipCapacity	: 30 طلقة
+CStrike_AK47RateOfFire	: 600 طلقة/دقيقة
+CStrike_AK47WeightLoaded	: 4.79 كغ
+CStrike_AK47ProjectileWeight	: 7.9 غرام
+CStrike_AK47MuzzleVelocity	: 2329 قدم/ثانية
+CStrike_AK47MuzzleEnergy	: 1992 جول
+CStrike_GalilPrice	: $2000
+CStrike_GalilOrigin	: إسرائيل
+CStrike_GalilCalibre	: .308
+CStrike_GalilClipCapacity	: 35 طلقة
+CStrike_GalilRateOfFire	: 675 طلقة/دقيقة
+CStrike_GalilWeightLoaded	: 4.35 كغ
+CStrike_GalilProjectileWeight	: 4 غرام
+CStrike_GalilMuzzleVelocity	: 2013 قدم/ثانية
+CStrike_GalilMuzzleEnergy	: 1712\t جول
+CStrike_M4A1Price	: $3100
+CStrike_M4A1Origin	: الولايات المتحدة الأمريكية
+CStrike_M4A1Calibre	: 5.56 ناتو
+CStrike_M4A1ClipCapacity	: 30 طلقة
+CStrike_M4A1RateOfFire	: 685 طلقة/دقيقة
+CStrike_M4A1WeightEmpty	: 3.22 كغ
+CStrike_M4A1ProjectileWeight	: 4 غرام
+CStrike_M4A1MuzzleVelocity	: 2900 قدم/ثانية
+CStrike_M4A1MuzzleEnergy	: 1570 جول
+CStrike_AugPrice	: $3500
+CStrike_AugOrigin	: النمسا
+CStrike_AugCalibre	: 5.56 ناتو
+CStrike_AugClipCapacity	: 30 طلقة
+CStrike_AugRateOfFire	: 727 طلقة/دقيقة
+CStrike_AugWeightLoaded	: 4.09 كغ
+CStrike_AugProjectileWeight	: 4 غرام
+CStrike_AugMuzzleVelocity	: 2900 قدم/ثانية
+CStrike_AugMuzzleEnergy	: 1570 جول
+CStrike_SG550Price	: $4200
+CStrike_SG550Origin	: سويسرا
+CStrike_SG550Calibre	: 5.56 ناتو
+CStrike_SG550ClipCapacity	: 30 طلقة
+CStrike_SG550RateOfFire	: لا ينطبق
+CStrike_SG550WeightEmpty	: 7.02 كغ
+CStrike_SG550ProjectileWeight	: 4 غرام
+CStrike_SG550MuzzleVelocity	: 3100 قدم/ثانية
+CStrike_SG550MuzzleEnergy	: 1650 جول
+CStrike_SG552Price	: $3500
+CStrike_SG552Origin	: سويسرا
+CStrike_SG552Calibre	: 5.56 ناتو
+CStrike_SG552ClipCapacity	: 30 طلقة
+CStrike_SG552RateOfFire	: 727 طلقة/دقيقة
+CStrike_SG552WeightEmpty	: 3.1 كغ
+CStrike_SG552ProjectileWeight	: 4 غرام
+CStrike_SG552MuzzleVelocity	: 2900 قدم/ثانية
+CStrike_SG552MuzzleEnergy	: 1570 جول
+CStrike_AWPPrice	: $4750
+CStrike_AWPOrigin	: المملكة المتحدة
+CStrike_AWPCalibre	: .338 لابوا ماغنوم
+CStrike_AWPClipCapacity	: 10 طلقات
+CStrike_AWPRateOfFire	: لا ينطبق
+CStrike_AWPWeightLoaded	: 6 كغ
+CStrike_AWPProjectileWeight	: 16.2 غرام
+CStrike_AWPMuzzleVelocity	: 3000 قدم/ثانية
+CStrike_AWPMuzzleEnergy	: 7000 جول
+CStrike_G3SG1Price	: $5000
+CStrike_G3SG1Origin	: ألمانيا
+CStrike_G3SG1Calibre	: 7.62 ناتو
+CStrike_G3SG1ClipCapacity	: 20 طلقة
+CStrike_G3SG1RateOfFire	: لا ينطبق
+CStrike_G3SG1WeightLoaded	: 4.41 كغ
+CStrike_G3SG1ProjectileWeight	: 8 غرام
+CStrike_G3SG1MuzzleVelocity	: 2800 قدم/ثانية
+CStrike_G3SG1MuzzleEnergy	: 2200 جول
+CStrike_M249Price	: $5750
+CStrike_M249Origin	: بلجيكا
+CStrike_M249Calibre	: 5.56 بارابيلوم
+CStrike_M249ClipCapacity	: 100 طلقة
+CStrike_M249RateOfFire	: 600 طلقة/دقيقة
+CStrike_M249WeightLoaded	: 6 كغ
+CStrike_M249ProjectileWeight	: 4 غرام
+CStrike_M249MuzzleVelocity	: 3000 قدم/ثانية
+CStrike_M249MuzzleEnergy	: 1600 جول
+Cstrike_KevlarPrice	: $650
+Cstrike_KevlarDescription	: سترة واقية من الكيفلار \n تحمي من المقذوفات.
+Cstrike_KevlarHelmetPrice	: $1000
+Cstrike_KevlarHelmetDescription	: سترة واقية وخوذة باليستية \n توفران الحماية معاً \n من المقذوفات.
+Cstrike_NightvisionPrice	: $1250
+Cstrike_NightvisionDescription	: نظارة رؤية ليلية \n تتيح لمستخدمها رؤية أوضح \n في الأماكن المظلمة.
+Cstrike_ShieldPrice	: $2200
+Cstrike_ShieldDescription	: درع حاجز مخصص \n لتكتيكات الشوارع \n وعمليات التدخل.
+Cstrike_SmokeGrenadePrice	: $300
+Cstrike_SmokeGrenadeDescription	: أداة تمويه يمكن \n استخدامها لتوفير \n غطاء مؤقت للتنقل \n من مكان إلى آخر.
+Cstrike_DefuserPrice	: $200
+Cstrike_DefuserDescription	: عدة تفكيك تستخدم \n لتسريع عملية تفكيك \n القنبلة.
+Cstrike_FlashbangPrice	: $200
+Cstrike_FlashbangDescription	: تحدث دوياً عالياً ووميضاً \n يعمي العدو عند رميها نحوه \n (اسحب المسمار أولاً). \n مفيدة لإرباك العدو \n قبل دخول المنطقة.
+Cstrike_HEGrenadePrice	: $300
+Cstrike_HEGrenadeDescription	: عبوة شديدة الانفجار. اسحب \n المسمار، حرر الذراع \n ثم ارمها.
+Cstrike_BuyMenuRebuy	&R إعادة الشراء
+Cstrike_BuyMenuAutobuy	&A شراء تلقائي
+Cstrike_BuyPresetUnavailable	غير متاح
+Cstrike_BuyMenuPreset1	&S \"%s1\" ($%s2)
+Cstrike_BuyMenuPreset2	&D \"%s1\" ($%s2)
+Cstrike_BuyMenuPreset3	&F \"%s1\" ($%s2)
+Cstrike_BuyMenuPreset4	&G \"%s1\" ($%s2)
+Cstrike_BuyMenuPresetMultiplier	x%s1
+Cstrike_BuyPresetChoice0	الخيار الأول:
+Cstrike_BuyPresetChoice1	الخيار الثاني:
+Cstrike_BuyPresetChoice2	الخيار الثالث:
+Cstrike_BuyPresetChoice3	الخيار الرابع:
+Cstrike_BuyPresetChoice4	الخيار الخامس:
+Cstrike_BuyPresetSpectator	تعديل حزم الشراء
+Cstrike_BuyPresetEditPresetsButton	تعديل الحزم
+Cstrike_BuyPresetEditPresets	تعديل حزم الشراء
+Cstrike_BuyPresetEditPresetsDirty	تعديل حزم الشراء *
+Cstrike_BuyPresetSavePresets	حفظ التغييرات
+Cstrike_BuyPresetSavePreset	تطبيق التغييرات
+Cstrike_BuyPresetUseDefaults	استعادة الافتراضي
+Cstrike_BuyPresetUseDefaultsText	سيعيد هذا جميع الحزم إلى حالتها الافتراضية.\n\nهل أنت متأكد؟
+Cstrike_BuyPresetEditPresetTitle	تعديل حزمة الشراء
+Cstrike_BuyPresetEditPresetTitleDirty	تعديل حزمة الشراء *
+Cstrike_BuyPresetPresetButtonLabel	%s1 - التكلفة الإجمالية $%s2
+Cstrike_BuyPresetBlank	< غير مستخدمة >
+Cstrike_BuyPresetFirstChoice	محاولة شراء:
+Cstrike_BuyPresetChoice	ثم محاولة شراء:
+Cstrike_BuyPresetNewChoice	 
+Cstrike_BuyPresetPlainCost	$%s1
+Cstrike_BuyPresetEditPrimary	السلاح الأساسي
+Cstrike_BuyPresetEditSecondary	مسدس
+Cstrike_BuyPresetEditGrenades	قنابل
+Cstrike_BuyPresetEditEquipment	معدات
+Cstrike_BuyPresetWizardPrimary	السلاح الأساسي والذخيرة
+Cstrike_BuyPresetWizardSecondary	المسدس والذخيرة
+Cstrike_BuyPresetWizardGrenades	القنابل
+Cstrike_BuyPresetWizardEquipment	المعدات
+Cstrike_BuyPresetMoveUp	تحريك
+Cstrike_BuyPresetMoveDown	تحريك
+Cstrike_BuyPresetPresetName	اسم الحزمة:
+Cstrike_BuyPresetExit	إلغاء
+Cstrike_BuyPresetExitConfirm	ستفقد التغييرات التي أجريتها.\n\nهل أنت متأكد؟
+Cstrike_BuyPresetEditArmor	سترة واقية
+Cstrike_BuyPresetEditHelmet	خوذة
+Cstrike_BuyPresetEditHEGrenade	قنبلة متفجرة
+Cstrike_BuyPresetEditSmokeGrenade	قنبلة دخانية
+Cstrike_BuyPresetEditFlashbangs	قنبلة صاعقة
+Cstrike_BuyPresetEditDefuser	عدة التفكيك
+Cstrike_BuyPresetEditNightvision	نظارة الرؤية الليلية
+Cstrike_BuyPresetEditClips	%s1 مخازن
+Cstrike_BuyPresetEditClipsOrMore	%s1 مخازن على الأقل
+Cstrike_BuyPresetEditClip	مخزن واحد
+Cstrike_BuyPresetEditClipOrMore	مخزن واحد على الأقل
+Cstrike_BuyPresetsBullets	(%s1 من %s2 طلقة)
+Cstrike_BuyPresetEditWeaponFullClips	كل المخازن
+Cstrike_BuyPresetEditWeaponClips	الذخيرة
+Cstrike_BuyPresetCategoryRifle	بنادق هجومية
+Cstrike_BuyPresetCategorySniper	بنادق قنص
+Cstrike_BuyPresetCategorySMG	رشاشات خفيفة
+Cstrike_BuyPresetCategoryHeavy	أسلحة ثقيلة
+Cstrike_Reset_View	إعادة ضبط العرض
+Cstrike_Mouse_Look	النظر بالفأرة
+Cstrike_Keyboard_Look	النظر بلوحة المفاتيح
+Cstrike_Standard_Radio	رسائل الراديو الأساسية
+Cstrike_Group_Radio	رسائل الراديو الجماعية
+Cstrike_Report_Radio	رسائل التقارير بالراديو
+Cstrike_Nightvision	تشغيل/إيقاف نظارة الرؤية الليلية
+Cstrike_Menu_Title	القائمة
+Cstrike_Menu_Item_0	عنصر القائمة 0
+Cstrike_Menu_Item_1	عنصر القائمة 1
+Cstrike_Menu_Item_2	عنصر القائمة 2
+Cstrike_Menu_Item_3	عنصر القائمة 3
+Cstrike_Menu_Item_4	عنصر القائمة 4
+Cstrike_Menu_Item_5	عنصر القائمة 5
+Cstrike_Menu_Item_6	عنصر القائمة 6
+Cstrike_Menu_Item_7	عنصر القائمة 7
+Cstrike_Menu_Item_8	عنصر القائمة 8
+Cstrike_Menu_Item_9	عنصر القائمة 9
+Cstrike_Mission_Briefing	إعادة عرض إيجاز المهمة
+Cstrike_Fire	إطلاق النار
+Cstrike_Weapon_Special_Func	الوظيفة الخاصة للسلاح
+Cstrike_Drop_Weapon	إسقاط السلاح الحالي
+Cstrike_Combat_Title	القتال
+Cstrike_Select_Team	اختيار الفريق
+Cstrike_Corpse_Stay	الوقت قبل اختفاء الجثث
+Cstrike_Max_Shells	أقصى عدد لأظرف الطلقات
+Cstrike_Max_Smoke_Puffs	أقصى عدد لنفثات الدخان
+Cstrike_Smoke_Quality	جودة رسوم القنبلة الدخانية
+Cstrike_Smoke_Best	أفضل مظهر، الأبطأ
+Cstrike_Smoke_Medium	جودة متوسطة
+Cstrike_Smoke_Worst	أسوأ مظهر، الأسرع
+Cstrike_Weapon_Alignment	موضع السلاح
+Cstrike_Left_Handed	اليد اليسرى
+Cstrike_Right_Handed	اليد اليمنى
+Cstrike_Old_Style_Menus	القوائم القديمة
+Cstrike_VGUI_Menus	قوائم VGUI
+Cstrike_Automatic_Weapon_Switch	التبديل تلقائيا إلى السلاح الملتقط (إن كان أقوى)
+Cstrike_AutoHelp	المساعدة التلقائية
+Cstrike_Timelimit	الوقت لكل خريطة (دقائق)
+Cstrike_WinLimit	حد الفوز (جولات)
+Cstrike_RoundLimit	حد الجولات (جولات)
+Cstrike_RoundTime	وقت الجولة (دقائق)
+Cstrike_FreezeTime	وقت التجميد (ثوان)
+Cstrike_StartMoney	المال الابتدائي
+Cstrike_Death_Camera_Type	نوع كاميرا الموت
+Cstrike_Spectate_Anyone	مشاهدة أي لاعب
+Cstrike_Spectate_Team_Only	مشاهدة الفريق فقط
+Cstrike_Only_First_Person	منظور الشخص الأول فقط
+Cstrike_Fade_To_Black	تعطيل كاميرا المتابعة/الموت
+Cstrike_TK_Punish	قتل قاتلي الزملاء في الجولة التالية
+Cstrike_AutoKick	طرد الخاملين وقاتلي الزملاء
+Cstrike_Hostage_Penalty	الطرد بعد قتل (x) رهائن
+Cstrike_Allow_Flashlight	السماح بالكشاف
+Cstrike_Spec_Ter_Score	الإرهابيون :
+Cstrike_Spec_CT_Score	مكافحة الإرهاب :
+Cstrike_ScoreBoard_Ter	الإرهابيون
+Cstrike_ScoreBoard_CT	مكافحة الإرهاب
+Cstrike_ScoreBoard_Player	%s1    -   %s2 لاعب
+Cstrike_ScoreBoard_Players	%s1    -   %s2 لاعبين
+Cstrike_DEAD	ميت
+Cstrike_VIP	VIP
+Cstrike_BOMB	القنبلة
+Cstrike_Cancel	&0 إلغاء
+Cstrike_OK	موافق
+Cstrike_Join_Team	اختر الفريق
+Cstrike_Terrorist_Forces	&1 قوات الإرهابيين
+Cstrike_CT_Forces	&2 قوات مكافحة الإرهاب
+Cstrike_VIP_Team	&3 VIP
+Cstrike_Team_AutoAssign	&5 تعيين تلقائي
+Cstrike_Menu_Spectate	&6 مشاهدة
+Cstrike_Join_Class	اختر شخصية
+Cstrike_Auto_Select	&6 اختيار تلقائي
+Cstrike_Terror	&1 PHOENIX CONNEXION
+Cstrike_L337_Krew	&2 ELITE CREW
+Cstrike_Arctic	&3 ARCTIC AVENGERS
+Cstrike_Guerilla	&4 GUERILLA WARFARE
+Cstrike_Militia	&5 MIDWEST MILITIA
+Cstrike_Urban	&1 SEAL TEAM 6
+Cstrike_GSG9	&2 GSG-9
+Cstrike_SAS	&3 SAS
+Cstrike_GIGN	&4 GIGN
+Cstrike_Spetsnaz	&5 SPETSNAZ
+Cstrike_Terror_Name	THE PHOENIX FACTION
+Cstrike_Leet_Name	ELITE_CREW
+Cstrike_Arctic_Name	ARCTIC AVENGERS
+Cstrike_Guerilla_Name	GUERILLA WARFARE
+Cstrike_Militia_Name	MIDWEST MILITIA
+Cstrike_Urban_Name	SEAL TEAM 6
+Cstrike_GSG9_Name	مجموعة حرس الحدود 9 (GSG-9)
+Cstrike_SAS_Name	القوات الجوية الخاصة البريطانية (SAS)
+Cstrike_GIGN_Name	مجموعة تدخل الدرك الوطني الفرنسي (GIGN)
+Cstrike_Spetsnaz_Name	SPETSNAZ
+Cstrike_Autoselect_Name	اختيار شخصية عشوائيا
+Cstrike_Select_Category	تسوق حسب الفئة
+Cstrike_Quick_Buy	أوامر الشراء السريع
+Cstrike_Current_Money	لديك $%s1
+Cstrike_Pistols	&1 مسدسات
+Cstrike_Shotguns	&2 بنادق خرطوش
+Cstrike_SubMachineGuns	&3 رشاشات خفيفة
+Cstrike_Rifles	&4 بنادق هجومية
+Cstrike_MachineGuns	&5 رشاشات ثقيلة
+Cstrike_Prim_Ammo	&6 ذخيرة السلاح الأساسي
+Cstrike_Sec_Ammo	&7 ذخيرة السلاح الثانوي
+Cstrike_Equipment	&8 معدات
+Cstrike_Select_Pistol	اختر مسدسا
+Cstrike_Glock18	&1 9X19MM SIDEARM
+Cstrike_USP45	&2 K&M .45 TACTICAL
+Cstrike_P228	&3 228 COMPACT
+Cstrike_DesertEagle	&4 NIGHT HAWK .50C
+Cstrike_FiveSeven	&5 ES FIVE-SEVEN
+Cstrike_Elites	&5 .40 DUAL ELITES
+Cstrike_m3	&1 LEONE 12 GAUGE SUPER
+Cstrike_xm1014	&2 LEONE YG1265 AUTO SHOTGUN
+Cstrike_Tmp	&1 SCHMIDT MACHINE PISTOL
+Cstrike_MP5	&2 K&M SUB-MACHINE GUN
+Cstrike_UMP45	&3 K&M UMP45
+Cstrike_P90	&4 ES C90
+Cstrike_MAC10	&1 INGRAM MAC-10
+Cstrike_Famas	&1 CLARION 5.56
+Cstrike_Scout_CT	&2 SCHMIDT SCOUT
+Cstrike_Scout_TER	&3 SCHMIDT SCOUT
+Cstrike_M4A1	&3 MAVERICK M4A1 CARBINE
+Cstrike_Aug	&4 BULLPUP
+Cstrike_SG550	&5 KRIEG 550 COMMANDO
+Cstrike_SG552	&4 KRIEG 552
+Cstrike_AWP_CT	&6 MAGNUM SNIPER RIFLE
+Cstrike_AWP_TER	&5 MAGNUM SNIPER RIFLE
+Cstrike_Galil	&1 IDF DEFENDER
+Cstrike_AK47	&2 CV-47
+Cstrike_G3SG1	&6 D3/AU-1
+Cstrike_M249	&1 M249
+Cstrike_Kevlar	&1 سترة واقية
+Cstrike_Kevlar_Helmet	&2 سترة واقية + خوذة
+Cstrike_Flashbang	&3 قنبلة صاعقة
+Cstrike_HE_Grenade	&4 قنبلة متفجرة
+Cstrike_Smoke_Grenade	&5 قنبلة دخانية
+Cstrike_Defuser	&6 عدة التفكيك
+Cstrike_NightVision_Button_CT	&7 نظارة الرؤية الليلية
+Cstrike_NightVision_Button_TER	&6 نظارة الرؤية الليلية
+Cstrike_Shield	&8 درع تكتيكي
+CStrike_DesertEaglePrice	: $650
+CStrike_DesertEagleOrigin	: إسرائيل
+CStrike_DesertEagleCalibre	: .50 ACTION EXPRESS
+CStrike_DesertEagleClipCapacity	: 7 طلقات
+CStrike_DesertEagleRateOfFire	: لا ينطبق
+CStrike_DesertEagleWeightLoaded	: 1.8 كغ
+CStrike_DesertEagleProjectileWeight	: 19.4 غرام
+CStrike_DesertEagleMuzzleVelocity	: 1380 قدم/ثانية
+CStrike_DesertEagleMuzzleEnergy	: 1650 جول
+CStrike_FiveSevenPrice	: $750
+CStrike_FiveSevenOrigin	: بلجيكا
+CStrike_FiveSevenCalibre	: 5.7 X 28MM
+CStrike_FiveSevenClipCapacity	: 20 طلقة
+CStrike_FiveSevenRateOfFire	: لا ينطبق
+CStrike_FiveSevenWeightLoaded	: 0.618 كغ
+CStrike_FiveSevenProjectileWeight	: 2 غرام
+CStrike_FiveSevenMuzzleVelocity	: 2345 قدم/ثانية
+CStrike_FiveSevenMuzzleEnergy	: 465 جول
+CStrike_Mac10Price	: $1400
+CStrike_Mac10Origin	: الولايات المتحدة الأمريكية
+CStrike_Mac10Calibre	: .45 ACP
+CStrike_Mac10ClipCapacity	: 30 طلقة
+CStrike_Mac10RateOfFire	: 857 طلقة/دقيقة
+CStrike_Mac10WeightLoaded	: 3.82 كغ
+CStrike_Mac10ProjectileWeight	: 15.2 غرام
+CStrike_Mac10MuzzleVelocity	: 919 قدم/ثانية
+CStrike_Mac10MuzzleEnergy	: 584 جول
+Cstrike_Listen_MapName	الخريطة
+Cstrike_Bot_IncludeBots	إضافة لاعبي الكمبيوتر (البوتات) إلى هذه اللعبة
+Cstrike_Bot_NumberOfBots	عدد لاعبي الكمبيوتر
+Cstrike_Bot_Difficulty	الصعوبة
+Cstrike_Bot_Difficulty0	سهل
+Cstrike_Bot_Difficulty1	عادي
+Cstrike_Bot_Difficulty2	صعب
+Cstrike_Bot_Difficulty3	محترف
+CStrike_Bot_JoinAfterPlayer	تنضم البوتات بعد انضمام لاعب
+CStrike_Bot_GoRogue	يمكن للبوتات عصيان الأوامر
+CStrike_Bot_AllowWeapon	يمكن للبوتات استخدام
+CStrike_Bot_UsePistols	مسدسات
+CStrike_Bot_UseShotguns	بنادق خرطوش
+CStrike_Bot_UseSub	رشاشات خفيفة
+CStrike_Bot_UseRifles	بنادق هجومية
+CStrike_Bot_UseMachineGuns	رشاشات ثقيلة
+CStrike_Bot_UseGrenades	قنابل يدوية
+CStrike_Bot_UseSniper	بنادق قنص
+CStrike_Bot_UseShield	دروع
+CStrike_Bot_Quota	الحد الأدنى لعدد البوتات
+CStrike_Bot_NamePrefix	بادئة أسماء البوتات
+CStrike_Bot_JoinTeam	فريق البوتات
+Cstrike_Bot_Defer	البوتات تترك الأهداف للاعبين البشر
+Cstrike_Bot_Chatter	محادثات البوتات بالراديو
+Cstrike_Bot_chatter_Off	إيقاف
+Cstrike_Bot_chatter_Radio	الراديو القياسي
+Cstrike_Bot_chatter_Minimal	الحد الأدنى
+Cstrike_Bot_chatter_Normal	عادي
+Cstrike_Already_Own_Weapon	أنت تملك هذا السلاح بالفعل.
+Cstrike_Not_Available	هذا الخيار غير متاح للشراء في هذه الخريطة.
+Cstrike_HELP	مساعدة
+Cstrike_Map_Desc	وصف الخريطة
+Cstrike_Time_Left	الوقت المتبقي
+Cstrike_Adjust_Crosshair	ضبط علامة التصويب
+Cstrike_Use_Left_Hand	استخدام اليد اليسرى
+Cstrike_Use_Right_Hand	استخدام اليد اليمنى
+Cstrike_CHANGE_TEAM	تغيير الفريق
+Cstrike_TEAM_MESSAGE	رسالة للفريق
+Cstrike_take_underground	'اسلكوا الطريق تحت الأرض'
+Cstrike_enemy_garage	'العدو في مرآب السيارات'
+Cstrike_rush_hostage_room	'اقتحموا غرفة الرهائن!'
+Cstrike_snipers_watch_out	'قناصة! انتبهوا!'
+Cstrike_take_upper_route	'اسلكوا الطريق العلوي'
+Cstrike_rush_trainyard	'اقتحموا موقع القنبلة في ساحة القطارات!'
+Cstrike_rush_enclosed	'اقتحموا موقع القنبلة المغلق!'
+Cstrike_flank_them	'التفوا عليهم!'
+Cstrike_bomb_site_secure	'موقع القنبلة آمن!'
+Cstrike_lend_me_blaster	'أعرني سلاحك!'
+Cstrike_rush_upper_level	'اقتحموا الطابق العلوي!'
+Cstrike_rush_lower_level	'اقتحموا الطابق السفلي!'
+Cstrike_rush_to_pipes	'اندفعوا نحو الأنابيب'
+Cstrike_rush_to_lab	'اندفعوا نحو المختبر!'
+Cstrike_take_the hallway	'اسلكوا الممر!'
+Cstrike_take_the_apc	'اسلكوا طريق المدرعة!'
+Cstrike_take_bridge	'اسلكوا الجسر!'
+Cstrike_enemy_at_bomb_site	'العدو عند موقع القنبلة'
+Cstrike_rush_to_bomb_site	'اندفعوا نحو موقع القنبلة'
+Cstrike_take_water_route	'اسلكوا طريق المياه!'
+Cstrike_take_back_route	'اسلكوا الطريق الخلفي!'
+Cstrike_rush_to_hostages	'اندفعوا نحو الرهائن!'
+Cstrike_do_it_for_manilov	'افعلوها من أجل مانيلوف!'
+Cstrike_take_front_route	'اسلكوا الطريق الأمامي!'
+Cstrike_enemy_overhead	'العدو فوقنا!'
+Cstrike_go_you_blaster	'هيا أيها المقاتل!'
+Cstrike_taking_heavy_fire	'نتعرض لنيران كثيفة!'
+Cstrike_rush_the_plane	'اقتحموا الطائرة'
+Cstrike_meet_in_terminal	'نلتقي في صالة المطار'
+Cstrike_enemy_outside_plane	'العدو خارج الطائرة'
+Cstrike_enemy_in_cargo	'العدو في عنبر الشحن!'
+Cstrike_rush_to_chopper	'اندفعوا نحو المروحية!'
+Cstrike_to_the_elevator	'إلى المصعد'
+Cstrike_vip_spotted	'تم رصد الشخصية المهمة!'
+Cstrike_sniper_spotted	'تم رصد قناص'
+Cstrike_protect_the_vip	'احموا الشخصية المهمة'
+Cstrike_rush_the_building	'اقتحموا المبنى!'
+Cstrike_take_the_vents	'اسلكوا فتحات التهوية!'
+Cstrike_enemy_in_vents	'العدو في فتحات التهوية!'
+Cstrike_team_regroup	'أعيدوا التجمّع يا فريق!'
+Cstrike_go_to_main_hall	'توجهوا إلى القاعة الرئيسية'
+Cstrike_go_to_basement	'توجهوا إلى القبو'
+Cstrike_flank_yard	'التفوا عبر الفناء'
+Cstrike_flank_comm_room	'التفوا عبر غرفة الاتصالات'
+Cstrike_at_entrance_hall	'في قاعة المدخل'
+Cstrike_heading_central_hall	'متجه إلى الممر المركزي'
+Cstrike_heading_underpass	'متجه إلى الممر السفلي'
+Cstrike_sniper_in_tower	'قناص في البرج'
+Cstrike_bomb_target_secure	'مواقع القنبلة آمنة'
+Cstrike_guard_start_area	'احرسوا منطقة البداية'
+Cstrike_heading_to_hallway	'متجه إلى الممر'
+Cstrike_bomb_a_secure	'الموقع A آمن'
+Cstrike_bomb_b_secure	'الموقع B آمن'
+Cstrike_sniper_at_underpass	'قناص عند الممر السفلي'
+Cstrike_heading_to_tunnel	'متجه إلى النفق'
+Cstrike_meet_at_market	'نلتقي في السوق'
+Cstrike_rush_the_house	'اقتحموا المنزل'
+Cstrike_head_to_wine_cellar	'توجهوا إلى قبو النبيذ'
+Cstrike_rush_long_passage	'اقتحموا الممر الطويل'
+Cstrike_hostages_rescued	'يجري إنقاذ الرهائن'
+Cstrike_go_to_sewer	'توجهوا إلى المجاري'
+Cstrike_enemy_on_first_story	'العدو في الطابق الأول'
+Cstrike_enemy_on_sec_story	'العدو في الطابق الثاني'
+Cstrike_enemy_in_back	'العدو في الخلف'
+Cstrike_enemy_in_front	'العدو في الأمام'
+Cstrike_use_sec_route	'استخدموا الطريق الثانوي'
+Cstrike_use_primary_route	'استخدموا الطريق الرئيسي'
+Cstrike_rush_to_apc	'اندفعوا نحو المدرعة'
+Cstrike_meet_at_garage	'نلتقي عند فتحة تهوية الكراج'
+Cstrike_meet_front_house	'نلتقي أمام المنزل'
+Cstrike_meet_backyard	'نلتقي في الفناء الخلفي'
+Cstrike_enemy_topside	'العدو في الأعلى!'
+Cstrike_enemy_sewers	'العدو في المجاري!'
+Cstrike_Acknowledged	'تم الاستلام'
+Cstrike_Negative	'سلبي'
+Cstrike_Go	'انطلقوا انطلقوا انطلقوا!'
+Cstrike_On_My_Way	'أنا في الطريق'
+Cstrike_Need_Backup	'أحتاج دعماً'
+Cstrike_DROP_CURRENT_ITEM	إسقاط الغرض الحالي
+Cstrike_Random	عشوائي
+BombsiteA	الموقع A
+BombsiteB	الموقع B
+BombsiteC	الموقع C
+Hostages	الرهائن
+HostageRescueZone	منطقة الإنقاذ
+VipRescueZone	منطقة الإنقاذ
+CTSpawn	قاعدة مكافحة الإرهاب
+TSpawn	قاعدة الإرهابيين
+Bridge	الجسر
+Middle	الوسط
+House	المنزل
+Apartment	الشقة
+Apartments	الشقق
+Market	السوق
+Sewers	المجاري
+Tunnel	النفق
+Ducts	فتحات التهوية
+Village	القرية
+Roof	السطح
+Upstairs	في الأعلى
+Downstairs	في الأسفل
+Basement	القبو
+Crawlspace	الممر الضيق
+Kitchen	المطبخ
+Inside	في الداخل
+Outside	في الخارج
+Tower	البرج
+WineCellar	قبو النبيذ
+Garage	الكراج
+Courtyard	الساحة
+Water	المياه
+FrontDoor	الباب الأمامي
+BackDoor	الباب الخلفي
+SideDoor	الباب الجانبي
+BackWay	الطريق الخلفي
+FrontYard	الفناء الأمامي
+BackYard	الفناء الخلفي
+SideYard	الفناء الجانبي
+Lobby	الردهة
+Vault	الخزنة
+Elevator	المصعد
+DoubleDoors	الباب المزدوج
+SecurityDoors	الأبواب الأمنية
+LongHall	الممر الطويل
+SideHall	الممر الجانبي
+FrontHall	القاعة الأمامية
+BackHall	الممر الخلفي
+MainHall	القاعة الرئيسية
+FarSide	الجهة البعيدة
+Windows	النوافذ
+Window	النافذة
+Attic	العلية
+StorageRoom	غرفة التخزين
+ProjectorRoom	غرفة العرض
+MeetingRoom	غرفة الاجتماعات
+ConferenceRoom	قاعة المؤتمرات
+ComputerRoom	غرفة الحواسيب
+BigOffice	المكتب الكبير
+LittleOffice	المكتب الصغير
+Dumpster	حاوية القمامة
+Airplane	الطائرة
+Underground	تحت الأرض
+Bunker	الملجأ
+Mines	المناجم
+Front	الأمام
+Back	الخلف
+Rear	المؤخرة
+Side	الجانب
+Ramp	المنحدر
+Underpass	الممر السفلي
+Overpass	الجسر العلوي
+Stairs	الدرج
+Ladder	السلم
+Gate	البوابة
+GateHouse	غرفة البوابة
+LoadingDock	رصيف التحميل
+GuardHouse	غرفة الحراسة
+Entrance	المدخل
+VendingMachines	آلات البيع
+Loft	السقيفة
+Balcony	الشرفة
+Alley	الزقاق
+BackAlley	الزقاق الخلفي
+SideAlley	الزقاق الجانبي
+FrontRoom	الغرفة الأمامية
+BackRoom	الغرفة الخلفية
+SideRoom	الغرفة الجانبية
+Crates	الصناديق
+Truck	الشاحنة
+Bedroom	غرفة النوم
+FamilyRoom	غرفة العائلة
+Bathroom	الحمام
+LivingRoom	غرفة المعيشة
+Den	الصالة الصغيرة
+Office	المكتب
+Atrium	الفناء الداخلي
+Entryway	الممر الأمامي
+Foyer	صالة المدخل
+Stairwell	بيت الدرج
+Fence	السياج
+Deck	المنصة
+Porch	الرواق
+Patio	الباحة
+Wall	الجدار
+Cstrike_Player_Shadows	ظلال اللاعبين
+Cstrike_Auto_Buy	شراء المعدات تلقائيا
+Cstrike_ReBuy	إعادة شراء المعدات السابقة
+Cstrike_NewMultiplayerGame	لعبة جماعية جديدة
+CStrike_Listen_TutorLevel	إعدادات المدرب
+CZero_NewCustomGame	العب لعبة مخصصة
+CZero_PlayOnLine	العب عبر الإنترنت باستخدام Steam
+CZero_PlayOnLineText	سيؤدي هذا إلى الخروج من لعبتك الحالية.\nهل تريد المتابعة؟
+CZero_LearningMap	يتم التعرف على الخريطة...
+CZero_AnalyzingHidingSpots	تحليل أماكن الاختباء...
+CZero_AnalyzingApproachPoints	تحليل نقاط الاقتراب...
+Cstrike_RadarType	نوع الرادار
+Cstrike_Transparent	شفاف
+Cstrike_Solid	معتم
+Cstrike_DescMainBuyPresetPanel	انقر على حزمة لتعديلها.
+Cstrike_DescEditPresetPanel	انقر داخل أي خيار لتعديل محتوياته.\nعند شراء هذه الحزمة، يتم شراء محتويات أول خيار يكفيه رصيدك.
+Cstrike_CurrentWeapon	< لا شيء >
+Voice_Location	%ls @ %ls   
+Game_radio	%s1 (راديو): %s2
+Game_radio_location	%s1 @ %s2 (راديو): %s3
+Cstrike_Chat_CT_Loc	(مكافحة الإرهاب) %s1 @ %s3 :  %s2
+Cstrike_Chat_CT	(مكافحة الإرهاب) %s1 :  %s2
+Cstrike_Chat_T_Loc	(الإرهابيون) %s1 @ %s3 :  %s2
+Cstrike_Chat_T	(الإرهابيون) %s1 :  %s2
+Cstrike_Chat_CT_Dead	*ميت*(مكافحة الإرهاب) %s1 :  %s2
+Cstrike_Chat_T_Dead	*ميت*(الإرهابيون) %s1 :  %s2
+Cstrike_Chat_Spec	(مشاهد) %s1 :  %s2
+Cstrike_Chat_All	%s1 :  %s2
+Cstrike_Chat_AllDead	*ميت* %s1 :  %s2
+Cstrike_Chat_AllSpec	*مشاهد* %s1 :  %s2
+Cstrike_Name_Change	* %s1 غير اسمه إلى %s2
+Cstrike_UseFog	تفعيل الضباب
+Cstrike_DEFUSE_KIT	عدة تفكيك
+Cstrike_HEALTH	الصحة
+Cstrike_ACCOUNT	المال
+Valve_Listen_MapName	الخريطة
+Valve_Movement_Title	الحركة
+Valve_Move_Forward	التقدم للأمام
+Valve_Move_Back	التراجع للخلف
+Valve_Turn_Left	الاستدارة يسارا
+Valve_Turn_Right	الاستدارة يمينا
+Valve_Move_Left	التحرك يسارا (جانبيا)
+Valve_Move_Right	التحرك يمينا (جانبيا)
+Valve_Jump	القفز
+Valve_Duck	الانحناء
+Valve_Swim_Up	السباحة للأعلى
+Valve_Swim_Down	السباحة للأسفل
+Valve_Look_Up	النظر للأعلى
+Valve_Look_Down	النظر للأسفل
+Valve_Look_Straight_Ahead	النظر للأمام مباشرة
+Valve_Strafe_Modifier	مفتاح التحرك الجانبي
+Valve_Mouse_Look_Modifier	مفتاح النظر بالفأرة
+Valve_Keyboard_Look_Modifier	مفتاح النظر بلوحة المفاتيح
+Valve_Use_Items	استخدام الأغراض (الأزرار، العلماء، ...)
+Valve_Communication_Title	التواصل
+Valve_Use_Voice_Communication	استخدام المحادثة الصوتية
+Valve_Chat_Message	رسالة دردشة
+Valve_Team_Message	رسالة للفريق
+Valve_Combat_Title	القتال
+Valve_Primary_Attack	الهجوم الأساسي
+Valve_Secondary_Attack	الهجوم الثانوي
+Valve_Reload_Weapon	إعادة تعبئة السلاح
+Valve_Walk	المشي
+Valve_Flashlight	الكشاف
+Valve_Spray_Logo	رش الشعار
+Valve_Weapon_Category_1	فئة الأسلحة 1
+Valve_Weapon_Category_2	فئة الأسلحة 2
+Valve_Weapon_Category_3	فئة الأسلحة 3
+Valve_Weapon_Category_4	فئة الأسلحة 4
+Valve_Weapon_Category_5	فئة الأسلحة 5
+Valve_Weapon_Category_6	فئة الأسلحة 6
+Valve_Weapon_Category_7	فئة الأسلحة 7
+Valve_Weapon_Category_8	فئة الأسلحة 8
+Valve_Weapon_Category_9	فئة الأسلحة 9
+Valve_Weapon_Category_0	فئة الأسلحة 0
+Valve_Previous_Weapon	السلاح السابق
+Valve_Next_Weapon	السلاح التالي
+Valve_Last_Weapon_Used	آخر سلاح مستخدم
+Valve_Miscellaneous_Title	متفرقات
+Valve_Display_Scores	عرض نتائج اللعب الجماعي
+Valve_Take_Screen_Shot	التقاط صورة للشاشة
+Valve_Quick_Save	حفظ سريع
+Valve_Quick_Load	تحميل سريع
+Valve_Pause_Game	إيقاف اللعبة مؤقتا
+Valve_Quit_Game	الخروج من اللعبة
+Valve_Cheer	هتاف
+Valve_Activate_In_Game_GUI	تفعيل واجهة اللعبة
+Valve_Change_Team	تغيير الفريق
+Valve_Change_Class	تغيير الشخصية
+Valve_Use_Special_Skill	استخدام المهارة الخاصة
+Valve_Multiplayer_Decal_Limit	حد الملصقات في اللعب الجماعي
+Valve_Valid_Teams	الفرق المسموحة (فارغ = الكل)
+Valve_Frag_Limit	حد القتلات
+Valve_Time_Limit	الوقت المحدد (دقائق)
+Valve_Falling_Damage	ضرر السقوط
+Valve_Normal	عادي
+Valve_Realistic	واقعي
+Valve_Teamplay	لعب الفرق
+Valve_Friendly_Fire	النيران الصديقة
+Valve_Weapons_Stay	بقاء الأسلحة
+Valve_Force_Respawn	إجبار إعادة الظهور
+Valve_Footsteps	وقع الأقدام
+Valve_Autocrosshair	التصويب التلقائي
+Valve_Center_Player_Names	توسيط أسماء اللاعبين
+Valve_Switch_Weapons_Immediately	تبديل الأسلحة فورا
+Valve_Automatic_Screenshots	التقاط صورة للشاشة تلقائيا عند نهاية اللعبة
+Valve_Observer_Crosshair	علامة تصويب المشاهد
+Spec_Slow_Motion	حركة بطيئة
+Spec_No_PIP	\nميزة الصورة داخل الصورة غير متاحة\nفي منظور الشخص الأول أثناء اللعب.\n
+Spec_Replay	إعادة فورية
+Spec_Auto	تلقائي
+Spec_Time	الوقت
+Spec_Map	الخريطة: %s1
+Spectators	المشاهدون
+Spec_PlayerItem_Health	%s1 (%s2)
+Spec_PlayerItem	%s1
+Spec_PlayerItem_Team	%s1 (%s2)
+Spec_Duck	اضغط DUCK لفتح قائمة المشاهد
+Spec_Help_Title	وضع المشاهدة
+Spec_Help_Text	\nاستخدم المفاتيح التالية لتغيير أسلوب العرض:\n\n FIRE1 - متابعة اللاعب التالي\n FIRE2 - متابعة اللاعب السابق\n JUMP - تغيير وضع العرض\n USE - تغيير وضع النافذة الصغيرة\n \n DUCK  - فتح قائمة المشاهد\n  \nللتنقل في وضع الخريطة العامة استخدم:\n\n MOVELEFT - التحرك يسارا\n MOVERIGHT - التحرك يمينا\n FORWARD - تكبير\n BACK - تصغير\n MOUSE - الدوران حول الخريطة/الهدف\n
+Spec_Mode1	كاميرا متابعة مقفلة
+Spec_Mode2	كاميرا متابعة حرة
+Spec_Mode3	رؤية حرة
+Spec_Mode4	منظور الشخص الأول
+Spec_Mode5	خريطة عامة حرة
+Spec_Mode6	خريطة عامة بالمتابعة
+Spec_NoTarget	لا توجد أهداف صالحة. لا يمكن التبديل إلى وضع كاميرا المتابعة.
+OBS_NONE	خيارات الكاميرا
+OBS_CHASE_LOCKED	كاميرا متابعة مقفلة
+OBS_CHASE_FREE	كاميرا متابعة حرة
+OBS_ROAMING	رؤية حرة
+OBS_IN_EYE	منظور الشخص الأول
+OBS_MAP_FREE	خريطة عامة حرة
+OBS_MAP_CHASE	خريطة عامة بالمتابعة
+SPECT_OPTIONS	الخيارات
+CAM_OPTIONS	خيارات الكاميرا
+PlayerName	الاسم
+PlayerScore	النتيجة
+PlayerDeath	الوفيات
+PlayerPing	البنق
+PlayerVoice	الصوت
+PlayerTracker	صديق
+Valve_Hostname	اسم السيرفر
+Valve_Max_Players	أقصى عدد للاعبين
+Valve_Server_Password	كلمة مرور السيرفر
+Valve_Close	إغلاق
+Valve_Help	مساعدة
+Valve_Settings	الإعدادات
+Valve_Chat_Messages	رسائل الدردشة
+Valve_Show_Status	عرض الحالة
+Valve_View_Cone	مخروط الرؤية
+Valve_Player_Names	أسماء اللاعبين
+Valve_PIP	صورة داخل صورة
+Valve_Auto_Director	المخرج التلقائي
+Valve_Show_Scores	عرض النتائج
+Valve_Game_Saved	تم حفظ اللعبة
+Valve_Orange	برتقالي
+Valve_Yellow	أصفر
+Valve_Blue	أزرق
+Valve_Ltblue	أزرق فاتح
+Valve_Green	أخضر
+Valve_Red	أحمر
+Valve_Brown	بني
+Valve_Ltgray	رمادي فاتح
+Valve_Dkgray	رمادي داكن
+Valve_Playing	قيد التشغيل
+Valve_Stopped	متوقف
+Valve_Paused	متوقف مؤقتا
+Valve_x_1_4	x1/4
+Valve_x_1_2	x1/2
+Valve_x_1	x1
+Valve_x_2	x2
+Valve_x_4	x4
+Valve_ViewDemoStatus	%s1  %s2  %s3
+Valve_LowPingPhys	فيزياء السيرفر للبنق المنخفض
+Valve_Enable_SteamNetworking	تفعيل شبكة Steam
+GameUI_DetailTextures	خامات تفصيلية
+vgui_HTMLBack	رجوع
+vgui_HTMLForward	للأمام
+vgui_HTMLReload	إعادة تحميل
+vgui_HTMLStop	إيقاف
+vgui_HTMLCopyUrl	نسخ رابط الصفحة
+vgui_HTMLCopyLink	نسخ عنوان الرابط
+GameUI_ReverseMouse	عكس الماوس
+GameUI_ReverseMouseLabel	عكس المحور العمودي للماوس
+GameUI_MouseLook	النظر بالماوس
+GameUI_MouseLookLabel	استخدام الماوس للنظر حولك
+GameUI_MouseFilter	فلتر الماوس
+GameUI_MouseFilterLabel	تنعيم حركة الماوس
+GameUI_MouseSensitivity	حساسية التصويب
+GameUI_Joystick	عصا التحكم
+GameUI_JoystickLabel	تفعيل عصا التحكم
+GameUI_JoystickLook	النظر بعصا التحكم
+GameUI_JoystickLookLabel	استخدام عصا التحكم للنظر حولك
+GameUI_AutoAim	التصويب التلقائي
+GameUI_AutoaimLabel	يصوب على الأعداء تلقائيا
+GameUI_ContentLock	قفل المحتوى
+GameUI_Content	المحتوى
+GameUI_ContentRestart	ملاحظة: تغيير بعض خيارات المحتوى سيؤدي إلى إغلاق اللعبة وإعادة تشغيلها.
+GameUI_ContentLockLabel	اضغط هذا الزر وأدخل كلمة مرور لتعطيل المشاهد غير المناسبة لصغار السن.
+GameUI_ContentStatusDisabled	أدخل كلمة مرور لتفعيل قفل المحتوى.
+GameUI_ContentStatusEnabled	أدخل كلمة المرور لتعطيل قفل المحتوى.
+GameUI_Enable	تفعيل
+GameUI_Disable	تعطيل
+GameUI_PasswordPrompt	يرجى إدخال كلمة مرور
+GameUI_PasswordDisablePrompt	يرجى إدخال كلمة المرور
+GameUI_PasswordReentryPrompt	أعد إدخال كلمة المرور
+GameUI_Cancel	إلغاء
+GameUI_Apply	تطبيق
+GameUI_DemoPlayer	مشغل الديمو
+GameUI_LoadDemo	اختر ملف الديمو
+GameUI_Load	تحميل
+GameUI_DemoFile	ملف الديمو
+GameUI_Map	الخريطة
+GameUI_Close	إغلاق
+GameUI_NeverShowButton	لا تظهر هذه النافذة مرة أخرى
+GameUI_LoadGameHelp	اختر لعبة محفوظة من القائمة أدناه، ثم اضغط 'تحميل لعبة'.
+GameUI_LoadGame	تحميل لعبة
+GameUI_MultiplayerAdvanced	إعدادات اللعب الجماعي المتقدمة
+GameUI_MultiplayerCustomize	تخصيص اللعب الجماعي
+GameUI_Multiplayer	اللعب الجماعي
+GameUI_OK	موافق
+GameUI_AdvancedEllipsis	متقدم...
+GameUI_AdvancedNoEllipsis	متقدم
+GameUI_PlayerName	اسم اللاعب
+GameUI_PrimaryColor	اللون الأساسي
+GameUI_SecondaryColor	اللون الثانوي
+GameUI_HighModels	استخدام نماذج عالية الجودة
+GameUI_PlayerModel	نموذج اللاعب
+GameUI_SpraypaintImage	صورة البخاخ
+GameUI_SpraypaintServerNote	تسري تغييرات صورة البخاخ عند انضمامك إلى سيرفر.
+GameUI_NewGame	لعبة جديدة
+GameUI_NewGameHelpText	اختر مستوى الصعوبة أو غرفة التدريب،\nثم اضغط 'العب'.
+GameUI_NewGameHelpTextUplink	اختر مستوى الصعوبة للحملة الرئيسية،\nأو اختر Uplink أو غرفة التدريب، ثم\nاضغط 'العب'.
+GameUI_Difficulty	اختر الصعوبة
+GameUI_TrainingRoom	غرفة التدريب
+GameUI_PlayGame	العب Half-Life
+GameUI_PlayGame_Alt	العب Half-Life: Uplink
+GameUI_Easy	سهل
+GameUI_Medium	متوسط
+GameUI_Hard	صعب
+GameUI_Play	العب
+GameUI_EnableEAX	تفعيل دعم عتاد EAX
+GameUI_EnableA3D	تفعيل دعم عتاد A3D
+GameUI_SoundEffectVolume	مستوى صوت المؤثرات
+GameUI_HEVSuitVolume	مستوى صوت بدلة HEV
+GameUI_MP3Volume	مستوى صوت MP3 *
+GameUI_SoundQuality	جودة الصوت
+GameUI_High	عالية
+GameUI_Low	منخفضة
+GameUI_UseDefaults	الإعدادات الافتراضية
+GameUI_SetNewKey	تعديل المفتاح
+GameUI_ClearKey	مسح المفتاح
+GameUI_Action	الإجراء
+GameUI_KeyButton	المفتاح/الزر
+GameUI_Alternate	البديل
+GameUI_Windowed	وضع النافذة
+GameUI_Renderer	محرك العرض
+GameUI_Software	برمجي
+GameUI_OpenGL	OpenGL
+GameUI_D3D	D3D
+GameUI_Brightness	السطوع
+GameUI_Gamma	غاما
+GameUI_Resolution	الدقة
+GameUI_VideoRestart	ملاحظة: تغيير بعض خيارات الفيديو سيؤدي إلى إغلاق اللعبة وإعادة تشغيلها.
+GameUI_EnableVoice	تفعيل الدردشة الصوتية في هذه اللعبة
+GameUI_BoostMicrophone	تعزيز حساسية الميكروفون
+GameUI_MicrophoneVolume	مستوى صوت الميكروفون
+GameUI_ReceiveVolume	مستوى الاستقبال
+GameUI_TestMicrophone	اختبار الميكروفون
+GameUI_StopTestMicrophone	إيقاف اختبار الميكروفون
+GameUI_VoiceReceiveVolume	مستوى الصوت المستقبل *
+GameUI_VoiceTransmitVolume	مستوى الصوت المرسل *
+GameUI_SaveGame	حفظ اللعبة
+GameUI_SaveGameHelp	اختر 'حفظ جديد' من القائمة لإنشاء ملف جديد، أو اختر\nحفظا سابقا للكتابة فوقه.
+GameUI_Quit	الخروج من اللعبة
+GameUI_SteamPassword	كلمة مرور Steam
+GameUI_CreateServer	إنشاء سيرفر
+GameUI_Start	بدء
+GameUI_Console	وحدة التحكم
+GameUI_Submit	إرسال
+GameUI_Options	الخيارات
+GameUI_Keyboard	لوحة المفاتيح
+GameUI_Mouse	التصويب
+GameUI_Audio	الصوت
+GameUI_Video	الفيديو
+GameUI_Voice	الدردشة الصوتية
+GameUI_Advanced	القفل
+GameUI_Server	السيرفر
+GameUI_Game	اللعبة
+GameUI_SavedGame	اللعبة المحفوظة
+GameUI_ElapsedTime	الوقت المنقضي
+GameUI_TimeStamp	التاريخ والوقت
+GameUI_KeyboardSettings	إعدادات لوحة المفاتيح
+GameUI_KeyboardSettingsText	إعادة جميع الإجراءات إلى مفاتيحها الافتراضية؟
+GameUI_GameMenu_NewGame	لعبة جديدة
+GameUI_GameMenu_PlayDemo	تشغيل ديمو
+GameUI_GameMenu_LoadGame	تحميل لعبة
+GameUI_GameMenu_SaveGame	حفظ اللعبة
+GameUI_GameMenu_Multiplayer	اللعب الجماعي
+GameUI_GameMenu_FindServers	البحث عن سيرفرات
+GameUI_GameMenu_Customize	تخصيص
+GameUI_GameMenu_CreateServer	إنشاء سيرفر
+GameUI_GameMenu_Options	الخيارات
+GameUI_GameMenu_Quit	خروج
+GameUI_PasswordsDontMatch	كلمتا المرور غير متطابقتين!
+GameUI_MustEnterPassword	يجب إدخال كلمة مرور
+GameUI_IncorrectPassword	كلمة مرور خاطئة
+GameUI_CantDisableContentCtrl	تعذر التعطيل، لم يتم ضبط قفل المحتوى
+GameUI_Loading	جار التحميل...
+GameUI_Disconnected	انقطع الاتصال
+GameUI_ConnectionFailed	تعذر الاتصال بالسيرفر.
+GameUI_DisconnectedFrom	تم قطع اتصالك بالسيرفر.
+GameUI_DisconnectedFromServerExtended	تم قطع اتصالك بالسيرفر.\nالسبب: %s1
+GameUI_EstablishingConnection	جار إنشاء اتصال شبكي بالسيرفر...
+GameUI_ParseServerInfo	جار تحليل معلومات السيرفر...
+GameUI_CheckCRCs	جار التحقق من موارد اللعبة...
+GameUI_PrecacheResources	جار تحميل موارد اللعبة...
+GameUI_ParseBaseline	جار تحليل معلومات اللعبة...
+GameUI_StartingServer	جار تشغيل سيرفر اللعبة المحلي...
+GameUI_DisplayMode	وضع العرض
+GameUI_AspectNormal	عادي
+GameUI_AspectWide	شاشة عريضة
+GameUI_EnterCDKey	يرجى إدخال مفتاح القرص (CD Key) المطبوع\nعلى علبة القرص.
+GameUI_LoadingDialog_ContentHosting	استضافة المحتوى مقدمة من:
+GameUI_ColorSliders	الألوان
+GameUI_ColorPrimary	أساسي
+GameUI_ColorSecondary	ثانوي
+GameUI_ColorQuality	جودة الألوان
+GameUI_GameMenu_ResumeGame	متابعة اللعبة
+GameUI_GameMenu_Disconnect	قطع الاتصال
+GameUI_GameMenu_LeaveGame	مغادرة اللعبة
+GameUI_GameMenu_ChangeGame	تغيير اللعبة
+GameUI_GameMenu_PlayerList	قائمة اللاعبين
+GameUI_OutOfDate_Title	اللعبة غير محدثة
+GameUI_OutOfDate_URL	http://www.steampowered.com/autoupdate
+GameUI_OutOfDate_Msg	لعبتك غير محدثة.\nاضغط موافق للانتقال إلى موقع Valve وتنزيل آخر التحديثات.
+GameUI_QuitConfirmationTitle	الخروج من اللعبة
+GameUI_QuitConfirmationText	هل تريد التوقف عن اللعب الآن؟
+GameUI_ChangeGame	تغيير اللعبة
+GameUI_NoOtherGamesAvailable	لا توجد ألعاب أخرى متاحة للعب.
+GameUI_ForceGameRestart	تغيير اللعبة سيؤدي إلى إعادة تشغيل المحرك.
+GameUI_MuteIngameVoice	كتم صوته داخل اللعبة
+GameUI_UnmuteIngameVoice	إلغاء كتم صوته داخل اللعبة
+GameUI_AddToFriendsList	إضافة إلى قائمة الأصدقاء
+GameUI_PlayerListDialogTitle	اللاعبون الحاليون - %s1
+GameUI_FriendsName	اسم الصديق
+GameUI_Properties	الخصائص
+GameUI_AddFriendTitle	الأصدقاء - إضافة صديق
+GameUI_FriendAddedToList	أضفت %s1 إلى قائمة أصدقائك
+GameUI_AddFriendFailed	تعذرت إضافة %s1 إلى قائمتك.\nإما بسبب خطأ في الاتصال، أو لأنه لا يستخدم خدمة الأصدقاء.
+GameUI_NoOtherPlayersInGame	لا يوجد لاعبون آخرون في اللعبة.
+GameUI_QuickSave	[سريع]
+GameUI_AutoSave	[حفظ تلقائي]
+GameUI_Type	النوع
+GameUI_ServerName	اسم السيرفر
+GameUI_MaxPlayers	الحد الأقصى للاعبين:
+GameUI_Password	كلمة المرور
+GameUI_DARK	داكن
+GameUI_LIGHT	فاتح
+GameUI_VerifyingResources	جار التحقق من الموارد...
+GameUI_VerifyingAndDownloading	جار التحقق من الموارد وتنزيلها...
+GameUI_UpdatingSteamResources	جار تحديث موارد Steam
+GameUI_DownloadFailed	تعذر تنزيل %s1
+GameUI_DownloadFailedZeroLen	تعذر تنزيل %s1:\nالملف فارغ
+GameUI_DownloadFailedConClosed	تعذر تنزيل %s1:\nأغلق المضيف البعيد الاتصال
+GameUI_DownloadFailedBadURL	تعذر تنزيل %s1:\nرابط غير صالح
+GameUI_DownloadFailedBadProtocol	تعذر تنزيل %s1:\nالبروتوكول المدعوم هو HTTP فقط
+GameUI_DownloadFailedCantBind	تعذر تنزيل %s1:\nتعذر ربط مقبس الشبكة
+GameUI_DownloadFailedCantConnect	تعذر تنزيل %s1:\nتعذر الاتصال بالسيرفر
+GameUI_DownloadFailedNoHeaders	تعذر تنزيل %s1:\nتعذر جلب معلومات الملف من السيرفر
+GameUI_DownloadFailedFileNotFound	تعذر تنزيل %s1:\nالملف غير موجود
+GameUI_CurrentPlayers	اللاعبون الحاليون
+GameUI_LoadingFilename	جار تحميل %s1 ...
+GameUI_EventList	قائمة الأحداث
+GameUI_EditDirectorCommand	تعديل أمر المخرج
+GameUI_GetTime	جلب الوقت
+GameUI_GetView	جلب المنظور
+GameUI_Add	إضافة
+GameUI_Remove	إزالة
+GameUI_Modify	تعديل
+GameUI_Goto	انتقال
+GameUI_Events	الأحداث
+GameUI_Save	حفظ
+GameUI_Time	الوقت
+GameUI_CPUPlayerOptions	خيارات البوتات
+GameUI_MediumBitDepth	متوسطة (16 بت)
+GameUI_HighBitDepth	الأعلى (32 بت)
+GameUI_PrecachingResources	جار التحميل المسبق للموارد...
+GameUI_ServerConnectionTimeout	انتهت مهلة الاتصال بالسيرفر.
+GameUI_ServerConnectionFailedBadPassword	رفض سيرفر اللعبة الاتصال.\nكلمة المرور التي أدخلتها غير صحيحة.
+GameUI_SaveGame_NewSavedGame	حفظ جديد
+GameUI_SaveGame_New	جديد
+GameUI_SaveGame_Current	الحالي
+GameUI_RandomMap	< خريطة عشوائية >
+GameUI_RetryingConnectionToServer	جار إعادة محاولة الاتصال بالسيرفر...
+GameUI_RetryingConnectionToServer2	جار إعادة محاولة الاتصال بالسيرفر (2)...
+GameUI_RetryingConnectionToServer3	جار إعادة محاولة الاتصال بالسيرفر (3)...
+GameUI_CouldNotContactGameServer	فشل الاتصال بسيرفر اللعبة
+GameUI_RefreshLogin_InfoTicketExpired	انتهت صلاحية تذكرة Steam الخاصة بك.\nيرجى إعادة إدخال كلمة المرور للمتابعة.
+GameUI_RefreshLogin_UserName	اسم الحساب
+GameUI_RefreshLogin_Password	كلمة المرور
+GameUI_RefreshLogin_Login	تسجيل الدخول
+GameUI_RefreshLogin_Cancel	إلغاء
+GameUI_RefreshLogin	تحديث تسجيل الدخول
+GameUI_RefreshLogin_RememberPassword	تذكر كلمة المرور
+GameUI_Login_ErrorTitle	تحديث تسجيل الدخول - خطأ
+GameUI_ErrorLoginFailed	فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.
+GameUI_CrosshairDescription	شكل علامة التصويب
+GameUI_Auto	حجم تلقائي
+GameUI_Small	صغير
+GameUI_Large	كبير
+GameUI_Translucent	شبه شفاف
+GameUI_SetSteamCommunityName	يمكنك تغيير اسمك من نافذة إعدادات Steam
+GameUI_HDModels	تفعيل نماذج HD
+GameUI_OriginalModels	تفعيل النماذج الأصلية
+GameUI_AddonsFolder	السماح بمحتوى الإضافات المخصصة
+GameUI_VSync	المزامنة الرأسية (VSync)
+GameUI_RawInputLabel	قراءة بيانات الماوس مباشرة
+GameUI_LowLatencyLabel	تقليل الوقت بين الإدخال والعرض
+GameUI_RawInput	إدخال الماوس الخام (Raw Input)
+GameUI_LowVideoDetail	جودة رسوم منخفضة.\nتفيد مع بطاقات الرسوم الأبطأ.
+GameUI_TextureFiltering	تفعيل فلترة الخامات
+GameUI_LowLatency	تقليل تأخير الإدخال
+GameUI_UseShaders	استخدام المظللات (Shaders)
+GameUI_WidescreenFOV	السماح بمجال رؤية الشاشة العريضة
+GameUI_MainMenu_Hint_NewGame	ابدأ لعبة فردية جديدة.
+GameUI_MainMenu_Hint_Configuration	تعديل إعدادات اللعبة وضبط أزرار التحكم.
+GameUI_MainMenu_Hint_LoadGame	تحميل لعبة محفوظة سابقا.
+GameUI_MainMenu_Hint_FindServer	البحث عن سيرفرات لعب جماعي على الإنترنت.
+GameUI_MainMenu_Hint_CreateServer	استضف سيرفر لعب جماعي لينضم إليه الآخرون.
+GameUI_MainMenu_Hint_ChangeGame	اختر لعبة (مود) أخرى للعب.
+GameUI_MainMenu_Hint_QuitGame	الخروج من Half-Life.

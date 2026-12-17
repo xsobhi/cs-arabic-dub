@@ -8,9 +8,10 @@
 # Generated audio is cached in .\cache, so re-running never pays twice for the same line.
 param(
     [switch]$SkipTts,
-    [string]$RadioVoice = "rPNcQ53R703tTmtue1AT",  # Mazen Lawand - Deep & Professional (MSA)
-    [string]$BotVoice   = "rPNcQ53R703tTmtue1AT",  # Mazen Lawand (same squad voice; the game pitch-shifts per bot)
-    [string]$Version    = "1.0.0"
+    [string]$RadioVoice     = "uv2ODjTzuTx5bekTjI5q",  # Rami - energetic MSA (Z/X/C radio voice)
+    [string]$AnnouncerVoice = "G8JlAkRqultLZRw96K8h",  # Sami - deep, authoritative (round end / bomb / hostage announcer)
+    [string]$BotVoice       = "rPNcQ53R703tTmtue1AT",  # Mazen Lawand (squad voice; the game pitch-shifts per bot)
+    [string]$Version        = "1.1.0"
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -25,20 +26,30 @@ function Invoke-Checked([string]$exe, [string[]]$argv) {
 
 Write-Host "== compiling dubtool"
 Invoke-Checked $csc @("-nologo", "-optimize", "-out:bin\dubtool.exe",
-    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs")
+    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs")
 
+# Valve used a separate announcer for round results and objective events
+$announcer = "bombdef,bombpl,ctwin,terwin,rounddraw,hosdown,rescued"
+$fx = @("--fx", "war", "--stability", "0.35", "--lufs", "-10")
 if (-not $SkipTts) {
-    Write-Host "== radio commands"
-    Invoke-Checked bin\dubtool.exe @("tts", "data\radio.tsv", "build\cstrike\sound\radio", $RadioVoice, "--fx", "war", "--speed", "1.1", "--stability", "0.35")
-    Invoke-Checked bin\dubtool.exe @("tts", "data\radio_czero.tsv", "build\czero\sound\radio", $RadioVoice, "--fx", "war", "--speed", "1.1", "--stability", "0.35")
+    Write-Host "== radio commands + announcer"
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\radio.tsv", "build\cstrike\sound\radio", $RadioVoice, "--speed", "1.1", "--exclude", $announcer) + $fx)
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\radio.tsv", "build\announcer", $AnnouncerVoice, "--speed", "1.0", "--only", $announcer) + $fx)
+    Copy-Item build\announcer\*.wav build\cstrike\sound\radio\
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\radio_czero.tsv", "build\czero\sound\radio", $AnnouncerVoice, "--speed", "1.0") + $fx)
     Write-Host "== bot chatter"
-    Invoke-Checked bin\dubtool.exe @("tts", "data\bot.tsv", "build\czero\sound\radio\bot", $BotVoice, "--fx", "war", "--speed", "1.1", "--stability", "0.35")
-    Invoke-Checked bin\dubtool.exe @("tts", "data\bot_extra.tsv", "build\bot_extra", $BotVoice, "--fx", "war", "--speed", "1.0", "--stability", "0.35")
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot.tsv", "build\czero\sound\radio\bot", $BotVoice, "--speed", "1.1") + $fx)
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot_extra.tsv", "build\bot_extra", $BotVoice, "--speed", "1.0") + $fx)
 }
 
 Write-Host "== text + chatter db"
 Invoke-Checked bin\dubtool.exe @("shape", "data\titles_ar.txt", "build\titles_ar.txt")
 Invoke-Checked bin\dubtool.exe @("chatter", "data\chatter_spec.txt", "build\BotChatter.db")
+Invoke-Checked bin\dubtool.exe @("shapeloc", "data\loc_ar.tsv", "build\loc_ar.tsv")
+
+Write-Host "== Arabic chat helper"
+Invoke-Checked $csc @("-nologo", "-optimize", "-target:winexe", "-out:build\ArabicChat.exe", "-win32manifest:installer\app.manifest",
+    "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll", "installer\ArabicChat.cs", "tools\ArabicShaper.cs")
 
 Write-Host "== payload"
 Invoke-Checked bin\dubtool.exe @("pack", "build\payload.zip",
@@ -48,6 +59,10 @@ Invoke-Checked bin\dubtool.exe @("pack", "build\payload.zip",
     "bot_extra=build\bot_extra",
     "BotChatter.db=build\BotChatter.db",
     "BotProfile.db=data\BotProfile.db",
+    "loc_ar.tsv=build\loc_ar.tsv",
+    "loc_czero_keys.txt=data\loc_czero_keys.txt",
+    "fonts=data\fonts",
+    "ArabicChat.exe=build\ArabicChat.exe",
     "titles_ar.txt=build\titles_ar.txt")
 
 Write-Host "== installer"
