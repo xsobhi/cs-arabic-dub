@@ -25,7 +25,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("CS Arabic Chat")]
 [assembly: AssemblyProduct("CS 1.6 & Condition Zero Arabic Dub")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 namespace CsArabicDub
 {
