@@ -54,8 +54,8 @@ namespace CsArabicDub
         [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
         [DllImport("user32.dll")] static extern IntPtr GetKeyboardLayout(uint threadId);
         [DllImport("user32.dll")] static extern short GetKeyState(int vk);
-        [DllImport("user32.dll")] static extern int ToUnicodeEx(uint vk, uint scan, byte[] state, [Out] StringBuilder buf, int bufLen, uint flags, IntPtr hkl);
-        [DllImport("user32.dll")] static extern uint SendInput(uint n, INPUT[] inputs, int size);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ToUnicodeEx(uint vk, uint scan, byte[] state, [Out] StringBuilder buf, int bufLen, uint flags, IntPtr hkl);
+        [DllImport("user32.dll", SetLastError = true)] static extern uint SendInput(uint n, INPUT[] inputs, int size);
         [DllImport("user32.dll")] static extern uint MapVirtualKey(uint code, uint mapType);
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hWnd);
         [DllImport("user32.dll")] static extern bool AttachThreadInput(uint a, uint b, bool attach);
@@ -91,6 +91,7 @@ namespace CsArabicDub
             using (var mutex = new Mutex(true, "CsArabicDub.ArabicChat", out created))
             {
                 if (!created) return 0;   // already running
+                Log("started v" + Assembly.GetExecutingAssembly().GetName().Version + (testMode ? " (test mode)" : "") + ", game folder " + hlDir);
                 Application.EnableVisualStyles();
                 ui = new Control(); ui.CreateControl();
                 var menu = new ContextMenuStrip();
@@ -116,6 +117,23 @@ namespace CsArabicDub
             return 0;
         }
 
+        // diagnostics: %TEMP%\cs_arabic_chat.log (hook state, chat keys, characters while chat is open)
+        static readonly string LogPath = Path.Combine(Path.GetTempPath(), "cs_arabic_chat.log");
+        static readonly bool Logging = Environment.GetCommandLineArgs().Contains("--log")
+            || File.Exists(Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "debug.flag"));   // opt-in only
+        static void Log(string s)
+        {
+            if (!Logging) return;
+            try
+            {
+                var fi = new FileInfo(LogPath);
+                if (fi.Exists && fi.Length > 512 * 1024) File.Delete(LogPath);
+                File.AppendAllText(LogPath, DateTime.Now.ToString("HH:mm:ss.fff ") + s + "\r\n");
+            }
+            catch { }
+        }
+        static string Hex(string s) { return string.Join(" ", s.Select(c => ((int)c).ToString("X4")).ToArray()); }
+
         static string ArgAfter(string[] a, string name) { int i = Array.IndexOf(a, name); return i >= 0 && i + 1 < a.Length ? a[i + 1] : null; }
 
         static bool GameIsForeground()
@@ -134,10 +152,12 @@ namespace CsArabicDub
             {
                 LoadChatKeys();
                 hook = SetWindowsHookEx(WH_KEYBOARD_LL, hookProc, GetModuleHandle(null), 0);
+                Log("hook " + (hook != IntPtr.Zero ? "on" : "FAILED err " + Marshal.GetLastWin32Error()) + ", chat keys " + string.Join(",", chatKeys.Select(k => ((char)k).ToString()).ToArray()));
             }
             else if (!want && hook != IntPtr.Zero)
             {
                 UnhookWindowsHookEx(hook); hook = IntPtr.Zero; ResetLine();
+                Log("hook off (game not in front)");
             }
             if (chatOpen && (DateTime.UtcNow - lastKey).TotalSeconds > 45) ResetLine();
         }
@@ -197,10 +217,10 @@ namespace CsArabicDub
             bool ctrl = Down(VK_CONTROL), alt = Down(VK_MENU);
             if (!chatOpen)
             {
-                if (!ctrl && !alt && chatKeys.Contains(vk)) { ResetLine(); chatOpen = true; }
+                if (!ctrl && !alt && chatKeys.Contains(vk)) { ResetLine(); chatOpen = true; Log("chat opened (key " + (char)vk + ")"); }
                 return false;
             }
-            if (vk == VK_RETURN || vk == VK_ESCAPE) { ResetLine(); return false; }
+            if (vk == VK_RETURN || vk == VK_ESCAPE) { Log(vk == VK_RETURN ? "enter" : "esc"); ResetLine(); return false; }
             if (vk == VK_BACK)
             {
                 if (buf.Length > 0) buf.Length--;
@@ -220,6 +240,7 @@ namespace CsArabicDub
             if (ctrl || alt) return false;
 
             string chars = vk == VK_PACKET ? ((char)k.scanCode).ToString() : TypedChars(k);
+            Log("key vk=" + vk.ToString("X2") + " chars=" + (chars == null ? "none" : Hex(chars)) + " managed=" + managed);
             if (string.IsNullOrEmpty(chars) || chars.Any(char.IsControl)) return false;
             buf.Append(chars);
             if (!managed && ArabicShaper.HasArabic(chars)) managed = true;
@@ -244,9 +265,28 @@ namespace CsArabicDub
 
         // Bring the game's text field from `shown` to the visual form of `buf`: delete the
         // differing tail with backspaces, then type the new tail as Unicode characters.
+        // The game re-orders a chat line as soon as it holds a plain Arabic code point (U+06xx), which would
+        // undo our visual order; keep the line in presentation forms: Arabic punctuation -> Latin, digits -> 0-9,
+        // drop tatweel (harakat are dropped by the shaper).
+        static string ChatSafe(string s)
+        {
+            var o = new StringBuilder(s.Length);
+            foreach (char c in s)
+            {
+                if (c == '\u060C') o.Append(',');
+                else if (c == '\u061B') o.Append(';');
+                else if (c == '\u061F') o.Append('?');
+                else if (c >= '\u0660' && c <= '\u0669') o.Append((char)('0' + c - '\u0660'));
+                else if (c >= '\u06F0' && c <= '\u06F9') o.Append((char)('0' + c - '\u06F0'));
+                else if (c == '\u0640') continue;
+                else o.Append(c);
+            }
+            return o.ToString();
+        }
+
         static void Render()
         {
-            string target = buf.Length == 0 ? "" : ArabicShaper.ToVisual(buf.ToString());
+            string target = buf.Length == 0 ? "" : ArabicShaper.ToVisual(ChatSafe(buf.ToString()));
             int p = 0;
             while (p < shown.Length && p < target.Length && shown[p] == target[p]) p++;
             var inputs = new List<INPUT>();
@@ -257,7 +297,12 @@ namespace CsArabicDub
             if (inputs.Count == 0) return;
             var arr = inputs.ToArray();
             // send after the hook returns, in order
-            ui.BeginInvoke((Action)(() => { if (GameIsForeground()) SendInput((uint)arr.Length, arr, Marshal.SizeOf(typeof(INPUT))); else ResetLine(); }));
+            ui.BeginInvoke((Action)(() =>
+            {
+                if (!GameIsForeground()) { Log("render skipped: game not in front"); ResetLine(); return; }
+                uint sent = SendInput((uint)arr.Length, arr, Marshal.SizeOf(typeof(INPUT)));
+                Log("render: sent " + sent + "/" + arr.Length + (sent == 0 ? " err " + Marshal.GetLastWin32Error() : "") + " -> " + Hex(shown));
+            }));
         }
 
         static INPUT Key(ushort vk, ushort scan, uint flags)

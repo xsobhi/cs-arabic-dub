@@ -154,7 +154,7 @@ Reporting_in
 
 Get_out_of_there
 {
-اخرجوا من هناك، ستنفجر!
+اخرجوا من هناك! ستنفجر!
 }
 
 Negative

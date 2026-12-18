@@ -11,7 +11,7 @@ param(
     [string]$RadioVoice     = "uv2ODjTzuTx5bekTjI5q",  # Rami - energetic MSA (Z/X/C radio voice)
     [string]$AnnouncerVoice = "G8JlAkRqultLZRw96K8h",  # Sami - deep, authoritative (round end / bomb / hostage announcer)
     [string]$BotVoice       = "rPNcQ53R703tTmtue1AT",  # Mazen Lawand (squad voice; the game pitch-shifts per bot)
-    [string]$Version        = "1.1.0"
+    [string]$Version        = "1.1.1"
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -26,26 +26,32 @@ function Invoke-Checked([string]$exe, [string[]]$argv) {
 
 Write-Host "== compiling dubtool"
 Invoke-Checked $csc @("-nologo", "-optimize", "-out:bin\dubtool.exe",
-    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs")
+    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs", "tools\FontPatch.cs")
 
 # Valve used a separate announcer for round results and objective events
 $announcer = "bombdef,bombpl,ctwin,terwin,rounddraw,hosdown,rescued"
+# originals report in fast: bots 1.25x and radio 1.15x (pitch-preserving WSOLA), long pauses capped at 120 ms
 $fx = @("--fx", "war", "--stability", "0.35", "--lufs", "-10")
 if (-not $SkipTts) {
     Write-Host "== radio commands + announcer"
-    Invoke-Checked bin\dubtool.exe (@("tts", "data\radio.tsv", "build\cstrike\sound\radio", $RadioVoice, "--speed", "1.1", "--exclude", $announcer) + $fx)
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\radio.tsv", "build\cstrike\sound\radio", $RadioVoice, "--speed", "1.1", "--tempo", "1.15", "--maxpause", "120", "--exclude", $announcer) + $fx)
     Invoke-Checked bin\dubtool.exe (@("tts", "data\radio.tsv", "build\announcer", $AnnouncerVoice, "--speed", "1.0", "--only", $announcer) + $fx)
     Copy-Item build\announcer\*.wav build\cstrike\sound\radio\
     Invoke-Checked bin\dubtool.exe (@("tts", "data\radio_czero.tsv", "build\czero\sound\radio", $AnnouncerVoice, "--speed", "1.0") + $fx)
     Write-Host "== bot chatter"
-    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot.tsv", "build\czero\sound\radio\bot", $BotVoice, "--speed", "1.1") + $fx)
-    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot_extra.tsv", "build\bot_extra", $BotVoice, "--speed", "1.0") + $fx)
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot.tsv", "build\czero\sound\radio\bot", $BotVoice, "--speed", "1.1", "--tempo", "1.25", "--maxpause", "120") + $fx)
+    Invoke-Checked bin\dubtool.exe (@("tts", "data\bot_extra.tsv", "build\bot_extra", $BotVoice, "--speed", "1.0", "--tempo", "1.25", "--maxpause", "120") + $fx)
 }
 
 Write-Host "== text + chatter db"
 Invoke-Checked bin\dubtool.exe @("shape", "data\titles_ar.txt", "build\titles_ar.txt")
 Invoke-Checked bin\dubtool.exe @("chatter", "data\chatter_spec.txt", "build\BotChatter.db")
 Invoke-Checked bin\dubtool.exe @("shapeloc", "data\loc_ar.tsv", "build\loc_ar.tsv")
+
+Write-Host "== Tajawal + presentation-form glyphs (OFL, modified: cmap entries only)"
+New-Item -ItemType Directory -Force build\fonts | Out-Null
+foreach ($ttf in Get-ChildItem data\fonts\*.ttf) { Invoke-Checked bin\dubtool.exe @("fontpf", $ttf.FullName, "build\fonts\$($ttf.Name)") }
+Copy-Item data\fonts\Tajawal-OFL.txt build\fonts\
 
 Write-Host "== Arabic chat helper"
 Invoke-Checked $csc @("-nologo", "-optimize", "-target:winexe", "-out:build\ArabicChat.exe", "-win32manifest:installer\app.manifest",
@@ -61,7 +67,7 @@ Invoke-Checked bin\dubtool.exe @("pack", "build\payload.zip",
     "BotProfile.db=data\BotProfile.db",
     "loc_ar.tsv=build\loc_ar.tsv",
     "loc_czero_keys.txt=data\loc_czero_keys.txt",
-    "fonts=data\fonts",
+    "fonts=build\fonts",
     "ArabicChat.exe=build\ArabicChat.exe",
     "titles_ar.txt=build\titles_ar.txt")
 

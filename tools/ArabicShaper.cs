@@ -10,7 +10,7 @@ public static class ArabicShaper
 {
     // Many modern Arabic fonts (Tajawal, Dubai) have no glyphs for the isolated presentation
     // forms; the plain letter renders identically when drawn on its own, so use it instead.
-    public static bool IsolatedAsBase = true;
+    public static bool IsolatedAsBase = false;   // the build adds the missing glyphs to Tajawal (FontPatch)
 
     // isolated, final, initial, medial (0 = form does not exist)
     static readonly Dictionary<char, int[]> Forms = new Dictionary<char, int[]>
@@ -52,6 +52,15 @@ public static class ArabicShaper
         {'\u0649', new[]{0xFEEF,0xFEF0,0,0}},
         {'\u064A', new[]{0xFEF1,0xFEF2,0xFEF3,0xFEF4}},
     };
+
+    // every presentation form the shaper can emit, with the code point a font can draw instead
+    public static IEnumerable<KeyValuePair<int, int>> PresentationForms()
+    {
+        foreach (var kv in Forms)
+            for (int k = 0; k < 4; k++)
+                if (kv.Value[k] != 0) yield return new KeyValuePair<int, int>(kv.Value[k], kv.Key);
+        for (int lig = 0xFEF5; lig <= 0xFEFB; lig += 2) yield return new KeyValuePair<int, int>(lig, lig + 1);
+    }
 
     static bool IsHaraka(char c) { return (c >= '\u064B' && c <= '\u065F') || c == '\u0670'; }
     public static bool IsArabicLetter(char c) { return Forms.ContainsKey(c) || c == '\u0640'; }

@@ -43,6 +43,7 @@ static class DubTool
                 case "pack": return Pack(args);
                 case "stats": return Stats(args);
                 case "shapeloc": return ShapeLoc(args);
+                case "fontpf": return FontPatch.Run(args);
                 default: Usage(); return 1;
             }
         }
@@ -160,6 +161,8 @@ static class DubTool
         string fx = Opt(args, "--fx", "radio");
         string lufsOpt = Opt(args, "--lufs", null);
         double lufs = lufsOpt == null ? double.NaN : double.Parse(lufsOpt, System.Globalization.CultureInfo.InvariantCulture);
+        TempoFactor = double.Parse(Opt(args, "--tempo", "1.0"), System.Globalization.CultureInfo.InvariantCulture);
+        MaxPauseMs = int.Parse(Opt(args, "--maxpause", "0"));
         double speed = double.Parse(Opt(args, "--speed", "1.0"), System.Globalization.CultureInfo.InvariantCulture);
         double stability = double.Parse(Opt(args, "--stability", "0.5"), System.Globalization.CultureInfo.InvariantCulture);
         string only = Opt(args, "--only", null);
@@ -303,6 +306,7 @@ static class DubTool
 
     // ------------------------------------------------------------------ DSP
     // Trim silence, light "radio" band-pass + saturation, normalise, fade.
+    static double TempoFactor = 1.0; static int MaxPauseMs = 0;
     static float[] Process(short[] input, string fx, int seed, double lufs)
     {
         int n = input.Length;
@@ -325,6 +329,8 @@ static class DubTool
         last = Math.Min(n, last + Rate * 130 / 1000);
         var y = new float[last - first];
         Array.Copy(x, first, y, 0, y.Length);
+        if (MaxPauseMs > 0) y = CompressPauses(y, MaxPauseMs);
+        y = Tempo(y, TempoFactor);
 
         if (fx == "radio")
         {
@@ -358,6 +364,74 @@ static class DubTool
         for (int i = 0; i < fi; i++) y[i] *= i / (float)fi;
         for (int i = 0; i < fo; i++) y[y.Length - 1 - i] *= i / (float)fo;
         return y;
+    }
+
+    // Shorten pauses inside a line: silent stretches longer than maxMs become maxMs (short crossfade).
+    static float[] CompressPauses(float[] y, int maxMs)
+    {
+        int win = Rate / 100, keep = Rate * maxMs / 1000, xf = Rate * 5 / 1000;
+        float peak = 0; foreach (var v in y) peak = Math.Max(peak, Math.Abs(v));
+        float thr = Math.Max(0.004f, peak * 0.03f);
+        int frames = y.Length / win;
+        var silent = new bool[frames];
+        for (int f = 0; f < frames; f++)
+        {
+            double acc = 0; for (int j = f * win; j < (f + 1) * win; j++) acc += y[j] * y[j];
+            silent[f] = Math.Sqrt(acc / win) < thr;
+        }
+        var outp = new List<float>(y.Length);
+        int pos = 0, fr = 0;
+        while (fr < frames)
+        {
+            if (!silent[fr]) { fr++; continue; }
+            int s = fr; while (fr < frames && silent[fr]) fr++;
+            int a = s * win, b = fr * win;
+            if (b - a <= keep + 2 * xf || s == 0 || fr >= frames) continue;
+            // keep [pos, a + keep/2), crossfade into [b - keep/2, ...)
+            int cut1 = a + keep / 2, cut2 = b - keep / 2;
+            for (int i = pos; i < cut1 - xf; i++) outp.Add(y[i]);
+            for (int i = 0; i < xf; i++) { float t = i / (float)xf; outp.Add(y[cut1 - xf + i] * (1 - t) + y[cut2 - xf + i] * t); }
+            pos = cut2;
+        }
+        for (int i = pos; i < y.Length; i++) outp.Add(y[i]);
+        return outp.ToArray();
+    }
+
+    // WSOLA time-compression: faster speech at the same pitch.
+    static float[] Tempo(float[] x, double tempo)
+    {
+        if (Math.Abs(tempo - 1.0) < 0.01 || x.Length < Rate / 10) return x;
+        int N = Rate * 30 / 1000, hs = N / 2, tol = Rate * 8 / 1000;
+        double ha = hs * tempo;
+        var win = new float[N];
+        for (int i = 0; i < N; i++) win[i] = (float)(0.5 - 0.5 * Math.Cos(2 * Math.PI * i / N));
+        int outLen = (int)(x.Length / tempo) + N;
+        var y = new float[outLen]; var norm = new float[outLen];
+        int prev = 0;
+        for (int k = 0; ; k++)
+        {
+            int nominal = (int)(k * ha), opos = k * hs;
+            if (nominal + N + tol >= x.Length || opos + N >= outLen) break;
+            int best = nominal;
+            if (k > 0)
+            {
+                // pick the input offset whose start best continues the previous frame
+                int target = prev + hs; double bestC = double.MinValue;
+                for (int d = -tol; d <= tol; d += 2)
+                {
+                    int c = nominal + d; if (c < 0) continue;
+                    double acc = 0;
+                    for (int i = 0; i < hs; i += 2) acc += x[c + i] * x[target + i];
+                    if (acc > bestC) { bestC = acc; best = c; }
+                }
+            }
+            for (int i = 0; i < N; i++) { y[opos + i] += x[best + i] * win[i]; norm[opos + i] += win[i]; }
+            prev = best;
+        }
+        int end = outLen; while (end > 0 && norm[end - 1] == 0) end--;
+        var r = new float[end];
+        for (int i = 0; i < end; i++) r[i] = norm[i] > 0.1f ? y[i] / norm[i] : y[i];
+        return r;
     }
 
     // Military field-radio sound: narrow band, honky mids, hard saturation,
