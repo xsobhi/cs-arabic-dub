@@ -3,9 +3,12 @@
 //  - adds cmap entries for any Arabic Presentation Forms-B code point the font lacks, pointing at
 //    the plain letter's glyph, so game text can stay entirely in presentation forms (the game's
 //    chat re-orders lines that contain plain Arabic letters);
-//  - adds the engine-safe private-use aliases from ArabicShaper.EngineSafePairs (the engine skips
+//  - adds the engine-safe aliases from ArabicShaper.EngineSafePairs (the engine skips
 //    characters whose low byte measures zero-width as ANSI, e.g. U+FE8D isolated alef);
 //  - declares the Latin-1 code page, so the game's ANSI_CHARSET font request selects the font;
+//  - with --symbol, adds a Windows Symbol (3,0) cmap and name records: GoldSrc's VGUI draws a normal
+//    scheme font only up to U+00FF and takes everything above (all of Arabic) from Tahoma; a font
+//    flagged "symbol" in the scheme draws every character, and GDI realizes it as SYMBOL_CHARSET;
 //  - with --fit, sets the line metrics to the glyphs actually used (tall Kufi line gaps waste space).
 using System;
 using System.Collections.Generic;
@@ -44,7 +47,7 @@ public static class FontPatch
 
     public static int Run(string[] args)
     {
-        if (args.Length < 3) { Console.Error.WriteLine("usage: fontpf <in.ttf> <out.ttf> [--latin <latin.ttf>] [--fit]"); return 1; }
+        if (args.Length < 3) { Console.Error.WriteLine("usage: fontpf <in.ttf> <out.ttf> [--latin <latin.ttf>] [--fit] [--symbol]"); return 1; }
         uint sfnt;
         var tables = ReadTables(args[1], out sfnt);
         var cmapT = T(tables, "cmap");
@@ -76,11 +79,39 @@ public static class FontPatch
             else Console.WriteLine("  warning: no glyph for U+" + p[0].ToString("X4") + " (engine-safe alias U+" + p[1].ToString("X4") + ")");
         }
         Console.WriteLine("cmap: " + map.Count + " code points, added " + added + " presentation forms, " + safe + " engine-safe aliases" + (missing > 0 ? ", " + missing + " without a fallback glyph" : ""));
-        cmapT.Data = BuildCmap(map, hadF12);
+
+        // --symbol: GoldSrc's VGUI draws only U+0000-00FF of a normal scheme font and takes every
+        // other character (all of Arabic) from Tahoma; a font flagged "symbol" in the scheme is used
+        // for everything. GDI then realizes it with SYMBOL_CHARSET and reads a (3,0) table, which
+        // addresses single bytes as U+F000+byte. Control and cp1252-undefined bytes get a width, so
+        // the engine's byte-wise measuring (the low byte of each character) never skips a letter.
+        Dictionary<int, int> sym = null;
+        if (Array.IndexOf(args, "--symbol") > 0)
+        {
+            int space = map[0x20];
+            var cp1252 = System.Text.Encoding.GetEncoding(1252);
+            sym = map.Where(kv => kv.Key < 0x10000).ToDictionary(kv => kv.Key, kv => kv.Value);
+            for (int b = 1; b < 0x100; b++)
+            {
+                int g;
+                if (!map.TryGetValue(b, out g))
+                {
+                    if (b == 9 || b == 10 || b == 13) continue;
+                    int u = b >= 0x80 && b < 0xA0 ? cp1252.GetString(new[] { (byte)b })[0] : b;
+                    if (!map.TryGetValue(u, out g)) g = space;
+                    sym[b] = g;
+                }
+                sym[0xF000 + b] = g;
+            }
+            Console.WriteLine("symbol cmap: " + sym.Count + " code points");
+            var nameT = T(tables, "name");
+            nameT.Data = SymbolNames(nameT.Data);
+        }
+        cmapT.Data = BuildCmap(map, hadF12, sym);
 
         var os2 = T(tables, "OS/2").Data;
         P32(os2, 42, U32(os2, 42) | 0x3);          // ulUnicodeRange1: Basic Latin, Latin-1 Supplement
-        P32(os2, 78, U32(os2, 78) | 0x1);          // ulCodePageRange1: Latin 1 (cp1252) -> ANSI_CHARSET matches
+        P32(os2, 78, U32(os2, 78) | 0x1 | (sym != null ? 0x80000000u : 0));   // ulCodePageRange1: Latin 1 (ANSI_CHARSET), Symbol
         if (Array.IndexOf(args, "--fit") > 0) Fit(tables, map);
         tables.RemoveAll(t => t.Tag == "DSIG");     // a signature no longer matches a modified font
         File.WriteAllBytes(args[2], BuildFont(sfnt, tables));
@@ -149,7 +180,10 @@ public static class FontPatch
 
     static bool LatinWanted(int cp)
     {
-        return cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0x17F || cp >= 0x2010 && cp <= 0x203A || cp == 0x20AC || cp == 0x2122;
+        // Latin with Extended-A/-B, Greek and Cyrillic (player names: as a symbol font this font draws
+        // every character, nothing falls back to Tahoma), Vietnamese, punctuation, currency signs
+        return cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0x24F || cp >= 0x370 && cp <= 0x4FF || cp >= 0x1E00 && cp <= 0x1EFF
+            || cp >= 0x2010 && cp <= 0x2027 || cp >= 0x2030 && cp <= 0x205E || cp >= 0x20A0 && cp <= 0x20C0 || cp == 0x2116 || cp == 0x2122;
     }
 
     static int MergeLatin(List<Table> baseT, Dictionary<int, int> map, List<Table> latT)
@@ -234,7 +268,7 @@ public static class FontPatch
         foreach (var kv in map)
         {
             int cp = kv.Key;
-            bool used = cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0xFF || cp >= 0xFE80 && cp <= 0xFEFC || cp >= 0xE000 && cp <= 0xF8FF;
+            bool used = cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0xFF || cp >= 0xFE80 && cp <= 0xFEFC || ArabicShaper.EngineSafePairs.Any(p => p[1] == cp);
             if (!used || loca[kv.Value + 1] - loca[kv.Value] < 10) continue;
             yMin = Math.Min(yMin, S16(glyf, loca[kv.Value] + 4));
             yMax = Math.Max(yMax, S16(glyf, loca[kv.Value] + 8));
@@ -337,18 +371,42 @@ public static class FontPatch
         return b.ToArray();
     }
 
-    static byte[] BuildCmap(Dictionary<int, int> map, bool f12)
+    // A symbol font is named through Windows/Symbol (3,0) name records: copy every (3,1) record.
+    static byte[] SymbolNames(byte[] d)
     {
-        byte[] s4 = Format4(map), s12 = f12 ? Format12(map) : null;
+        int count = U16(d, 2), strOff = U16(d, 4);
+        var recs = new List<int[]>();   // platform, encoding, language, nameID, length, offset
+        for (int i = 0; i < count; i++)
+        {
+            int p = 6 + 12 * i;
+            var r = new[] { U16(d, p), U16(d, p + 2), U16(d, p + 4), U16(d, p + 6), U16(d, p + 8), U16(d, p + 10) };
+            recs.Add(r);
+            if (r[0] == 3 && r[1] == 1) recs.Add(new[] { 3, 0, r[2], r[3], r[4], r[5] });
+        }
+        recs = recs.GroupBy(r => r[0] + "," + r[1] + "," + r[2] + "," + r[3]).Select(g => g.First())
+                   .OrderBy(r => r[0]).ThenBy(r => r[1]).ThenBy(r => r[2]).ThenBy(r => r[3]).ToList();
+        var b = new List<byte>();
+        W16(b, 0); W16(b, recs.Count); W16(b, 6 + 12 * recs.Count);
+        foreach (var r in recs) foreach (int v in r) W16(b, v);
+        for (int i = strOff; i < d.Length; i++) b.Add(d[i]);
+        return b.ToArray();
+    }
+
+    static byte[] BuildCmap(Dictionary<int, int> map, bool f12, Dictionary<int, int> sym)
+    {
+        byte[] s4 = Format4(map), s12 = f12 ? Format12(map) : null, s0 = sym != null ? Format4(sym) : null;
+        // record: platform, encoding, subtable (4 = format 4, 12 = format 12, 0 = symbol format 4)
         var recs = new List<int[]> { new[] { 0, 3, 4 }, new[] { 3, 1, 4 } };
         if (f12) { recs.Add(new[] { 0, 4, 12 }); recs.Add(new[] { 3, 10, 12 }); }
+        if (sym != null) recs.Add(new[] { 3, 0, 0 });
         recs = recs.OrderBy(r => r[0]).ThenBy(r => r[1]).ToList();
-        int header = 4 + 8 * recs.Count, off4 = header, off12 = header + s4.Length;
+        int header = 4 + 8 * recs.Count, off4 = header, off12 = off4 + s4.Length, off0 = off12 + (f12 ? s12.Length : 0);
         var b = new List<byte>();
         W16(b, 0); W16(b, recs.Count);
-        foreach (var r in recs) { W16(b, r[0]); W16(b, r[1]); W32(b, (uint)(r[2] == 4 ? off4 : off12)); }
+        foreach (var r in recs) { W16(b, r[0]); W16(b, r[1]); W32(b, (uint)(r[2] == 4 ? off4 : r[2] == 12 ? off12 : off0)); }
         b.AddRange(s4);
         if (f12) b.AddRange(s12);
+        if (sym != null) b.AddRange(s0);
         return b.ToArray();
     }
 

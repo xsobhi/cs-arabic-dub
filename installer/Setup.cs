@@ -375,6 +375,11 @@ namespace CsArabicDub
                     else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"weight\"\t\t\"700\"\r\n\t\t\t";
                     if (Regex.IsMatch(blk, "\"antialias\"")) blk = Regex.Replace(blk, "(\"antialias\"\\s+)\"\\d\"", "${1}\"1\"");
                     else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"antialias\"\t\"1\"\r\n\t\t\t";
+                    // The engine draws a normal scheme font only up to U+00FF and everything above it,
+                    // all of Arabic, with Tahoma; a "symbol" font draws every character (the font
+                    // carries the matching symbol cmap, see tools\FontPatch.cs --symbol).
+                    if (Regex.IsMatch(blk, "\"symbol\"")) blk = Regex.Replace(blk, "(\"symbol\"\\s+)\"\\d\"", "${1}\"1\"");
+                    else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"symbol\"\t\t\"1\"\r\n\t\t\t";
                     return "{" + blk + "}";
                 });
                 text = text.Substring(0, start) + body + text.Substring(end);

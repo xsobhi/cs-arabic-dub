@@ -63,14 +63,24 @@ public static class ArabicShaper
     }
 
     // The engine's chat/HUD text renderer (hw.dll) measures each character through the ANSI API, so
-    // only its low byte counts, and it skips a character that measures zero-width: low bytes 81 8D 8F
-    // 90 9D (unassigned in cp1252) and the control range. That drops isolated alef (FE8D), alef madda
-    // (FE81), isolated/final beh (FE8F/FE90), isolated jeem (FE9D) and Arabic , ; ? (060C/061B/061F).
-    // They get private-use aliases with a harmless low byte; the mod's font maps them to the same glyphs.
+    // only its low byte counts, and it skips a character that measures zero-width. With an ANSI font that
+    // is low bytes 81 8D 8F 90 9D (unassigned in cp1252) and the control range: isolated alef (FE8D), alef
+    // madda (FE81), isolated/final beh (FE8F/FE90), isolated jeem (FE9D) and Arabic , ; ? (060C/061B/061F)
+    // vanish. The mod's font runs as a symbol font (see FontPatch), where only 1C-1F stay zero-width, but
+    // these aliases keep every case safe: look-alike characters the shaper never emits otherwise, which the
+    // mod's font maps to the same glyphs, and which still read close to right where the game draws them
+    // with Tahoma (players without the mod: ٱ ٻ چ ...). Not the Private Use Area: Windows draws E000-F8FF
+    // from the system EUDC font when one is registered (CJK code pages), whatever font is selected.
     public static readonly int[][] EngineSafePairs =
     {
-        new[]{0xFE81,0xE841}, new[]{0xFE8D,0xE842}, new[]{0xFE8F,0xE843}, new[]{0xFE90,0xE844},
-        new[]{0xFE9D,0xE845}, new[]{0x060C,0xE846}, new[]{0x061B,0xE847}, new[]{0x061F,0xE848},
+        new[]{0xFE81,0xFD3D},   // alef madda, isolated -> alef + fathatan ligature, isolated
+        new[]{0xFE8D,0xFB50},   // alef, isolated -> alef wasla, isolated
+        new[]{0xFE8F,0xFB52},   // beh, isolated -> beeh, isolated
+        new[]{0xFE90,0xFB53},   // beh, final -> beeh, final
+        new[]{0xFE9D,0xFB7A},   // jeem, isolated -> tcheh, isolated
+        new[]{0x060C,0x2E41},   // Arabic comma -> reversed comma
+        new[]{0x061B,0x204F},   // Arabic semicolon -> reversed semicolon
+        new[]{0x061F,0x2E2E},   // Arabic question mark -> reversed question mark
     };
 
     public static string ToEngineSafe(string s) { return SwapPairs(s, 0, 1); }
