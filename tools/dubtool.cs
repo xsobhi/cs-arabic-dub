@@ -596,12 +596,14 @@ static class DubTool
     {
         int wrap = int.Parse(Opt(args, "--wrap", "46"));
         var ltrKey = new System.Text.RegularExpressions.Regex("Chat|Game_radio|Name_Change|PlayerItem|Voice_Location|ScoreBoard_Player|Spec_Player", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var classInfo = new System.Text.RegularExpressions.Regex("^Cstrike_\\w+_Label$");
         var o = new List<string>();
         foreach (var line in File.ReadAllLines(args[1], Encoding.UTF8))
         {
             int t = line.IndexOf('\t'); if (t < 0) continue;
             string k = line.Substring(0, t), v = line.Substring(t + 1);
-            o.Add(k + "\t" + ArabicShaper.ToVisualVgui(v, ltrKey.IsMatch(k), wrap));
+            bool prose = classInfo.IsMatch(k);   // class descriptions: re-wrap into even lines
+            o.Add(k + "\t" + ArabicShaper.ToVisualVgui(v, ltrKey.IsMatch(k), wrap, false, prose ? 60 : 0));
         }
         File.WriteAllLines(args[2], o.ToArray(), new UTF8Encoding(false));
         Console.WriteLine("shaped " + o.Count + " strings -> " + args[2]);

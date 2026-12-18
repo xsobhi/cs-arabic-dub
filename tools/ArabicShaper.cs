@@ -189,26 +189,35 @@ public static class ArabicShaper
     // Visual form of a VGUI2 localisation value: handles literal \n line breaks, \" escapes,
     // leading control bytes (0x01-0x04 chat colours) and "&X " hotkey prefixes; optionally
     // word-wraps long RTL lines so the engine's own wrapping never reverses line order.
-    public static string ToVisualVgui(string v, bool forceLtr, int wrap)
+    public static string ToVisualVgui(string v, bool forceLtr, int wrap) { return ToVisualVgui(v, forceLtr, wrap, false, 0); }
+
+    // hotkeyRight: "&1 نص" becomes "نص  &1" so menu numbers sit on the right like an Arabic list.
+    // reflow > 0: join the source's hard line breaks into paragraphs and re-wrap at that width
+    // (descriptions whose English line breaks don't fit the Arabic text).
+    public static string ToVisualVgui(string v, bool forceLtr, int wrap, bool hotkeyRight, int reflow)
     {
-        if (!HasArabic(v)) return v;
+        bool arabic = HasArabic(v);
+        if (!arabic && !(hotkeyRight && !forceLtr && v.Contains("&"))) return v;
         const char Q = '\uE000';
         v = v.Replace("\\\"", Q.ToString());
+        if (reflow > 0 && arabic) { v = Reflow(v); wrap = reflow; }
         var segs = v.Split(new[] { "\\n" }, StringSplitOptions.None);
         for (int si = 0; si < segs.Length; si++)
         {
             string seg = segs[si];
-            if (!HasArabic(seg)) continue;
             int p = 0;
-            while (p < seg.Length)
+            while (p < seg.Length && (seg[p] >= '\x01' && seg[p] <= '\x04' || seg[p] == ' ')) p++;
+            string lead = seg.Substring(0, p), hot = "";
+            if (p + 1 < seg.Length && seg[p] == '&' && seg[p + 1] != ' ' && (p + 2 >= seg.Length || seg[p + 2] == ' '))
             {
-                char c = seg[p];
-                if (c >= '\x01' && c <= '\x04' || c == ' ') { p++; continue; }
-                if (c == '&' && p + 1 < seg.Length && seg[p + 1] != ' ' && (p + 2 >= seg.Length || seg[p + 2] == ' ')) { p += 2; continue; }
-                break;
+                hot = seg.Substring(p, 2); p += 2;
+                while (p < seg.Length && seg[p] == ' ') p++;
             }
             string prefix = seg.Substring(0, p), body = seg.Substring(p);
+            bool moveHot = hot.Length > 0 && hotkeyRight && !forceLtr;
+            if (!HasArabic(body)) { if (moveHot) segs[si] = lead + body + "  " + hot; continue; }
             bool rtl = !forceLtr && IsRtlParagraph(body);
+            string shaped;
             if (rtl && wrap > 0 && body.Length > wrap)
             {
                 var lines = new List<string>(); var cur = new StringBuilder();
@@ -219,11 +228,31 @@ public static class ArabicShaper
                     cur.Append(w);
                 }
                 if (cur.Length > 0) lines.Add(cur.ToString());
-                segs[si] = prefix + string.Join("\\n", lines.Select(l => ToVisual(l, false)).ToArray());
+                var vis = lines.Select(l => ToVisual(l, false)).ToArray();
+                if (moveHot && rtl) vis[0] = vis[0] + "  " + hot;
+                shaped = string.Join("\\n", vis);
             }
-            else segs[si] = prefix + ToVisual(body, forceLtr);
+            else
+            {
+                shaped = ToVisual(body, forceLtr);
+                if (moveHot && rtl) shaped = shaped + "  " + hot;
+            }
+            segs[si] = (moveHot && rtl ? lead : prefix) + shaped;
         }
         return string.Join("\\n", segs).Replace(Q.ToString(), "\\\"");
+    }
+
+    static string Reflow(string v)
+    {
+        var outp = new List<string>(); var cur = new List<string>();
+        foreach (var s in v.Split(new[] { "\\n" }, StringSplitOptions.None))
+        {
+            if (s.Trim().Length == 0) { if (cur.Count > 0) { outp.Add(string.Join(" ", cur.ToArray())); cur.Clear(); } outp.Add(""); }
+            else cur.Add(s.Trim());
+        }
+        if (cur.Count > 0) outp.Add(string.Join(" ", cur.ToArray()));
+        while (outp.Count > 1 && outp[outp.Count - 1] == "") outp.RemoveAt(outp.Count - 1);
+        return string.Join("\\n", outp.ToArray());
     }
 
     // LTR paragraph: reverse each maximal run that starts and ends with an Arabic char

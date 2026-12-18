@@ -286,17 +286,26 @@ namespace CsArabicDub
             if (!GameIsForeground()) { Console.Error.WriteLine("game window is not in the foreground - not typing"); return 2; }
             Func<ushort, ushort, uint, INPUT> mk = (vk, scan, fl) => new INPUT { type = 1, u = new InputUnion { ki = new KEYBDINPUT { wVk = vk, wScan = scan, dwFlags = fl, dwExtraInfo = TestMagic } } };
             Action<INPUT[]> send = a => SendInput((uint)a.Length, a, Marshal.SizeOf(typeof(INPUT)));
+            string pre = ArgAfter(Environment.GetCommandLineArgs(), "--pre") ?? "";   // e.g. "21": pick CT, then class 1 in the VGUI menus
+            foreach (char pk in pre)
+            {
+                ushort ps = (ushort)MapVirtualKey(pk, 0);
+                send(new[] { mk(pk, ps, 0), mk(pk, ps, 2) });
+                Thread.Sleep(1200);
+            }
+            if (text.Length == 0 && pre.Length > 0) return 0;   // keys only
             ushort ck = (ushort)char.ToUpperInvariant(chatKey[0]);
             ushort cks = (ushort)MapVirtualKey(ck, 0);
             send(new[] { mk(ck, cks, 0), mk(ck, cks, 2) });
             Thread.Sleep(400);
             foreach (char c in text)
             {
-                if (!GameIsForeground()) { Console.Error.WriteLine("focus lost - stopped"); return 3; }
+                if (!GameIsForeground()) { uint fp; GetWindowThreadProcessId(GetForegroundWindow(), out fp); string who = "?"; try { using (var q = Process.GetProcessById((int)fp)) who = q.ProcessName + " \"" + q.MainWindowTitle + "\""; } catch { } Console.Error.WriteLine("focus lost - stopped (foreground: " + who + ")"); return 3; }
                 if (c == '\b') { ushort bs = (ushort)MapVirtualKey(VK_BACK, 0); send(new[] { mk(VK_BACK, bs, 0), mk(VK_BACK, bs, 2) }); }
                 else send(new[] { mk(0, c, 4), mk(0, c, 4 | 2) });
                 Thread.Sleep(60);
             }
+            int hold; if (int.TryParse(ArgAfter(Environment.GetCommandLineArgs(), "--hold") ?? "", out hold)) Thread.Sleep(hold * 1000);
             Thread.Sleep(300);
             if (!GameIsForeground()) return 3;
             ushort es = (ushort)MapVirtualKey(VK_RETURN, 0);

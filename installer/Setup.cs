@@ -458,6 +458,67 @@ namespace CsArabicDub
                 swappedTotal += sw;
             }
             log("✔ Tajawal font: " + swappedTotal + " UI fonts switched (sharp, bold, Arabic-ready)");
+
+            // 5) right-to-left menus: right-align every text control in the team / class / buy menus,
+            //    and swap the label | value columns of the class and weapon info panels
+            int layouts = 0;
+            var menuRes = new Regex(@"^(Teammenu|Classmenu_\w+|MainBuyMenu|BuyMenu|Buy(Pistols|Shotguns|SubMachineguns|Rifles|Machineguns|Equipment)\w*)\.res$", RegexOptions.IgnoreCase);
+            foreach (var mod in new[] { "cstrike", "czero" })
+            {
+                var rels = new List<string>();
+                string ui = Path.Combine(hl, mod, @"resource\UI");
+                if (Directory.Exists(ui))
+                    foreach (var f in Directory.GetFiles(ui, "*.res")) if (menuRes.IsMatch(Path.GetFileName(f))) rels.Add(mod + @"\resource\UI\" + Path.GetFileName(f));
+                string cl = Path.Combine(hl, mod, "classes");
+                if (Directory.Exists(cl))
+                    foreach (var f in Directory.GetFiles(cl, "*.res")) rels.Add(mod + @"\classes\" + Path.GetFileName(f));
+                foreach (var rel in rels)
+                {
+                    int n;
+                    string patched = PatchRes(latin.GetString(File.ReadAllBytes(OriginalOf(rel))), rel.Contains(@"\classes\"), out n);
+                    if (n == 0) continue;
+                    WriteFile(rel, latin.GetBytes(patched));
+                    layouts++;
+                }
+            }
+            log("✔ Right-to-left menus: titles, descriptions and weapon stats right-aligned (" + layouts + " layouts)");
+        }
+
+        // Right-align text controls (blocks with a labelText); with mirror, also flip their x inside the panel.
+        static string PatchRes(string text, bool mirror, out int changed)
+        {
+            var block = new Regex("\\{([^{}]*)\\}");
+            var num = new Func<string, string, int>((body, key) =>
+            {
+                var m = Regex.Match(body, "\"" + key + "\"\\s+\"(-?\\d+)\"", RegexOptions.IgnoreCase);
+                return m.Success ? int.Parse(m.Groups[1].Value) : int.MinValue;
+            });
+            int width = 0;
+            if (mirror)
+                foreach (Match m in block.Matches(text))
+                {
+                    int x = num(m.Groups[1].Value, "xpos"), w = num(m.Groups[1].Value, "wide");
+                    if (x != int.MinValue && w != int.MinValue) width = Math.Max(width, x + w);
+                }
+            int n = 0;
+            string result = block.Replace(text, m =>
+            {
+                string body = m.Groups[1].Value;
+                if (body.IndexOf("\"labelText\"", StringComparison.OrdinalIgnoreCase) < 0) return m.Value;
+                // buttons keep their layout: the game draws the menu number only when it leads the text
+                if (Regex.IsMatch(body, "\"ControlName\"\\s+\"\\w*Button\"", RegexOptions.IgnoreCase)) return m.Value;
+                string nb = Regex.Replace(body, "(\"textAlignment\"\\s+\")(north-|south-)?west\"", mm => mm.Groups[1].Value + mm.Groups[2].Value + "east\"", RegexOptions.IgnoreCase);
+                if (mirror && width > 0)
+                {
+                    int x = num(body, "xpos"), w = num(body, "wide");
+                    if (x != int.MinValue && w != int.MinValue && w < width)
+                        nb = Regex.Replace(nb, "(\"xpos\"\\s+\")-?\\d+\"", mm => mm.Groups[1].Value + (width - x - w) + "\"", RegexOptions.IgnoreCase);
+                }
+                if (nb != body) n++;
+                return "{" + nb + "}";
+            });
+            changed = n;
+            return result;
         }
 
         // ---- Arabic chat typing helper
