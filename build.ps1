@@ -11,7 +11,7 @@ param(
     [string]$RadioVoice     = "uv2ODjTzuTx5bekTjI5q",  # Rami - energetic MSA (Z/X/C radio voice)
     [string]$AnnouncerVoice = "G8JlAkRqultLZRw96K8h",  # Sami - deep, authoritative (round end / bomb / hostage announcer)
     [string]$BotVoice       = "rPNcQ53R703tTmtue1AT",  # Mazen Lawand (squad voice; the game pitch-shifts per bot)
-    [string]$Version        = "1.1.1"
+    [string]$Version        = "1.2.0"
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -48,10 +48,10 @@ Invoke-Checked bin\dubtool.exe @("shape", "data\titles_ar.txt", "build\titles_ar
 Invoke-Checked bin\dubtool.exe @("chatter", "data\chatter_spec.txt", "build\BotChatter.db")
 Invoke-Checked bin\dubtool.exe @("shapeloc", "data\loc_ar.tsv", "build\loc_ar.tsv")
 
-Write-Host "== Tajawal + presentation-form glyphs (OFL, modified: cmap entries only)"
+Write-Host "== Noto Kufi Arabic + Noto Sans Latin, presentation forms, engine-safe aliases (OFL, modified)"
 New-Item -ItemType Directory -Force build\fonts | Out-Null
-foreach ($ttf in Get-ChildItem data\fonts\*.ttf) { Invoke-Checked bin\dubtool.exe @("fontpf", $ttf.FullName, "build\fonts\$($ttf.Name)") }
-Copy-Item data\fonts\Tajawal-OFL.txt build\fonts\
+Invoke-Checked bin\dubtool.exe @("fontpf", "data\fonts\NotoKufiArabic-Bold.ttf", "build\fonts\NotoKufiArabic-Bold.ttf", "--latin", "data\fonts\NotoSans-Bold.ttf", "--fit")
+Copy-Item data\fonts\NotoKufiArabic-OFL.txt, data\fonts\NotoSans-OFL.txt build\fonts\
 
 Write-Host "== Arabic chat helper"
 Invoke-Checked $csc @("-nologo", "-optimize", "-target:winexe", "-out:build\ArabicChat.exe", "-win32manifest:installer\app.manifest",
@@ -77,7 +77,7 @@ $iconArg = @(); if (Test-Path installer\icon.ico) { $iconArg = @("-win32icon:ins
 Invoke-Checked $csc (@("-nologo", "-optimize", "-target:winexe", "-out:$exe",
     "-win32manifest:installer\app.manifest",
     "-resource:build\payload.zip,payload.zip",
-    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs"))
+    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs", "tools\ArabicShaper.cs"))
 
 Write-Host "== manual zip"
 $stage = "build\manual"

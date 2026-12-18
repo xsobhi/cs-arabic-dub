@@ -19,8 +19,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("CS Arabic Dub Setup")]
 [assembly: AssemblyProduct("CS 1.6 & Condition Zero Arabic Dub")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 namespace CsArabicDub
 {
@@ -30,7 +30,7 @@ namespace CsArabicDub
         public bool MenuText = true;      // titles.txt Z/X/C menus + radio chat text
         public bool CzBots = true;        // czero/sound/radio/bot
         public bool Cs16Bots = true;      // cstrike/BotChatter.db + cstrike/sound/radio/bot
-        public bool Interface = true;     // full Arabic UI (buy menu, scoreboard, HUD, main menu, places) + Tajawal font
+        public bool Interface = true;     // full Arabic UI (buy menu, scoreboard, HUD, main menu, places) + Noto Kufi Arabic font
         public bool ChatHelper = true;    // ArabicChat.exe: live Arabic typing in the Y/U chat box (starts with Windows)
     }
 
@@ -158,7 +158,10 @@ namespace CsArabicDub
                 if (o.Interface) loc = ReadLoc(Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("loc_ar.tsv"))));
                 if (o.MenuText || o.Interface)
                 {
-                    var patch = o.MenuText ? ParseTitles(Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("titles_ar.txt")))) : new Dictionary<string, string[]>();
+                    // the build writes engine-safe aliases that only the bundled font draws; without it, use the standard forms
+                    string titles = Encoding.UTF8.GetString(ReadEntry(zip.GetEntry("titles_ar.txt")));
+                    if (!o.Interface) titles = ArabicShaper.FromEngineSafe(titles);
+                    var patch = o.MenuText ? ParseTitles(titles) : new Dictionary<string, string[]>();
                     foreach (var mod in new[] { "cstrike", "czero" })
                     {
                         string rel = mod + @"\titles.txt";
@@ -260,7 +263,7 @@ namespace CsArabicDub
             return count;
         }
 
-        // ---- Arabic interface: VGUI2 localisation files, Tajawal font, scheme fonts
+        // ---- Arabic interface: VGUI2 localisation files, Noto Kufi Arabic font, scheme fonts
         static Dictionary<string, string> ReadLoc(string tsv)
         {
             var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -345,8 +348,10 @@ namespace CsArabicDub
             return sb.ToString();
         }
 
-        // Swap the scheme's Latin-only UI fonts for Tajawal (bold, antialiased, sized up because
-        // Tajawal's line height includes room for Arabic marks) and register the bundled TTFs.
+        // Swap the scheme's Latin-only UI fonts for Noto Kufi Arabic (with Noto Sans Latin merged in at build
+        // time; bold, antialiased, sized up because its line height includes room for Arabic marks) and
+        // register the bundled TTF.
+        const string FontFace = "Noto Kufi Arabic";
         static readonly Regex SwapFont = new Regex("^(Verdana|Verdana Bold|Tahoma|Arial|Arial Bold|Trebuchet MS)$", RegexOptions.IgnoreCase);
         static string PatchScheme(string text, string[] fontFiles, out int swapped)
         {
@@ -363,7 +368,7 @@ namespace CsArabicDub
                     var nm = Regex.Match(blk, "\"name\"\\s+\"([^\"]+)\"");
                     if (!nm.Success || !SwapFont.IsMatch(nm.Groups[1].Value)) return m.Value;
                     count++;
-                    blk = Regex.Replace(blk, "(\"name\"\\s+)\"[^\"]+\"", "${1}\"Tajawal\"");
+                    blk = Regex.Replace(blk, "(\"name\"\\s+)\"[^\"]+\"", "${1}\"" + FontFace + "\"");
                     blk = Regex.Replace(blk, "(\"tall\"\\s+)\"(\\d+)\"", mm => mm.Groups[1].Value + "\"" + (int)Math.Round(int.Parse(mm.Groups[2].Value) * 1.25) + "\"");
                     var w = Regex.Match(blk, "\"weight\"\\s+\"(\\d+)\"");
                     if (w.Success) { if (int.Parse(w.Groups[1].Value) < 700) blk = Regex.Replace(blk, "(\"weight\"\\s+)\"\\d+\"", "${1}\"700\""); }
@@ -394,8 +399,16 @@ namespace CsArabicDub
         void InstallInterface(ZipArchive zip, List<ZipArchiveEntry> entries, Dictionary<string, string> loc)
         {
             var latin = latin1;
-            // 1) Tajawal font files (OFL), loaded privately by the game through CustomFontFiles
+            // 1) font files (OFL), loaded privately by the game through CustomFontFiles; fonts an earlier
+            //    version installed (Tajawal) are removed
             var fonts = entries.Where(e => e.FullName.StartsWith("fonts/", StringComparison.Ordinal)).ToList();
+            var current = new HashSet<string>(fonts.Select(e => e.Name), StringComparer.OrdinalIgnoreCase);
+            foreach (var old in manifest.Where(kv => kv.Value == 'C' && Regex.IsMatch(kv.Key, @"^(cstrike|czero)\\resource\\fonts\\[^\\]+$", RegexOptions.IgnoreCase) && !current.Contains(Path.GetFileName(kv.Key))).Select(kv => kv.Key).ToList())
+            {
+                string p = Path.Combine(hl, old);
+                if (File.Exists(p)) File.Delete(p);
+                manifest.Remove(old);
+            }
             var ttfs = new List<string>();
             foreach (var mod in new[] { "cstrike", "czero" })
             {
@@ -457,7 +470,7 @@ namespace CsArabicDub
                 WriteFile(rel, latin.GetBytes(patched));
                 swappedTotal += sw;
             }
-            log("✔ Tajawal font: " + swappedTotal + " UI fonts switched (sharp, bold, Arabic-ready)");
+            log("✔ " + FontFace + " font: " + swappedTotal + " UI fonts switched (sharp, bold, Arabic-ready)");
 
             // 5) right-to-left menus: right-align every text control in the team / class / buy menus,
             //    and swap the label | value columns of the class and weapon info panels
@@ -665,7 +678,7 @@ namespace CsArabicDub
             int y = 176;
             cbRadio = AddCheck("أصوات أوامر الراديو بالعربي (Z / X / C)  —  Arabic radio command voices", ref y);
             cbMenus = AddCheck("قوائم الراديو ورسائل الدردشة بالعربي  —  Arabic radio menus & chat text", ref y);
-            cbUi = AddCheck("واجهة اللعبة كاملة بالعربي + خط تجوال (الشراء، النتائج، الأماكن، القائمة)  —  Full Arabic game interface + Tajawal font", ref y);
+            cbUi = AddCheck("واجهة اللعبة كاملة بالعربي + خط نوتو كوفي (الشراء، النتائج، الأماكن، القائمة)  —  Full Arabic game interface + Noto Kufi font", ref y);
             cbChat = AddCheck("الكتابة بالعربي في الدردشة (Y / U) — برنامج صغير يعمل مع ويندوز  —  Arabic typing in chat (small helper, starts with Windows)", ref y);
             cbCz = AddCheck("أصوات البوتات بالعربي في Condition Zero  —  Arabic bot voices in CZ", ref y);
             cbCs16 = AddCheck("أصوات البوتات بالعربي في CS 1.6 (سيرفرات البوتات)  —  Arabic bot voices in CS 1.6 servers", ref y);

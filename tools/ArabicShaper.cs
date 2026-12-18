@@ -62,6 +62,31 @@ public static class ArabicShaper
         for (int lig = 0xFEF5; lig <= 0xFEFB; lig += 2) yield return new KeyValuePair<int, int>(lig, lig + 1);
     }
 
+    // The engine's chat/HUD text renderer (hw.dll) measures each character through the ANSI API, so
+    // only its low byte counts, and it skips a character that measures zero-width: low bytes 81 8D 8F
+    // 90 9D (unassigned in cp1252) and the control range. That drops isolated alef (FE8D), alef madda
+    // (FE81), isolated/final beh (FE8F/FE90), isolated jeem (FE9D) and Arabic , ; ? (060C/061B/061F).
+    // They get private-use aliases with a harmless low byte; the mod's font maps them to the same glyphs.
+    public static readonly int[][] EngineSafePairs =
+    {
+        new[]{0xFE81,0xE841}, new[]{0xFE8D,0xE842}, new[]{0xFE8F,0xE843}, new[]{0xFE90,0xE844},
+        new[]{0xFE9D,0xE845}, new[]{0x060C,0xE846}, new[]{0x061B,0xE847}, new[]{0x061F,0xE848},
+    };
+
+    public static string ToEngineSafe(string s) { return SwapPairs(s, 0, 1); }
+    public static string FromEngineSafe(string s) { return SwapPairs(s, 1, 0); }
+    static string SwapPairs(string s, int from, int to)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (char c in s)
+        {
+            char r = c;
+            foreach (var p in EngineSafePairs) if (c == p[from]) { r = (char)p[to]; break; }
+            sb.Append(r);
+        }
+        return sb.ToString();
+    }
+
     static bool IsHaraka(char c) { return (c >= '\u064B' && c <= '\u065F') || c == '\u0670'; }
     public static bool IsArabicLetter(char c) { return Forms.ContainsKey(c) || c == '\u0640'; }
     static bool IsArabicChar(char c) { return (c >= '\u0600' && c <= '\u06FF') || (c >= '\uFE70' && c <= '\uFEFF'); }

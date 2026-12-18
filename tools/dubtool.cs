@@ -677,7 +677,7 @@ static class DubTool
             int t = line.IndexOf('\t'); if (t < 0) continue;
             string k = line.Substring(0, t), v = line.Substring(t + 1);
             bool prose = classInfo.IsMatch(k);   // class descriptions: re-wrap into even lines
-            o.Add(k + "\t" + ArabicShaper.ToVisualVgui(v, ltrKey.IsMatch(k), wrap, false, prose ? 60 : 0));
+            o.Add(k + "\t" + ArabicShaper.ToEngineSafe(ArabicShaper.ToVisualVgui(v, ltrKey.IsMatch(k), wrap, false, prose ? 60 : 0)));
         }
         File.WriteAllLines(args[2], o.ToArray(), new UTF8Encoding(false));
         Console.WriteLine("shaped " + o.Count + " strings -> " + args[2]);
@@ -688,7 +688,7 @@ static class DubTool
     {
         var src = File.ReadAllLines(args[1], Encoding.UTF8);
         var dst = new List<string>();
-        foreach (var line in src) dst.Add(ArabicShaper.HasArabic(line) ? ArabicShaper.ToVisual(line) : line);
+        foreach (var line in src) dst.Add(ArabicShaper.HasArabic(line) ? ArabicShaper.ToEngineSafe(ArabicShaper.ToVisual(line)) : line);
         File.WriteAllText(args[2], string.Join("\r\n", dst.ToArray()) + "\r\n", new UTF8Encoding(false));
         Console.WriteLine("shaped " + src.Length + " lines -> " + args[2]);
         return 0;

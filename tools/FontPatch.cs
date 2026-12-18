@@ -1,7 +1,12 @@
-// Adds cmap entries for the Arabic Presentation Forms-B code points a font lacks
-// (Tajawal has no isolated forms): each one points at the glyph the font already draws
-// for the plain letter. With every form available, game text can stay entirely in
-// presentation forms, which the game's chat never reorders.
+// Prepares the Arabic UI font for the game's per-glyph renderer:
+//  - optionally merges the Latin glyphs of a companion font (--latin), for fonts with Arabic only;
+//  - adds cmap entries for any Arabic Presentation Forms-B code point the font lacks, pointing at
+//    the plain letter's glyph, so game text can stay entirely in presentation forms (the game's
+//    chat re-orders lines that contain plain Arabic letters);
+//  - adds the engine-safe private-use aliases from ArabicShaper.EngineSafePairs (the engine skips
+//    characters whose low byte measures zero-width as ANSI, e.g. U+FE8D isolated alef);
+//  - declares the Latin-1 code page, so the game's ANSI_CHARSET font request selects the font;
+//  - with --fit, sets the line metrics to the glyphs actually used (tall Kufi line gaps waste space).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,14 +18,15 @@ public static class FontPatch
     static uint U32(byte[] b, int o) { return (uint)(b[o] << 24 | b[o + 1] << 16 | b[o + 2] << 8 | b[o + 3]); }
     static int U16(byte[] b, int o) { return b[o] << 8 | b[o + 1]; }
     static short S16(byte[] b, int o) { return (short)(b[o] << 8 | b[o + 1]); }
+    static void P16(byte[] b, int o, int v) { b[o] = (byte)(v >> 8); b[o + 1] = (byte)v; }
+    static void P32(byte[] b, int o, uint v) { b[o] = (byte)(v >> 24); b[o + 1] = (byte)(v >> 16); b[o + 2] = (byte)(v >> 8); b[o + 3] = (byte)v; }
 
     class Table { public string Tag; public byte[] Data; }
 
-    public static int Run(string[] args)
+    static List<Table> ReadTables(string path, out uint sfnt)
     {
-        if (args.Length < 3) { Console.Error.WriteLine("usage: fontpf <in.ttf> <out.ttf>"); return 1; }
-        byte[] f = File.ReadAllBytes(args[1]);
-        uint sfnt = U32(f, 0);
+        byte[] f = File.ReadAllBytes(path);
+        sfnt = U32(f, 0);
         int num = U16(f, 4);
         var tables = new List<Table>();
         for (int i = 0; i < num; i++)
@@ -31,9 +37,28 @@ public static class FontPatch
             var d = new byte[len]; Array.Copy(f, off, d, 0, len);
             tables.Add(new Table { Tag = tag, Data = d });
         }
-        var cmapT = tables.First(t => t.Tag == "cmap");
+        return tables;
+    }
+
+    static Table T(List<Table> ts, string tag) { return ts.FirstOrDefault(t => t.Tag == tag); }
+
+    public static int Run(string[] args)
+    {
+        if (args.Length < 3) { Console.Error.WriteLine("usage: fontpf <in.ttf> <out.ttf> [--latin <latin.ttf>] [--fit]"); return 1; }
+        uint sfnt;
+        var tables = ReadTables(args[1], out sfnt);
+        var cmapT = T(tables, "cmap");
         bool hadF12;
         var map = ReadCmap(cmapT.Data, out hadF12);
+
+        int li = Array.IndexOf(args, "--latin");
+        if (li > 0 && li + 1 < args.Length)
+        {
+            uint s2;
+            var latin = ReadTables(args[li + 1], out s2);
+            int n = MergeLatin(tables, map, latin);
+            Console.WriteLine("merged " + n + " Latin glyphs from " + Path.GetFileName(args[li + 1]));
+        }
 
         int added = 0, missing = 0;
         foreach (var kv in ArabicShaper.PresentationForms())
@@ -43,10 +68,182 @@ public static class FontPatch
             if (map.TryGetValue(kv.Value, out g)) { map[kv.Key] = g; added++; }
             else missing++;
         }
-        Console.WriteLine("cmap: " + map.Count + " code points, added " + added + " presentation forms" + (missing > 0 ? ", " + missing + " without a fallback glyph" : ""));
+        int safe = 0;
+        foreach (var p in ArabicShaper.EngineSafePairs)
+        {
+            int g;
+            if (map.TryGetValue(p[0], out g)) { map[p[1]] = g; safe++; }
+            else Console.WriteLine("  warning: no glyph for U+" + p[0].ToString("X4") + " (engine-safe alias U+" + p[1].ToString("X4") + ")");
+        }
+        Console.WriteLine("cmap: " + map.Count + " code points, added " + added + " presentation forms, " + safe + " engine-safe aliases" + (missing > 0 ? ", " + missing + " without a fallback glyph" : ""));
         cmapT.Data = BuildCmap(map, hadF12);
+
+        var os2 = T(tables, "OS/2").Data;
+        P32(os2, 42, U32(os2, 42) | 0x3);          // ulUnicodeRange1: Basic Latin, Latin-1 Supplement
+        P32(os2, 78, U32(os2, 78) | 0x1);          // ulCodePageRange1: Latin 1 (cp1252) -> ANSI_CHARSET matches
+        if (Array.IndexOf(args, "--fit") > 0) Fit(tables, map);
+        tables.RemoveAll(t => t.Tag == "DSIG");     // a signature no longer matches a modified font
         File.WriteAllBytes(args[2], BuildFont(sfnt, tables));
         return 0;
+    }
+
+    // ---- glyph data helpers (TrueType 'glyf' with long or short 'loca')
+    static int[] Loca(List<Table> ts)
+    {
+        bool lng = U16(T(ts, "head").Data, 50) == 1;
+        int n = U16(T(ts, "maxp").Data, 4);
+        var l = T(ts, "loca").Data; var r = new int[n + 1];
+        for (int i = 0; i <= n; i++) r[i] = lng ? (int)U32(l, 4 * i) : 2 * U16(l, 2 * i);
+        return r;
+    }
+
+    static byte[] GlyphBytes(byte[] glyf, int[] loca, int g)
+    {
+        var d = new byte[loca[g + 1] - loca[g]]; Array.Copy(glyf, loca[g], d, 0, d.Length); return d;
+    }
+
+    // components referenced by a composite glyph
+    static IEnumerable<int> Components(byte[] g)
+    {
+        if (g.Length < 10 || S16(g, 0) >= 0) yield break;
+        int p = 10;
+        while (true)
+        {
+            int flags = U16(g, p), idx = U16(g, p + 2);
+            yield return idx;
+            p += 4 + ((flags & 1) != 0 ? 4 : 2);
+            if ((flags & 8) != 0) p += 2; else if ((flags & 0x40) != 0) p += 4; else if ((flags & 0x80) != 0) p += 8;
+            if ((flags & 0x20) == 0) break;
+        }
+    }
+
+    // copy of a glyph without hinting instructions (they belong to the other font's fpgm/cvt),
+    // with composite component indices remapped
+    static byte[] Transplant(byte[] g, Dictionary<int, int> remap)
+    {
+        if (g.Length == 0) return g;
+        int nc = S16(g, 0);
+        if (nc >= 0)
+        {
+            int ilenAt = 10 + 2 * nc, ilen = U16(g, ilenAt);
+            var o = new byte[g.Length - ilen];
+            Array.Copy(g, 0, o, 0, ilenAt);
+            Array.Copy(g, ilenAt + 2 + ilen, o, ilenAt + 2, g.Length - ilenAt - 2 - ilen);
+            return o;
+        }
+        var c = (byte[])g.Clone();
+        int p = 10, last = 0;
+        while (true)
+        {
+            int flags = U16(c, p);
+            P16(c, p + 2, remap[U16(c, p + 2)]);
+            last = p;
+            p += 4 + ((flags & 1) != 0 ? 4 : 2);
+            if ((flags & 8) != 0) p += 2; else if ((flags & 0x40) != 0) p += 4; else if ((flags & 0x80) != 0) p += 8;
+            if ((flags & 0x20) == 0) break;
+        }
+        P16(c, last, U16(c, last) & ~0x100);            // drop WE_HAVE_INSTRUCTIONS
+        var r = new byte[p]; Array.Copy(c, r, p);
+        return r;
+    }
+
+    static bool LatinWanted(int cp)
+    {
+        return cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0x17F || cp >= 0x2010 && cp <= 0x203A || cp == 0x20AC || cp == 0x2122;
+    }
+
+    static int MergeLatin(List<Table> baseT, Dictionary<int, int> map, List<Table> latT)
+    {
+        bool f12; var lmap = ReadCmap(T(latT, "cmap").Data, out f12);
+        int[] bl = Loca(baseT), ll = Loca(latT);
+        byte[] bg = T(baseT, "glyf").Data, lg = T(latT, "glyf").Data;
+        int baseN = U16(T(baseT, "maxp").Data, 4), latN = U16(T(latT, "maxp").Data, 4);
+
+        // glyphs to bring over, with their composite components
+        var want = new List<int>(); var seen = new HashSet<int>();
+        var stack = new Stack<int>(lmap.Where(kv => LatinWanted(kv.Key)).Select(kv => kv.Value).Distinct());
+        while (stack.Count > 0)
+        {
+            int g = stack.Pop(); if (!seen.Add(g)) continue;
+            want.Add(g);
+            foreach (int c in Components(GlyphBytes(lg, ll, g))) stack.Push(c);
+        }
+        want.Sort();
+        var remap = new Dictionary<int, int>();
+        for (int i = 0; i < want.Count; i++) remap[want[i]] = baseN + i;
+
+        // glyf + loca (long)
+        var glyf = new List<byte>(bg.Take(bl[baseN]));
+        var loca = new List<uint>();
+        for (int i = 0; i <= baseN; i++) loca.Add((uint)bl[i]);
+        while (glyf.Count % 4 != 0) glyf.Add(0);
+        loca[baseN] = (uint)glyf.Count;
+        foreach (int g in want)
+        {
+            glyf.AddRange(Transplant(GlyphBytes(lg, ll, g), remap));
+            while (glyf.Count % 4 != 0) glyf.Add(0);
+            loca.Add((uint)glyf.Count);
+        }
+        T(baseT, "glyf").Data = glyf.ToArray();
+        var lb = new byte[4 * loca.Count]; for (int i = 0; i < loca.Count; i++) P32(lb, 4 * i, loca[i]);
+        T(baseT, "loca").Data = lb;
+        P16(T(baseT, "head").Data, 50, 1);
+
+        // hmtx: full metrics for every glyph
+        Func<List<Table>, int, int[][]> metrics = (ts, n) =>
+        {
+            int nh = U16(T(ts, "hhea").Data, 34); var h = T(ts, "hmtx").Data; var m = new int[n][];
+            for (int i = 0; i < n; i++)
+                m[i] = i < nh ? new[] { U16(h, 4 * i), S16(h, 4 * i + 2) } : new[] { U16(h, 4 * (nh - 1)), S16(h, 4 * nh + 2 * (i - nh)) };
+            return m;
+        };
+        var bm = metrics(baseT, baseN).ToList(); var lm = metrics(latT, latN);
+        foreach (int g in want) bm.Add(lm[g]);
+        int total = bm.Count;
+        var hm = new byte[4 * total];
+        for (int i = 0; i < total; i++) { P16(hm, 4 * i, bm[i][0]); P16(hm, 4 * i + 2, bm[i][1]); }
+        T(baseT, "hmtx").Data = hm;
+        var hhea = T(baseT, "hhea").Data;
+        P16(hhea, 34, total);
+        P16(hhea, 10, Math.Max(U16(hhea, 10), U16(T(latT, "hhea").Data, 10)));   // advanceWidthMax
+
+        // maxp: glyph count, and the larger of each limit
+        var mp = T(baseT, "maxp").Data; var lmp = T(latT, "maxp").Data;
+        P16(mp, 4, total);
+        if (mp.Length >= 32 && lmp.Length >= 32)
+            for (int o = 6; o < 32; o += 2) P16(mp, o, Math.Max(U16(mp, o), U16(lmp, o)));
+
+        // post: drop glyph names (format 3), they no longer match the glyph order
+        var post = T(baseT, "post");
+        var np = new byte[32]; Array.Copy(post.Data, np, 32); P32(np, 0, 0x00030000); post.Data = np;
+        baseT.RemoveAll(t => t.Tag == "hdmx" || t.Tag == "LTSH" || t.Tag == "VDMX" || t.Tag == "DSIG");
+
+        // font bounding box covers both glyph sets
+        var hd = T(baseT, "head").Data; var lh = T(latT, "head").Data;
+        P16(hd, 36, Math.Min(S16(hd, 36), S16(lh, 36))); P16(hd, 38, Math.Min(S16(hd, 38), S16(lh, 38)));
+        P16(hd, 40, Math.Max(S16(hd, 40), S16(lh, 40))); P16(hd, 42, Math.Max(S16(hd, 42), S16(lh, 42)));
+        foreach (var kv in lmap) if (LatinWanted(kv.Key)) map[kv.Key] = remap[kv.Value];
+        return want.Count;
+    }
+
+    // line metrics = extent of the glyphs the game draws (Arabic forms used by the shaper + Latin)
+    static void Fit(List<Table> ts, Dictionary<int, int> map)
+    {
+        int[] loca = Loca(ts); var glyf = T(ts, "glyf").Data;
+        int yMax = 0, yMin = 0;
+        foreach (var kv in map)
+        {
+            int cp = kv.Key;
+            bool used = cp >= 0x20 && cp <= 0x7E || cp >= 0xA0 && cp <= 0xFF || cp >= 0xFE80 && cp <= 0xFEFC || cp >= 0xE000 && cp <= 0xF8FF;
+            if (!used || loca[kv.Value + 1] - loca[kv.Value] < 10) continue;
+            yMin = Math.Min(yMin, S16(glyf, loca[kv.Value] + 4));
+            yMax = Math.Max(yMax, S16(glyf, loca[kv.Value] + 8));
+        }
+        var os2 = T(ts, "OS/2").Data; var hhea = T(ts, "hhea").Data;
+        P16(os2, 74, yMax); P16(os2, 76, -yMin);                   // usWinAscent / usWinDescent
+        P16(os2, 68, yMax); P16(os2, 70, yMin); P16(os2, 72, 0);   // typo ascender / descender / line gap
+        P16(hhea, 4, yMax); P16(hhea, 6, yMin); P16(hhea, 8, 0);
+        Console.WriteLine("fit line metrics: ascent " + yMax + ", descent " + (-yMin));
     }
 
     static Dictionary<int, int> ReadCmap(byte[] c, out bool hadF12)

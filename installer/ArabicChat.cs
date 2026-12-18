@@ -25,7 +25,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("CS Arabic Chat")]
 [assembly: AssemblyProduct("CS 1.6 & Condition Zero Arabic Dub")]
-[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 namespace CsArabicDub
 {
@@ -268,6 +268,25 @@ namespace CsArabicDub
         // The game re-orders a chat line as soon as it holds a plain Arabic code point (U+06xx), which would
         // undo our visual order; keep the line in presentation forms: Arabic punctuation -> Latin, digits -> 0-9,
         // drop tatweel (harakat are dropped by the shaper).
+        // Visual line while typing: in an Arabic line a trailing space belongs on the left, where the next word goes.
+        static string TypingVisual(string logical)
+        {
+            string core = logical.TrimEnd(' ');
+            string pad = new string(' ', logical.Length - core.Length);
+            string vis = ArabicShaper.ToVisual(core);
+            return ArabicShaper.IsRtlParagraph(core) ? pad + vis : vis + pad;
+        }
+
+        // The engine skips isolated alef, beh, jeem ... (see ArabicShaper.EngineSafePairs); the mod's font
+        // draws private-use aliases for them. Only use those when that font is installed.
+        static bool? safeAliases;
+        static bool SafeAliases()
+        {
+            if (safeAliases == null)
+                safeAliases = hlDir != null && new[] { "cstrike", "czero" }.Any(m => File.Exists(Path.Combine(hlDir, m, @"resource\fonts\NotoKufiArabic-Bold.ttf")));
+            return safeAliases.Value;
+        }
+
         static string ChatSafe(string s)
         {
             var o = new StringBuilder(s.Length);
@@ -286,7 +305,8 @@ namespace CsArabicDub
 
         static void Render()
         {
-            string target = buf.Length == 0 ? "" : ArabicShaper.ToVisual(ChatSafe(buf.ToString()));
+            string target = buf.Length == 0 ? "" : TypingVisual(ChatSafe(buf.ToString()));
+            if (SafeAliases()) target = ArabicShaper.ToEngineSafe(target);
             int p = 0;
             while (p < shown.Length && p < target.Length && shown[p] == target[p]) p++;
             var inputs = new List<INPUT>();
