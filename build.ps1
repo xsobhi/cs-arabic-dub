@@ -26,7 +26,7 @@ function Invoke-Checked([string]$exe, [string[]]$argv) {
 
 Write-Host "== compiling dubtool"
 Invoke-Checked $csc @("-nologo", "-optimize", "-out:bin\dubtool.exe",
-    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs", "tools\FontPatch.cs")
+    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs", "tools\FontPatch.cs", "tools\MdlColor.cs")
 
 # Valve used a separate announcer for round results and objective events
 $announcer = "bombdef,bombpl,ctwin,terwin,rounddraw,hosdown,rescued"
@@ -56,6 +56,46 @@ Invoke-Checked bin\dubtool.exe @("fontpf", "data\fonts\NotoKufiArabic-Bold.ttf",
 Invoke-Checked bin\dubtool.exe @("fontpf", "data\fonts\NotoKufiArabic-Bold.ttf", "build\fonts\NotoKufiArabic-Bold-Fallback.ttf", "--latin", "data\fonts\NotoSans-Bold.ttf", "--fit", "--symbol", "--as", "Tahoma")
 Copy-Item data\fonts\NotoKufiArabic-OFL.txt, data\fonts\NotoSans-OFL.txt build\fonts\
 
+Write-Host "== extra outfits: Metamod-R + AMX Mod X (GPL, downloaded and checked) + the outfit menu plugin"
+# Only what the plugin needs: Metamod-R, AMX Mod X core, the cstrike module and its game data. The models
+# themselves are made by the installer from the player's own stock models (MdlColor.cs), never shipped.
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$deps = @(
+    @{ Url = "https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5491-base-windows.zip";    Sha = "31187B0CFD06EF8B6A39A68FD3BFB0212D4806003D378E315EC41B3EBFE43947" },
+    @{ Url = "https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5491-cstrike-windows.zip"; Sha = "9E0390536D87036C0031E99838C327D5DEE8A709F01DC2981E0ACB8C06A6D5BD" },
+    @{ Url = "https://github.com/rehlds/Metamod-R/releases/download/1.3.0.149/metamod-bin-1.3.0.149.zip"; Sha = "EDE7F59C4E0220AFE8C02AA348A130CCE527F87D36FFDB674E37A501CE57BE94" })
+New-Item -ItemType Directory -Force cache\server | Out-Null
+$src = "build\server_src"
+if (Test-Path $src) { Remove-Item -Recurse -Force $src }
+foreach ($d in $deps) {
+    $zip = Join-Path "cache\server" (Split-Path $d.Url -Leaf)
+    if (-not (Test-Path $zip)) { Invoke-WebRequest -UseBasicParsing -Uri $d.Url -OutFile $zip }
+    if ((Get-FileHash -Algorithm SHA256 $zip).Hash -ne $d.Sha) { throw "checksum mismatch: $zip" }
+    Expand-Archive -Force $zip $src
+}
+$srv = "build\server"
+if (Test-Path $srv) { Remove-Item -Recurse -Force $srv }
+$mm = "$srv\addons\metamod"; $ax = "$srv\addons\amxmodx"
+New-Item -ItemType Directory -Force $mm, "$ax\dlls", "$ax\modules", "$ax\configs", "$ax\plugins", "$ax\data", "$ax\scripting" | Out-Null
+Copy-Item "$src\addons\metamod\metamod.dll", "$src\addons\metamod\config.ini" $mm
+Set-Content -Encoding ascii "$mm\plugins.ini" "win32 addons\amxmodx\dlls\amxmodx_mm.dll"
+Copy-Item "$src\addons\amxmodx\dlls\amxmodx_mm.dll" "$ax\dlls\"
+Copy-Item "$src\addons\amxmodx\modules\cstrike_amxx.dll" "$ax\modules\"
+Copy-Item "$src\addons\amxmodx\configs\core.ini" "$ax\configs\"
+Copy-Item -Recurse "$src\addons\amxmodx\data\gamedata" "$ax\data\"
+# master.games.txt only loads the files listed for the running game: keep Counter-Strike's (cstrike + czero)
+Get-ChildItem "$ax\data\gamedata\common.games" -Directory | ForEach-Object {
+    Get-ChildItem $_.FullName -Directory | Where-Object { $_.Name -ne "cstrike" } | Remove-Item -Recurse -Force }
+Copy-Item "$src\addons\amxmodx\LICENSE.txt", "$src\addons\amxmodx\GPLv2.txt", "$src\addons\amxmodx\GPLv3.txt", "$src\addons\amxmodx\ACKNOWLEDGEMENTS.txt" $ax
+Set-Content -Encoding ascii "$ax\configs\modules.ini" "cstrike"
+Set-Content -Encoding ascii "$ax\configs\plugins.ini" "ar_outfits.amxx"
+Set-Content -Encoding ascii "$ax\configs\amxx.cfg" "// CS Arabic Dub: AMX Mod X runs only the outfit menu (ar_outfits.amxx)"
+Copy-Item server\THIRD-PARTY.txt "$srv\addons\"
+Invoke-Checked bin\dubtool.exe @("outfitinc", "$ax\scripting\ar_outfits_text.inc")
+Copy-Item server\ar_outfits.sma "$ax\scripting\"
+& "$src\addons\amxmodx\scripting\amxxpc.exe" "$ax\scripting\ar_outfits.sma" "-i$src\addons\amxmodx\scripting\include" "-i$ax\scripting" "-o$ax\plugins\ar_outfits.amxx" | Select-Object -Last 1
+if (-not (Test-Path "$ax\plugins\ar_outfits.amxx")) { throw "ar_outfits.sma failed to compile" }
+
 Write-Host "== Arabic chat helper"
 Invoke-Checked $csc @("-nologo", "-optimize", "-target:winexe", "-out:build\ArabicChat.exe", "-win32manifest:installer\app.manifest",
     "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll", "installer\ArabicChat.cs", "tools\ArabicShaper.cs")
@@ -72,7 +112,8 @@ Invoke-Checked bin\dubtool.exe @("pack", "build\payload.zip",
     "loc_czero_keys.txt=data\loc_czero_keys.txt",
     "fonts=build\fonts",
     "ArabicChat.exe=build\ArabicChat.exe",
-    "titles_ar.txt=build\titles_ar.txt")
+    "titles_ar.txt=build\titles_ar.txt",
+    "server=build\server\**")
 
 Write-Host "== installer"
 $exe = "dist\CS-Arabic-Dub-Setup-v$Version.exe"
@@ -80,7 +121,7 @@ $iconArg = @(); if (Test-Path installer\icon.ico) { $iconArg = @("-win32icon:ins
 Invoke-Checked $csc (@("-nologo", "-optimize", "-target:winexe", "-out:$exe",
     "-win32manifest:installer\app.manifest",
     "-resource:build\payload.zip,payload.zip",
-    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs", "tools\ArabicShaper.cs"))
+    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs", "tools\ArabicShaper.cs", "tools\MdlColor.cs"))
 
 Write-Host "== manual zip"
 $stage = "build\manual"

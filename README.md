@@ -24,6 +24,7 @@
 | 🔤 **خط نوتو كوفي** | خط كوفي عربي واضح وحاد بدل الخط الافتراضي، مع حروف لاتينية متناسقة للأسماء |
 | ⌨️ **الكتابة بالعربي في الدردشة** | اضغط Y أو U واكتب بالعربي: الحروف تتصل والكتابة من اليمين لليسار، وأصدقاؤك يرونها صحيحة حتى لو ما عندهم المود |
 | ⚡ **سرعة الكلام** | البوتات والراديو يتكلمون بسرعة مثل اللعبة الأصلية — تقارير سريعة وواضحة |
+| 🪖 **أزياء إضافية** | عند استضافة اللعب: 4 أزياء جديدة لكل فريق في قائمة اختيار الشخصية بالعربي — للإرهابيين تمويه صحراوي وزيتي وليلي وسترة رملية، ولمكافحة الإرهاب قوات خاصة صحراوية وزيتية وسوداء ورمادية. البوتات تلبسها أيضاً، واكتب ‎/zi‎ في الدردشة لتغيير الزي. أصدقاؤك يحمّلون الأزياء تلقائياً عند الدخول |
 
 ![قائمة الشراء بالعربي](docs/buy-menu.jpg)
 
@@ -63,8 +64,9 @@ Steam's "Verify integrity of game files" undoes the install; just run the instal
   - declares the Latin-1 code page so the game's `ANSI_CHARSET` font request selects it, and fits the line height to the glyphs used.
 - **Arabic chat typing** — `ArabicChat.exe`, a small tray helper that starts with Windows. While the game window is focused and you open chat (Y/U, or whatever you bound to `messagemode`), it shapes the Arabic you type and re-types it in visual order, live, so the chat box shows connected right-to-left Arabic and **everyone on the server** receives readable text. English typing and gameplay keys pass through untouched. It never reads or writes game memory (it works like a keyboard macro tool). Right-click the tray icon to turn it off or exit. Arabic typed by players who don't use it will still look broken — that's their game drawing it.
 - **Bot voices in CS 1.6** — stock CS 1.6 can't host bots itself, but on servers that run bots the client plays the chatter from its own files, so those bots talk Arabic. The installer also adds a generated `BotChatter.db` and a 32-bot Arabic-named `BotProfile.db` (used by bot-enabled game DLLs such as ReGameDLL).
+- **Extra outfits (when you host)** — four new characters per team in CS 1.6 and CZ: desert, olive and night camo and a sand jacket for the terrorists; desert, olive, black and urban-grey special forces for the CTs. They are recoloured copies of the stock models, made by the installer from your own game files: `tools/MdlColor.cs` repaints only the fabric colours in each texture palette, never skin, so geometry, animations and hitboxes stay the stock ones. When you host a game, the character menu becomes one Arabic list: the stock characters followed by the new outfits. Bots wear a random one, and `/zi` (or `/outfit`) in chat changes outfit later. Friends who join download the models from you automatically; friends with the dub installed already have them. The menu is an AMX Mod X plugin (`server/ar_outfits.sma`) loaded through **Metamod-R**: the installer points `liblist.gam` at Metamod-R, and Uninstall restores the original. Metamod-R 1.3.0.149 and AMX Mod X 1.10 (GPLv3) only run while you host; source links are in `addons/THIRD-PARTY.txt`. If you already run your own Metamod, the installer leaves it alone and only adds the models.
 
-No Valve files are redistributed: the installer patches your own `titles.txt`, localisation and scheme files in place (Half-Life itself stays English — the main-menu translation lives in `cstrike/resource`) and keeps backups in `Half-Life\_arabic_dub_backup`.
+No Valve files are redistributed: the installer patches your own `titles.txt`, localisation, scheme and `liblist.gam` files in place, makes the outfit models from your own player models (Half-Life itself stays English — the main-menu translation lives in `cstrike/resource`) and keeps backups in `Half-Life\_arabic_dub_backup`.
 
 ## How it's made
 
@@ -85,11 +87,12 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 Outputs `dist\CS-Arabic-Dub-Setup-v*.exe` and `dist\CS-Arabic-Dub-v*-manual.zip`. Audio is cached in `cache\`, so re-runs only pay for changed lines.
 Edit voice lines in `data/radio.tsv` / `data/bot.tsv`, the radio menus in `data/titles_ar.txt`, everything else in `data/loc_ar.tsv` (`perl tools/loc_check.pl` validates placeholders).
 
-Silent install: `Setup.exe /install [/path "...\Half-Life"] [/noradio] [/nomenus] [/noui] [/nochat] [/nocz] [/nocs16bots]`, `Setup.exe /uninstall`.
+Silent install: `Setup.exe /install [/path "...\Half-Life"] [/noradio] [/nomenus] [/noui] [/nochat] [/nocz] [/nocs16bots] [/nooutfits]`, `Setup.exe /uninstall`.
 
 ## Credits
 
 - Voices generated with ElevenLabs Eleven v4.
+- [Metamod-R](https://github.com/rehlds/Metamod-R) and [AMX Mod X](https://www.amxmodx.org) (GPLv3), downloaded and checksum-verified by `build.ps1`, shipped unmodified.
 - [Noto Kufi Arabic](https://fonts.google.com/noto/specimen/Noto+Kufi+Arabic) and [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) by the Noto Project Authors, SIL Open Font License 1.1 (`data/fonts/NotoKufiArabic-OFL.txt`, `data/fonts/NotoSans-OFL.txt`). Shipped as one modified font: Noto Sans Latin glyphs merged into Noto Kufi Arabic Bold, extra cmap entries and fitted line metrics (glyph outlines unchanged).
 
 ---

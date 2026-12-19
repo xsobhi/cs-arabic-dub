@@ -44,6 +44,12 @@ static class DubTool
                 case "stats": return Stats(args);
                 case "shapeloc": return ShapeLoc(args);
                 case "fontpf": return FontPatch.Run(args);
+                case "mdlcolor": return MdlColor.Run(args);
+                case "outfitinc": return MdlColor.RunInc(args);
+                case "outfits":
+                    foreach (var mod in new[] { "cstrike", "czero" })
+                        foreach (var f in MdlColor.Generate(args[1], mod, Console.WriteLine)) Console.WriteLine(f);
+                    return 0;
                 default: Usage(); return 1;
             }
         }
@@ -59,7 +65,9 @@ static class DubTool
         Console.Error.WriteLine("dubtool tts <lines.tsv> <outDir> <voiceId> [--fx radio|none] [--speed 1.0] [--stability 0.5] [--only name,name] [--regen name,name]");
         Console.Error.WriteLine("dubtool shape <titles_ar.txt> <outFile>");
         Console.Error.WriteLine("dubtool chatter <chatter_spec.txt> <BotChatter.db>");
-        Console.Error.WriteLine("dubtool pack <out.zip> <zipdir=srcdir | zipfile=srcfile>...");
+        Console.Error.WriteLine("dubtool pack <out.zip> <zipdir=srcdir | zipdir=srcdir\\** (with subfolders) | zipfile=srcfile>...");
+        Console.Error.WriteLine("dubtool mdlcolor <in.mdl> <out.mdl> <grey|yellow|green|blue> <desert|sand|olive|night|grey>");
+        Console.Error.WriteLine("dubtool outfitinc <out.inc>   (outfit table + Arabic menu text for server/ar_outfits.sma)");
     }
 
     // ------------------------------------------------------------------ BotChatter.db
@@ -126,7 +134,16 @@ static class DubTool
             {
                 int eq = args[i].IndexOf('=');
                 string dst = args[i].Substring(0, eq).Replace('\\', '/').Trim('/'), src = args[i].Substring(eq + 1);
-                if (Directory.Exists(src))
+                if (src.EndsWith(@"\**") || src.EndsWith("/**"))   // dir\** : the whole tree, keeping subfolders
+                {
+                    string root = Path.GetFullPath(src.Substring(0, src.Length - 3));
+                    foreach (var f in Directory.GetFiles(root, "*", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
+                    {
+                        string rel = f.Substring(root.Length).TrimStart('\\').Replace('\\', '/');
+                        AddFile(zip, f, (dst.Length > 0 ? dst + "/" : "") + rel); n++;
+                    }
+                }
+                else if (Directory.Exists(src))
                 {
                     foreach (var f in Directory.GetFiles(src).OrderBy(x => x, StringComparer.Ordinal))
                     {
