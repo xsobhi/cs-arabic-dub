@@ -375,9 +375,10 @@ namespace CsArabicDub
                     else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"weight\"\t\t\"700\"\r\n\t\t\t";
                     if (Regex.IsMatch(blk, "\"antialias\"")) blk = Regex.Replace(blk, "(\"antialias\"\\s+)\"\\d\"", "${1}\"1\"");
                     else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"antialias\"\t\"1\"\r\n\t\t\t";
-                    // The engine draws a normal scheme font only up to U+00FF and everything above it,
-                    // all of Arabic, with Tahoma; a "symbol" font draws every character (the font
-                    // carries the matching symbol cmap, see tools\FontPatch.cs --symbol).
+                    // The engine draws a scheme font only up to U+00FF and asks for everything above it,
+                    // all of Arabic, from "Tahoma" with the same flags. As symbol fonts, that request
+                    // reaches the bundled symbol-only copy named Tahoma (tools\FontPatch.cs --as),
+                    // never the real one: Arabic comes out in the mod's font.
                     if (Regex.IsMatch(blk, "\"symbol\"")) blk = Regex.Replace(blk, "(\"symbol\"\\s+)\"\\d\"", "${1}\"1\"");
                     else blk = blk.TrimEnd() + "\r\n\t\t\t\t\"symbol\"\t\t\"1\"\r\n\t\t\t";
                     return "{" + blk + "}";

@@ -6,9 +6,10 @@
 //  - adds the engine-safe aliases from ArabicShaper.EngineSafePairs (the engine skips
 //    characters whose low byte measures zero-width as ANSI, e.g. U+FE8D isolated alef);
 //  - declares the Latin-1 code page, so the game's ANSI_CHARSET font request selects the font;
-//  - with --symbol, adds a Windows Symbol (3,0) cmap and name records: GoldSrc's VGUI draws a normal
-//    scheme font only up to U+00FF and takes everything above (all of Arabic) from Tahoma; a font
-//    flagged "symbol" in the scheme draws every character, and GDI realizes it as SYMBOL_CHARSET;
+//  - with --symbol, adds a Windows Symbol (3,0) cmap and name records (scheme fonts flagged "symbol"
+//    are realized with SYMBOL_CHARSET); with --as <family> as well, writes a symbol-only copy under that
+//    family name: GoldSrc's VGUI draws a scheme font only up to U+00FF and asks for everything above
+//    (all of Arabic) from a font named Tahoma with the same flags - only this copy answers that request;
 //  - with --fit, sets the line metrics to the glyphs actually used (tall Kufi line gaps waste space).
 using System;
 using System.Collections.Generic;
@@ -80,9 +81,8 @@ public static class FontPatch
         }
         Console.WriteLine("cmap: " + map.Count + " code points, added " + added + " presentation forms, " + safe + " engine-safe aliases" + (missing > 0 ? ", " + missing + " without a fallback glyph" : ""));
 
-        // --symbol: GoldSrc's VGUI draws only U+0000-00FF of a normal scheme font and takes every
-        // other character (all of Arabic) from Tahoma; a font flagged "symbol" in the scheme is used
-        // for everything. GDI then realizes it with SYMBOL_CHARSET and reads a (3,0) table, which
+        // --symbol: a scheme font flagged "symbol" is realized with SYMBOL_CHARSET (for the reason see
+        // --as below), and GDI then reads a (3,0) table, which
         // addresses single bytes as U+F000+byte. Control and cp1252-undefined bytes get a width, so
         // the engine's byte-wise measuring (the low byte of each character) never skips a letter.
         Dictionary<int, int> sym = null;
@@ -104,14 +104,33 @@ public static class FontPatch
                 sym[0xF000 + b] = g;
             }
             Console.WriteLine("symbol cmap: " + sym.Count + " code points");
-            var nameT = T(tables, "name");
-            nameT.Data = SymbolNames(nameT.Data);
         }
-        cmapT.Data = BuildCmap(map, hadF12, sym);
+        // --as <family> (with --symbol): a symbol-only copy named <family>. The engine draws every
+        // character above U+00FF of a scheme font with a font it asks for as "Tahoma", created with the
+        // same flags, so for a symbol scheme font it requests Tahoma with SYMBOL_CHARSET. The real
+        // Tahoma has no symbol charset (Windows hands out Wingdings: boxes); a symbol-only font named
+        // Tahoma answers exactly that request and nothing else - ANSI requests still get the real one.
+        int ai = Array.IndexOf(args, "--as");
+        string asFamily = sym != null && ai > 0 && ai + 1 < args.Length ? args[ai + 1] : null;
+        if (sym != null)
+        {
+            var nameT = T(tables, "name");
+            nameT.Data = asFamily == null ? SymbolNames(nameT.Data) : SymbolOnlyNames(nameT.Data, asFamily);
+            if (asFamily != null) Console.WriteLine("symbol-only, family \"" + asFamily + "\"");
+        }
+        cmapT.Data = BuildCmap(asFamily == null ? map : null, hadF12, sym);
 
         var os2 = T(tables, "OS/2").Data;
         P32(os2, 42, U32(os2, 42) | 0x3);          // ulUnicodeRange1: Basic Latin, Latin-1 Supplement
-        P32(os2, 78, U32(os2, 78) | 0x1 | (sym != null ? 0x80000000u : 0));   // ulCodePageRange1: Latin 1 (ANSI_CHARSET), Symbol
+        if (asFamily != null)
+        {
+            P32(os2, 78, 0x80000000u); P32(os2, 82, 0);   // ulCodePageRange: Symbol only
+            // Windows waives the charset for a symbol font whose name matches, so a plain bold Tahoma
+            // request could land here; weight class 600 lets the real Tahoma (400/700) win every
+            // ordinary request, while symbol requests (the real one has no symbol charset) still come here
+            os2[4] = 0x02; os2[5] = 0x58;
+        }
+        else P32(os2, 78, U32(os2, 78) | 0x1 | (sym != null ? 0x80000000u : 0));   // ulCodePageRange1: Latin 1 (ANSI_CHARSET), Symbol
         if (Array.IndexOf(args, "--fit") > 0) Fit(tables, map);
         tables.RemoveAll(t => t.Tag == "DSIG");     // a signature no longer matches a modified font
         File.WriteAllBytes(args[2], BuildFont(sfnt, tables));
@@ -392,8 +411,46 @@ public static class FontPatch
         return b.ToArray();
     }
 
+    // Only Windows/Symbol (3,0) records, the family renamed: for the --as symbol-only copy.
+    static byte[] SymbolOnlyNames(byte[] d, string family)
+    {
+        int count = U16(d, 2), strOff = U16(d, 4);
+        var be = Encoding.BigEndianUnicode;
+        var names = new SortedDictionary<int, string>();
+        for (int i = 0; i < count; i++)
+        {
+            int p = 6 + 12 * i;
+            if (U16(d, p) != 3 || U16(d, p + 2) != 1 || U16(d, p + 4) != 0x409) continue;
+            names[U16(d, p + 6)] = be.GetString(d, strOff + U16(d, p + 10), U16(d, p + 8));
+        }
+        string sub; if (!names.TryGetValue(2, out sub)) sub = "Regular";
+        names.Remove(16); names.Remove(17); names.Remove(21); names.Remove(22);
+        names[1] = family;
+        names[4] = family + " " + sub;
+        names[6] = "NotoKufiArabicAs" + family.Replace(" ", "") + "-" + sub.Replace(" ", "");
+        string uid; names[3] = "CS-Arabic-Dub " + family + " slot;" + (names.TryGetValue(3, out uid) ? uid : "");
+        var b = new List<byte>(); var store = new List<byte>();
+        W16(b, 0); W16(b, names.Count); W16(b, 6 + 12 * names.Count);
+        foreach (var kv in names)
+        {
+            byte[] s = be.GetBytes(kv.Value);
+            W16(b, 3); W16(b, 0); W16(b, 0x409); W16(b, kv.Key); W16(b, s.Length); W16(b, store.Count);
+            store.AddRange(s);
+        }
+        b.AddRange(store);
+        return b.ToArray();
+    }
+
     static byte[] BuildCmap(Dictionary<int, int> map, bool f12, Dictionary<int, int> sym)
     {
+        if (map == null)   // symbol-only
+        {
+            byte[] so = Format4(sym);
+            var bo = new List<byte>();
+            W16(bo, 0); W16(bo, 1); W16(bo, 3); W16(bo, 0); W32(bo, 12);
+            bo.AddRange(so);
+            return bo.ToArray();
+        }
         byte[] s4 = Format4(map), s12 = f12 ? Format12(map) : null, s0 = sym != null ? Format4(sym) : null;
         // record: platform, encoding, subtable (4 = format 4, 12 = format 12, 0 = symbol format 4)
         var recs = new List<int[]> { new[] { 0, 3, 4 }, new[] { 3, 1, 4 } };

@@ -51,6 +51,9 @@ Invoke-Checked bin\dubtool.exe @("shapeloc", "data\loc_ar.tsv", "build\loc_ar.ts
 Write-Host "== Noto Kufi Arabic + Noto Sans Latin, presentation forms, engine-safe aliases (OFL, modified)"
 New-Item -ItemType Directory -Force build\fonts | Out-Null
 Invoke-Checked bin\dubtool.exe @("fontpf", "data\fonts\NotoKufiArabic-Bold.ttf", "build\fonts\NotoKufiArabic-Bold.ttf", "--latin", "data\fonts\NotoSans-Bold.ttf", "--fit", "--symbol")
+# the same font, symbol-only and named "Tahoma": the engine draws everything above U+00FF with a font it
+# requests as Tahoma (with the scheme font's symbol flag), and only this copy answers that request
+Invoke-Checked bin\dubtool.exe @("fontpf", "data\fonts\NotoKufiArabic-Bold.ttf", "build\fonts\NotoKufiArabic-Bold-Fallback.ttf", "--latin", "data\fonts\NotoSans-Bold.ttf", "--fit", "--symbol", "--as", "Tahoma")
 Copy-Item data\fonts\NotoKufiArabic-OFL.txt, data\fonts\NotoSans-OFL.txt build\fonts\
 
 Write-Host "== Arabic chat helper"

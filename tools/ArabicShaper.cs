@@ -78,7 +78,8 @@ public static class ArabicShaper
         new[]{0xFE8F,0xFB52},   // beh, isolated -> beeh, isolated
         new[]{0xFE90,0xFB53},   // beh, final -> beeh, final
         new[]{0xFE9D,0xFB7A},   // jeem, isolated -> tcheh, isolated
-        new[]{0x060C,0x2E41},   // Arabic comma -> reversed comma
+        new[]{0x060C,0x02BB},   // Arabic comma -> modifier letter turned comma (newer look-alikes such as
+                                //   U+2E41 are dropped by the game, which only draws characters it knows)
         new[]{0x061B,0x204F},   // Arabic semicolon -> reversed semicolon
         new[]{0x061F,0x2E2E},   // Arabic question mark -> reversed question mark
     };
