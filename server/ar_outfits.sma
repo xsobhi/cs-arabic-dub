@@ -5,7 +5,8 @@
 // player's PC (models/player/ar_*, see tools/Outfits.cs). Bots wear a random one. Type /zi (or
 // /outfit) in chat to change outfit later. Players who have the models too (the dub installed) see
 // them; everyone else sees the stock character. To make every client download them from the host
-// instead, put "download 1" in addons/amxmodx/configs/ar_outfits.ini (about 3 MB per character).
+// instead, set "download 1" in addons/amxmodx/configs/ar_outfits.ini (the installer's friends option;
+// about 50 MB in all).
 //
 // Build: dubtool outfitinc build\ar_outfits_text.inc, then amxxpc (see build.ps1).
 
@@ -62,6 +63,8 @@ public plugin_precache()
         new t = OUTFIT_TEAM[o]
         AddEntry(t, OUTFIT_MODEL[o], OUTFIT_NAME[o], ClassOf(t, OUTFIT_BASE[o]))
     }
+    server_print("[ar_outfits] %d + %d extra characters, client download %s",
+        g_count[TEAM_T] - g_stock[TEAM_T], g_count[TEAM_CT] - g_stock[TEAM_CT], download ? "on" : "off")
 }
 
 bool:ReadDownloadSetting()

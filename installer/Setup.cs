@@ -33,6 +33,7 @@ namespace CsArabicDub
         public bool Interface = true;     // full Arabic UI (buy menu, scoreboard, HUD, main menu, places) + Noto Kufi Arabic font
         public bool ChatHelper = true;    // ArabicChat.exe: live Arabic typing in the Y/U chat box (starts with Windows)
         public bool Outfits = true;       // extra characters (downloaded from GameBanana) + Arabic character menu for games you host (Metamod-R + AMX Mod X)
+        public bool OutfitDownloads = false;   // friends without the dub download the extra characters from the host when they join
     }
 
     class Installer
@@ -173,7 +174,7 @@ namespace CsArabicDub
                 }
                 if (o.Interface) InstallInterface(zip, entries, loc);
                 if (o.ChatHelper && zip.GetEntry("ArabicChat.exe") != null) InstallChatHelper(ReadEntry(zip.GetEntry("ArabicChat.exe")));
-                if (o.Outfits) InstallOutfits(dir("server").ToList());
+                if (o.Outfits) InstallOutfits(dir("server").ToList(), o.OutfitDownloads);
             }
             }
             finally { SaveManifest(); }   // record every backup even if something failed half-way
@@ -550,7 +551,7 @@ namespace CsArabicDub
         static readonly Regex GameDll = new Regex("^(gamedll\\s+\")([^\"]*)(\")", RegexOptions.Multiline | RegexOptions.IgnoreCase);
         static readonly Regex OutfitModel = new Regex(@"^(cstrike|czero)\\models\\player\\(ar_[^\\]+)\\", RegexOptions.IgnoreCase);
 
-        void InstallOutfits(List<ZipArchiveEntry> server)
+        void InstallOutfits(List<ZipArchiveEntry> server, bool downloads)
         {
             var mods = new[] { "cstrike", "czero" }.Where(m => Directory.Exists(Path.Combine(hl, m))).ToList();
             if (mods.Count == 0) return;
@@ -559,7 +560,7 @@ namespace CsArabicDub
             foreach (var key in manifest.Keys.ToList())
             {
                 var m = OutfitModel.Match(key);
-                if (!m.Success || manifest[key] != 'C' || Outfits.List.Any(o => o.Name.Equals(m.Groups[2].Value, StringComparison.OrdinalIgnoreCase))) continue;
+                if (!m.Success || manifest[key] != 'C' || Outfits.Known(m.Groups[2].Value)) continue;
                 string f = Path.Combine(hl, key);
                 if (File.Exists(f)) File.Delete(f);
                 manifest.Remove(key);
@@ -571,13 +572,23 @@ namespace CsArabicDub
             Dictionary<string, byte[]> models;
             try { models = Outfits.Fetch(work, log); }
             finally { try { if (Directory.Exists(work)) Directory.Delete(work, true); } catch { } }
-            if (models.Count == 0) { log("• Extra outfits skipped: nothing could be downloaded (no internet?). Run the installer again later."); return; }
+            if (models.Count == 0) log("• The GameBanana characters were skipped: nothing could be downloaded (no internet?). Run the installer again later.");
 
             foreach (var mod in mods)
             {
                 foreach (var kv in models)
                     WriteFile(Path.Combine(mod, "models", "player", kv.Key, kv.Key + ".mdl"), kv.Value);
-                if (server.Count == 0) continue;
+                // the other game's version of the stock characters, from this PC's own install
+                int classics = 0;
+                foreach (var c in Outfits.Classics.Where(c => c.ToMod == mod))
+                {
+                    string src = Path.Combine(hl, c.FromMod, "models", "player", c.Model, c.Model + ".mdl");
+                    byte[] data = File.Exists(src) ? Outfits.FromStock(src, c.Name) : null;
+                    if (data == null) continue;
+                    WriteFile(Path.Combine(mod, "models", "player", c.Name, c.Name + ".mdl"), data);
+                    classics++;
+                }
+                if (server.Count == 0 || models.Count + classics == 0) continue;
 
                 // the menu needs the game DLL loaded through Metamod; leave someone else's setup alone
                 string lib = mod + @"\liblist.gam";
@@ -589,11 +600,12 @@ namespace CsArabicDub
                 bool ours = current.Equals(OurMetamod, StringComparison.OrdinalIgnoreCase) && IsOurs(mod + @"\" + OurMetamod);
                 if (!ours && !current.Equals(@"dlls\mp.dll", StringComparison.OrdinalIgnoreCase))
                 {
-                    log("• " + mod + ": " + models.Count + " outfit models added; your own Metamod setup (" + current + ") was left alone - add ar_outfits.amxx to it to get the menu");
+                    log("• " + mod + ": " + (models.Count + classics) + " outfit models added; your own Metamod setup (" + current + ") was left alone - add ar_outfits.amxx to it to get the menu");
                     continue;
                 }
                 foreach (var e in server)
                     WriteFile(mod + @"\" + e.FullName.Substring("server/".Length).Replace('/', '\\'), ReadEntry(e));
+                WriteFile(mod + @"\addons\amxmodx\configs\ar_outfits.ini", Encoding.ASCII.GetBytes(OutfitIni(downloads)));
                 if (!Directory.Exists(Path.Combine(hl, mod, @"addons\amxmodx\logs")))
                     WriteFile(mod + @"\" + LogsMarker, Encoding.ASCII.GetBytes("AMX Mod X logs for the CS Arabic Dub outfit menu; removed on uninstall.\r\n"));
                 if (!ours)
@@ -602,8 +614,21 @@ namespace CsArabicDub
                     File.WriteAllBytes(libPath, latin1.GetBytes(GameDll.Replace(text, "${1}" + OurMetamod + "${3}", 1)));
                 }
                 int t = Outfits.List.Count(o => o.Team == "T" && models.ContainsKey(o.Name)), ct = models.Count - t;
-                log("✔ Extra outfits in " + mod + ": " + t + " new terrorists + " + ct + " new counter-terrorists in the character menu when you host (/zi in chat to change)");
+                log("✔ Extra outfits in " + mod + ": " + t + " new terrorists + " + ct + " new counter-terrorists" +
+                    (classics > 0 ? " + the " + classics + (mod == "czero" ? " CS 1.6" : " Condition Zero") + " versions of the standard characters" : "") +
+                    " in the character menu when you host (/zi in chat to change)" +
+                    (downloads ? "; friends without the dub download them when they join" : "; friends see them when they have the dub too"));
             }
+        }
+
+        // read by ar_outfits.amxx when a map starts
+        static string OutfitIni(bool downloads)
+        {
+            return "; CS Arabic Dub - extra characters (ar_outfits.amxx), read when a map starts.\r\n" +
+                   "; download 0: players who have the characters (the dub installed) see them; the rest see the stock characters.\r\n" +
+                   "; download 1: everyone who joins your game downloads them first (about 50 MB, a slower first join).\r\n" +
+                   "; The installer writes this file: run it again to change the setting.\r\n" +
+                   "download " + (downloads ? "1" : "0") + "\r\n";
         }
 
         // folders the outfits leave behind: AMX Mod X logs, then any folder left empty
@@ -748,7 +773,8 @@ namespace CsArabicDub
     {
         TextBox pathBox, logBox;
         Label status;
-        CheckBox cbRadio, cbMenus, cbUi, cbChat, cbCz, cbCs16, cbOutfits;
+        CheckBox cbRadio, cbMenus, cbUi, cbChat, cbCz, cbCs16, cbOutfits, cbFriends;
+        const int W = 920, H = 632;    // client size: wide enough for the longest option line
         Button install, uninstall, browse;
 
         public MainForm()
@@ -756,7 +782,7 @@ namespace CsArabicDub
             Text = "CS 1.6 & Condition Zero — Arabic Dub  |  دبلجة عربية";
             Font = new Font("Segoe UI", 10f);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(720, 600);
+            ClientSize = new Size(W, H);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -766,23 +792,23 @@ namespace CsArabicDub
             {
                 Text = "كاونتر سترايك بالعربي: أصوات وواجهة\nCounter-Strike in Arabic: voices & interface",
                 Font = new Font("Segoe UI", 14f, FontStyle.Bold),
-                AutoSize = false, Location = new Point(16, 12), Size = new Size(690, 64),
+                AutoSize = false, UseMnemonic = false, Location = new Point(16, 12), Size = new Size(W - 30, 64),
                 TextAlign = ContentAlignment.MiddleCenter
             };
             Controls.Add(title);
 
             Controls.Add(new Label { Text = "مجلد Half-Life  /  Half-Life folder:", Location = new Point(16, 86), AutoSize = true });
-            pathBox = new TextBox { Location = new Point(16, 112), Width = 590 };
+            pathBox = new TextBox { Location = new Point(16, 112), Width = W - 130 };
             pathBox.TextChanged += (s, e) => Refresh_();
             Controls.Add(pathBox);
-            browse = new Button { Text = "...", Location = new Point(614, 110), Size = new Size(90, 30) };
+            browse = new Button { Text = "...", Location = new Point(W - 106, 110), Size = new Size(90, 30) };
             browse.Click += (s, e) =>
             {
                 using (var d = new FolderBrowserDialog { Description = "Select the Half-Life folder (contains hl.exe) — اختر مجلد Half-Life" })
                     if (d.ShowDialog(this) == DialogResult.OK) pathBox.Text = d.SelectedPath;
             };
             Controls.Add(browse);
-            status = new Label { Location = new Point(16, 146), Size = new Size(690, 24), ForeColor = Color.DimGray };
+            status = new Label { Location = new Point(16, 146), Size = new Size(W - 30, 24), ForeColor = Color.DimGray };
             Controls.Add(status);
 
             int y = 176;
@@ -793,15 +819,18 @@ namespace CsArabicDub
             cbCz = AddCheck("أصوات البوتات بالعربي في Condition Zero  —  Arabic bot voices in CZ", ref y);
             cbCs16 = AddCheck("أصوات البوتات بالعربي في CS 1.6 (سيرفرات البوتات)  —  Arabic bot voices in CS 1.6 servers", ref y);
             cbOutfits = AddCheck("شخصيات إضافية لكل فريق عند استضافة اللعب (تُنزَّل من GameBanana)  —  Extra characters for both teams when you host", ref y);
+            cbFriends = AddCheck("أصدقاؤك بدون التعريب يحمّلون الشخصيات عند الدخول (حوالي 50 ميجا)  —  Friends without the dub download them when they join (~50 MB)", ref y);
+            cbFriends.Left = 44; cbFriends.Checked = false;
+            cbOutfits.CheckedChanged += (s, e) => cbFriends.Enabled = cbOutfits.Checked;
 
-            install = new Button { Text = "تثبيت  /  Install", Location = new Point(16, y + 8), Size = new Size(340, 44), Font = new Font("Segoe UI", 11f, FontStyle.Bold) };
+            install = new Button { Text = "تثبيت  /  Install", Location = new Point(16, y + 8), Size = new Size((W - 40) / 2, 44), Font = new Font("Segoe UI", 11f, FontStyle.Bold) };
             install.Click += (s, e) => Run(true);
             Controls.Add(install);
-            uninstall = new Button { Text = "إزالة واسترجاع الأصلي  /  Uninstall", Location = new Point(364, y + 8), Size = new Size(340, 44) };
+            uninstall = new Button { Text = "إزالة واسترجاع الأصلي  /  Uninstall", Location = new Point(24 + (W - 40) / 2, y + 8), Size = new Size((W - 40) / 2, 44) };
             uninstall.Click += (s, e) => Run(false);
             Controls.Add(uninstall);
 
-            logBox = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Location = new Point(16, y + 62), Size = new Size(688, 600 - (y + 62) - 12), BackColor = Color.White };
+            logBox = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Location = new Point(16, y + 62), Size = new Size(W - 32, H - (y + 62) - 12), BackColor = Color.White };
             Controls.Add(logBox);
 
             var dirs = Installer.FindHalfLifeDirs();
@@ -812,7 +841,7 @@ namespace CsArabicDub
 
         CheckBox AddCheck(string text, ref int y)
         {
-            var c = new CheckBox { Text = text, Checked = true, Location = new Point(20, y), AutoSize = true };
+            var c = new CheckBox { Text = text, UseMnemonic = false, Checked = true, Location = new Point(20, y), AutoSize = true };
             Controls.Add(c);
             y += 32;
             return c;
@@ -846,7 +875,7 @@ namespace CsArabicDub
                 var inst = new Installer(pathBox.Text.Trim(), Log);
                 if (doInstall)
                 {
-                    inst.Install(new Options { RadioVoices = cbRadio.Checked && cbRadio.Enabled, MenuText = cbMenus.Checked, Interface = cbUi.Checked, ChatHelper = cbChat.Checked, CzBots = cbCz.Checked && cbCz.Enabled, Cs16Bots = cbCs16.Checked && cbCs16.Enabled, Outfits = cbOutfits.Checked });
+                    inst.Install(new Options { RadioVoices = cbRadio.Checked && cbRadio.Enabled, MenuText = cbMenus.Checked, Interface = cbUi.Checked, ChatHelper = cbChat.Checked, CzBots = cbCz.Checked && cbCz.Enabled, Cs16Bots = cbCs16.Checked && cbCs16.Enabled, Outfits = cbOutfits.Checked, OutfitDownloads = cbFriends.Checked && cbOutfits.Checked });
                     Log("");
                     Log("تم التثبيت بنجاح! شغّل اللعبة واستمتع.  Done! Start the game and enjoy.");
                     Log("ملاحظة: إذا قمت بـ Verify Integrity في Steam ستعود الملفات الأصلية — شغّل المثبّت من جديد.");
@@ -896,7 +925,7 @@ namespace CsArabicDub
                     if (Installer.GameRunning() && !a.Contains("/force")) throw new Exception("Close Counter-Strike first (hl.exe is running) - or pass /force");
                     var inst = new Installer(path, log);
                     if (a.Contains("/install"))
-                        inst.Install(new Options { RadioVoices = !a.Contains("/noradio"), MenuText = !a.Contains("/nomenus"), Interface = !a.Contains("/noui"), ChatHelper = !a.Contains("/nochat"), CzBots = !a.Contains("/nocz"), Cs16Bots = !a.Contains("/nocs16bots"), Outfits = !a.Contains("/nooutfits") });
+                        inst.Install(new Options { RadioVoices = !a.Contains("/noradio"), MenuText = !a.Contains("/nomenus"), Interface = !a.Contains("/noui"), ChatHelper = !a.Contains("/nochat"), CzBots = !a.Contains("/nocz"), Cs16Bots = !a.Contains("/nocs16bots"), Outfits = !a.Contains("/nooutfits"), OutfitDownloads = a.Contains("/friendsdownload") });
                     else inst.Uninstall();
                     log("OK");
                 }
