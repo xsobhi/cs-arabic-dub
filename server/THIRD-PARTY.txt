@@ -13,5 +13,14 @@ ar_outfits (the Arabic outfit menu)
   addons/amxmodx/plugins/ar_outfits.amxx, source in addons/amxmodx/scripting/
   Part of the CS Arabic Dub: https://github.com/xsobhi/cs-arabic-dub
 
-The outfit models (models/player/ar_*) are recoloured on your PC from the game's own models;
-they are not distributed.
+The extra characters (models/player/ar_*) are community models from GameBanana, downloaded by the
+installer on your PC from their GameBanana pages and checked against a pinned SHA-256; they are not
+distributed with the CS Arabic Dub. Each one keeps its authors' credit:
+  https://gamebanana.com/mods/627356  Middle-East Extremists Pack - Djiesse, LexonFlipao, Felix8, OffTheVoid
+  https://gamebanana.com/mods/228455  Arab Guerilla - DeFraGGG, Laca, Shiban, Killing In the Name, Valve
+  https://gamebanana.com/mods/225652  CS GO Elite Crew - new models - RoOTns, Valve
+  https://gamebanana.com/mods/225632  Shiban's Extremists - Shiban
+  https://gamebanana.com/mods/228643  algerian B.R.I special forces - Te9chira
+  https://gamebanana.com/mods/228470  Lebanese State Security - CounterStrikeModder961
+  https://gamebanana.com/mods/228630  BF2 Special ops (Desert camo) - Teh Legg and others
+  https://gamebanana.com/mods/225680  Fighters in multicam - nexomul, zulmargera87

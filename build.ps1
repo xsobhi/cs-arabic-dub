@@ -26,7 +26,7 @@ function Invoke-Checked([string]$exe, [string[]]$argv) {
 
 Write-Host "== compiling dubtool"
 Invoke-Checked $csc @("-nologo", "-optimize", "-out:bin\dubtool.exe",
-    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs", "tools\FontPatch.cs", "tools\MdlColor.cs")
+    "-r:$fw\System.IO.Compression.dll", "tools\dubtool.cs", "tools\ArabicShaper.cs", "tools\FontPatch.cs", "tools\Outfits.cs")
 
 # Valve used a separate announcer for round results and objective events
 $announcer = "bombdef,bombpl,ctwin,terwin,rounddraw,hosdown,rescued"
@@ -58,7 +58,7 @@ Copy-Item data\fonts\NotoKufiArabic-OFL.txt, data\fonts\NotoSans-OFL.txt build\f
 
 Write-Host "== extra outfits: Metamod-R + AMX Mod X (GPL, downloaded and checked) + the outfit menu plugin"
 # Only what the plugin needs: Metamod-R, AMX Mod X core, the cstrike module and its game data. The models
-# themselves are made by the installer from the player's own stock models (MdlColor.cs), never shipped.
+# themselves are downloaded from GameBanana by the installer on the player's PC (tools\Outfits.cs), never shipped.
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $deps = @(
     @{ Url = "https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5491-base-windows.zip";    Sha = "31187B0CFD06EF8B6A39A68FD3BFB0212D4806003D378E315EC41B3EBFE43947" },
@@ -121,7 +121,7 @@ $iconArg = @(); if (Test-Path installer\icon.ico) { $iconArg = @("-win32icon:ins
 Invoke-Checked $csc (@("-nologo", "-optimize", "-target:winexe", "-out:$exe",
     "-win32manifest:installer\app.manifest",
     "-resource:build\payload.zip,payload.zip",
-    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs", "tools\ArabicShaper.cs", "tools\MdlColor.cs"))
+    "-r:$fw\System.IO.Compression.dll", "-r:System.Windows.Forms.dll", "-r:System.Drawing.dll") + $iconArg + @("installer\Setup.cs", "tools\ArabicShaper.cs", "tools\Outfits.cs"))
 
 Write-Host "== manual zip"
 $stage = "build\manual"

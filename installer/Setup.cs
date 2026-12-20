@@ -32,7 +32,7 @@ namespace CsArabicDub
         public bool Cs16Bots = true;      // cstrike/BotChatter.db + cstrike/sound/radio/bot
         public bool Interface = true;     // full Arabic UI (buy menu, scoreboard, HUD, main menu, places) + Noto Kufi Arabic font
         public bool ChatHelper = true;    // ArabicChat.exe: live Arabic typing in the Y/U chat box (starts with Windows)
-        public bool Outfits = true;       // recoloured outfits + Arabic character menu for games you host (Metamod-R + AMX Mod X)
+        public bool Outfits = true;       // extra characters (downloaded from GameBanana) + Arabic character menu for games you host (Metamod-R + AMX Mod X)
     }
 
     class Installer
@@ -542,43 +542,54 @@ namespace CsArabicDub
             return result;
         }
 
-        // ---- extra outfits: recoloured copies of the stock models, made here from the player's own files,
+        // ---- extra outfits: community player models downloaded from GameBanana on this PC (tools\Outfits.cs),
         //      and Metamod-R + AMX Mod X with ar_outfits.amxx, which puts them in the character menu when
-        //      this PC hosts a game (friends download the models from the host)
+        //      this PC hosts a game. Friends see them when they have the dub installed too.
         const string OurMetamod = @"addons\metamod\metamod.dll";
         const string LogsMarker = @"addons\amxmodx\logs\cs-arabic-dub.txt";
         static readonly Regex GameDll = new Regex("^(gamedll\\s+\")([^\"]*)(\")", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+        static readonly Regex OutfitModel = new Regex(@"^(cstrike|czero)\\models\\player\\(ar_[^\\]+)\\", RegexOptions.IgnoreCase);
 
         void InstallOutfits(List<ZipArchiveEntry> server)
         {
-            foreach (var mod in new[] { "cstrike", "czero" })
+            var mods = new[] { "cstrike", "czero" }.Where(m => Directory.Exists(Path.Combine(hl, m))).ToList();
+            if (mods.Count == 0) return;
+
+            // outfits an earlier version installed that are no longer in the list
+            foreach (var key in manifest.Keys.ToList())
             {
-                if (!Directory.Exists(Path.Combine(hl, mod))) continue;
-                int models = 0;
-                foreach (var o in MdlColor.Outfits)
-                {
-                    string baseName = mod == "czero" ? o.BaseCz : o.BaseCs;
-                    string src = Path.Combine(hl, mod, "models", "player", baseName, baseName + ".mdl");
-                    if (!File.Exists(src)) continue;
-                    int changed;
-                    byte[] data = MdlColor.Recolor(File.ReadAllBytes(src), o.Rule, o.Tint, o.Name, out changed);
-                    if (data == null || changed == 0) continue;
-                    WriteFile(Path.Combine(mod, "models", "player", o.Name, o.Name + ".mdl"), data);
-                    models++;
-                }
-                if (models == 0 || server.Count == 0) continue;
+                var m = OutfitModel.Match(key);
+                if (!m.Success || manifest[key] != 'C' || Outfits.List.Any(o => o.Name.Equals(m.Groups[2].Value, StringComparison.OrdinalIgnoreCase))) continue;
+                string f = Path.Combine(hl, key);
+                if (File.Exists(f)) File.Delete(f);
+                manifest.Remove(key);
+                PruneEmpty(Path.GetDirectoryName(f));
+            }
+
+            log("• Extra outfits: downloading " + Outfits.List.Length + " characters from GameBanana...");
+            string work = Path.Combine(Path.GetTempPath(), "cs_arabic_dub_outfits");
+            Dictionary<string, byte[]> models;
+            try { models = Outfits.Fetch(work, log); }
+            finally { try { if (Directory.Exists(work)) Directory.Delete(work, true); } catch { } }
+            if (models.Count == 0) { log("• Extra outfits skipped: nothing could be downloaded (no internet?). Run the installer again later."); return; }
+
+            foreach (var mod in mods)
+            {
+                foreach (var kv in models)
+                    WriteFile(Path.Combine(mod, "models", "player", kv.Key, kv.Key + ".mdl"), kv.Value);
+                if (server.Count == 0) continue;
 
                 // the menu needs the game DLL loaded through Metamod; leave someone else's setup alone
                 string lib = mod + @"\liblist.gam";
                 string libPath = Path.Combine(hl, lib);
                 if (!File.Exists(libPath)) continue;
                 string text = latin1.GetString(File.ReadAllBytes(libPath));
-                var m = GameDll.Match(text);
-                string current = m.Success ? m.Groups[2].Value.Replace('/', '\\') : "";
+                var g = GameDll.Match(text);
+                string current = g.Success ? g.Groups[2].Value.Replace('/', '\\') : "";
                 bool ours = current.Equals(OurMetamod, StringComparison.OrdinalIgnoreCase) && IsOurs(mod + @"\" + OurMetamod);
                 if (!ours && !current.Equals(@"dlls\mp.dll", StringComparison.OrdinalIgnoreCase))
                 {
-                    log("• " + mod + ": " + models + " outfit models made; your own Metamod setup (" + current + ") was left alone - add ar_outfits.amxx to it to get the menu");
+                    log("• " + mod + ": " + models.Count + " outfit models added; your own Metamod setup (" + current + ") was left alone - add ar_outfits.amxx to it to get the menu");
                     continue;
                 }
                 foreach (var e in server)
@@ -590,7 +601,8 @@ namespace CsArabicDub
                     Protect(lib);
                     File.WriteAllBytes(libPath, latin1.GetBytes(GameDll.Replace(text, "${1}" + OurMetamod + "${3}", 1)));
                 }
-                log("✔ Extra outfits in " + mod + ": " + models + " new characters in the character menu when you host (/zi in chat to change)");
+                int t = Outfits.List.Count(o => o.Team == "T" && models.ContainsKey(o.Name)), ct = models.Count - t;
+                log("✔ Extra outfits in " + mod + ": " + t + " new terrorists + " + ct + " new counter-terrorists in the character menu when you host (/zi in chat to change)");
             }
         }
 
@@ -614,7 +626,9 @@ namespace CsArabicDub
             foreach (var mod in mods)
             {
                 PruneEmpty(Path.Combine(hl, mod, "addons"));
-                foreach (var o in MdlColor.Outfits) PruneEmpty(Path.Combine(hl, mod, "models", "player", o.Name));
+                string players = Path.Combine(hl, mod, "models", "player");
+                if (Directory.Exists(players))
+                    foreach (var d in Directory.GetDirectories(players, "ar_*")) PruneEmpty(d);
             }
         }
 
@@ -778,7 +792,7 @@ namespace CsArabicDub
             cbChat = AddCheck("الكتابة بالعربي في الدردشة (Y / U) — برنامج صغير يعمل مع ويندوز  —  Arabic typing in chat (small helper, starts with Windows)", ref y);
             cbCz = AddCheck("أصوات البوتات بالعربي في Condition Zero  —  Arabic bot voices in CZ", ref y);
             cbCs16 = AddCheck("أصوات البوتات بالعربي في CS 1.6 (سيرفرات البوتات)  —  Arabic bot voices in CS 1.6 servers", ref y);
-            cbOutfits = AddCheck("أزياء إضافية لكل فريق عند استضافة اللعب (قائمة شخصيات عربية)  —  Extra outfits for both teams when you host", ref y);
+            cbOutfits = AddCheck("شخصيات إضافية لكل فريق عند استضافة اللعب (تُنزَّل من GameBanana)  —  Extra characters for both teams when you host", ref y);
 
             install = new Button { Text = "تثبيت  /  Install", Location = new Point(16, y + 8), Size = new Size(340, 44), Font = new Font("Segoe UI", 11f, FontStyle.Bold) };
             install.Click += (s, e) => Run(true);

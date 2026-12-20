@@ -44,12 +44,8 @@ static class DubTool
                 case "stats": return Stats(args);
                 case "shapeloc": return ShapeLoc(args);
                 case "fontpf": return FontPatch.Run(args);
-                case "mdlcolor": return MdlColor.Run(args);
-                case "outfitinc": return MdlColor.RunInc(args);
-                case "outfits":
-                    foreach (var mod in new[] { "cstrike", "czero" })
-                        foreach (var f in MdlColor.Generate(args[1], mod, Console.WriteLine)) Console.WriteLine(f);
-                    return 0;
+                case "outfitinc": return Outfits.RunInc(args);
+                case "outfits": return Outfits.Run(args);
                 default: Usage(); return 1;
             }
         }
@@ -66,8 +62,8 @@ static class DubTool
         Console.Error.WriteLine("dubtool shape <titles_ar.txt> <outFile>");
         Console.Error.WriteLine("dubtool chatter <chatter_spec.txt> <BotChatter.db>");
         Console.Error.WriteLine("dubtool pack <out.zip> <zipdir=srcdir | zipdir=srcdir\\** (with subfolders) | zipfile=srcfile>...");
-        Console.Error.WriteLine("dubtool mdlcolor <in.mdl> <out.mdl> <grey|yellow|green|blue> <desert|sand|olive|night|grey>");
         Console.Error.WriteLine("dubtool outfitinc <out.inc>   (outfit table + Arabic menu text for server/ar_outfits.sma)");
+        Console.Error.WriteLine("dubtool outfits <out-dir>     (download the outfit packs from GameBanana, write the merged models)");
     }
 
     // ------------------------------------------------------------------ BotChatter.db
